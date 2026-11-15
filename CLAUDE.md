@@ -47,6 +47,10 @@ hearts, faster hunger) and grows stronger through milestones and by doing things
 - `./gradlew build`: compile + jar in `build/libs/`
 - `./gradlew runClient`: dev client · `./gradlew runServer --args="--nogui"`: dev server
   (run dir `run/`, `run/eula.txt` already accepted)
+- **VS Code: Ctrl+F5** runs "Minecraft Client" (needs the Java Extension Pack, recommended in `.vscode/extensions.json`).
+  `.vscode/launch.json` was made by `./gradlew vscode`, plus `"preLaunchTask": "Build mod"` (`.vscode/tasks.json`, builds with
+  Gradle first) and `${workspaceFolder}` instead of the absolute path in `vmArgs`. Re-running `./gradlew vscode`
+  overwrites launch.json: redo both edits afterwards.
 - The dev client logs in with a fixed name (`--username Player502` in `build.gradle`). Without it
   Loom picks a random `PlayerNNN` each launch = new UUID = a fresh player with no progress.
 - Look up vanilla signatures with javap against
