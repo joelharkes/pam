@@ -11,8 +11,11 @@ import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import java.util.List;
 import java.util.UUID;
 
-/** Server sends everything to show on the journal map besides the land: player markers, Waypoint Stones, your bed, treasure. */
-public record JournalMarkersPayload(List<Marker> markers) implements CustomPacketPayload {
+/**
+ * Server sends everything to show on the journal map besides the land: player markers, Waypoint Stones, your bed (or
+ * respawn anchor), treasure. All for one map ({@code Journals.MAP_OVERWORLD} or {@code MAP_NETHER}).
+ */
+public record JournalMarkersPayload(int map, List<Marker> markers) implements CustomPacketPayload {
 	public static final Type<JournalMarkersPayload> TYPE = new Type<>(ProgressiveAdventure.id("journal_markers"));
 
 	public static final int KIND_MARKER = 0;
@@ -38,8 +41,10 @@ public record JournalMarkersPayload(List<Marker> markers) implements CustomPacke
 				Marker::new);
 	}
 
-	public static final StreamCodec<RegistryFriendlyByteBuf, JournalMarkersPayload> CODEC =
-			Marker.CODEC.apply(ByteBufCodecs.list()).map(JournalMarkersPayload::new, JournalMarkersPayload::markers);
+	public static final StreamCodec<RegistryFriendlyByteBuf, JournalMarkersPayload> CODEC = StreamCodec.composite(
+			ByteBufCodecs.VAR_INT, JournalMarkersPayload::map,
+			Marker.CODEC.apply(ByteBufCodecs.list()), JournalMarkersPayload::markers,
+			JournalMarkersPayload::new);
 
 	@Override
 	public Type<JournalMarkersPayload> type() {

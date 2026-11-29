@@ -737,11 +737,22 @@ is ours.)
   sac +32 (`journalInkRefills`), up to `journalMaxInk` (128). Left-click adds as many as fit, right-click one; ink is
   never wasted (an item that doesn't fit completely stays). Out of ink: one action-bar message until it draws again.
 - **In your hand:** like a vanilla map (both hands when the other one is empty), 128×128 blocks around you, with the
-  markers in that area. Outside the Overworld only the paper shows.
+  markers in that area. In the End only the paper shows.
 - **Journal screen** (right-click): the map on vanilla's map paper, north up, N/E/S/W on the edges, ink and a hint
   line below. Scroll to zoom (½, 1, 2 or 4 screen pixels per block; it remembers the zoom), drag to move, "Back to
-  me" follows you again. The game doesn't pause and the map updates while open. Outside the Overworld it says the
-  journal only works there.
+  me" follows you again. The game doesn't pause and the map updates while open. In the End it says the journal can't
+  draw there.
+- **Nether map** (2026-11-29): the journal shows the map of the world you're in; the Nether has its own shared map and
+  markers (attachments on the Nether world), same ink price. A top-down view would only show the bedrock roof, so it's
+  **flat, the same for everyone and not read at your height** (that would confuse): per block the **biome** (most
+  common of 5 heights, Y 32–96, since Nether biomes change with height), **lava** (looking down through the roof and
+  the first open space under it; lava source blocks there = a lava sea or lake; lava falls don't count), drawn 55%
+  see-through orange over the biome, and **structures** (real piece shapes: fortress bridges and corridors, bastions,
+  ruined portals; modded ones as "Old building"), filled with an outline (bastions in gold). Structures show as soon as
+  their land is drawn, even unseen: on purpose, it makes fortresses (blaze rods) much easier to find. Darker pixels
+  where biomes meet. Hovering the map names what's there (vanilla biome names, "Nether Fortress", "Lava"). Pixels are
+  one byte in the mod's own format (`NetherMap`: biome, structure, lava bits), painted with the mod's colours on the
+  client, so lava can be see-through. Nether chunks are drawn once, never redrawn. Respawn anchor shows like the bed.
 - **You:** with a **compass in your inventory** you're vanilla's player arrow pointing where you look, otherwise
   vanilla's white dot. A small reason to carry one more item.
 - **Markers** (shared, like the map): right-click a drawn spot → name (max 24 letters) and one of 9 icons (vanilla's
@@ -984,9 +995,11 @@ Players can suggest more through the GitHub issue forms.
   have a "Home Sweet Home" milestone.
 
 ### Exploration
-- **Explorer's Journal, later (2026-11-09):** Nether and caves, drawn as a slice at your height and stored per height
-  band (how Xaero's and JourneyMap do it), e.g. as a perk or with glow ink. Structures on the map once someone has seen
-  them (left out of slice 2: needs "seen" detection). Other players on the map (not asked for; think about privacy on
+- **Explorer's Journal, later (2026-11-09):** caves, drawn as a slice at your height and stored per height
+  band (how Xaero's and JourneyMap do it), e.g. as a perk or with glow ink. Overworld structures on the map once someone
+  has seen them (left out of slice 2: needs "seen" detection; the Nether map shows them right away). Nether portals on
+  the map with where they lead in the other world (1 Nether block = 8 Overworld blocks); looking at the other world's
+  map from where you are; a cheaper Nether ink price (less to explore there). Other players on the map (not asked for; think about privacy on
   public servers). Revisit losing the journal on death (the user wants to look at it again later).
 - **Journal in hand gets in the way (2026-11-09 playtest, left as is):** looking down shows the map, like a vanilla map.
   Options if it bothers: only show it in the off-hand, or a smaller map in one hand. Already works (vanilla): with
@@ -1323,6 +1336,10 @@ Players can suggest more through the GitHub issue forms.
 ## Playtest checklist
 
 Built but not confirmed by the user's playtest yet; don't assume these work or feel right:
+- **Journal ink halved and Nether map (2026-11-29):** ink lasts twice as long (0.5 per new chunk). In the Nether the
+  journal draws biome colours, see-through lava, fortress/bastion/ruined portal shapes; hover names them. Check: colours
+  readable, lava seas look right (not everywhere, not missing), fortress shape matches the real bridges, markers and a
+  respawn anchor in the Nether, back in the Overworld the old map and markers show again, the End shows the message.
 - **Tougher elites (2026-11-29):** ×2 health (Rank 0) → ×3 (Rank 100), barely pushed back, gear drops 20% per piece.
   Only new spawns change. Test: `/pam elite zombie` at low and high rank; does it feel like a mini-boss but not unfair?
 - **Challenges round 2 (2026-11-10):** the Challenges tab in branches (movement, melee, danger, archery, shield, village).
@@ -1501,6 +1518,10 @@ override applied, typo warned).
   taken, so Right Back at You. Challenges are branches by kind, each a chain from easy to hard.
 - 2026-11-29: **Journal ink cost halved** (`journalInkPerChunk` 1 → 0.5, now a decimal): ink ran out much too fast,
   even with Steady Hand. Fractions carry over between chunks like Steady Hand's already did.
+- 2026-11-29: **Nether map** in the journal: flat (biomes + lava + structures), not a slice at your height (user: that
+  would be confusing). Lava partly see-through over the biome (user's idea). Structures drawn right away, even unseen
+  (user: easier to find, on purpose). Same ink price for now (user may make it cheaper later: less to explore). The
+  journal shows the world you're in; portal links and viewing the other world's map are later ideas.
 - 2026-11-29: **Elites tougher, less gear.** They died almost as fast as normal mobs (+50% health ≈ one extra hit, and
   the bestiary damage bonus on top). Health now grows with Rank: ×2 at Rank 0 → ×3 at Rank 100 (config `eliteHealth`,
   a Ramp, replaces `eliteHealthBonus`: CHANGELOG note). Flat ×3 would be too hard for kids early on. New +0.5 knockback

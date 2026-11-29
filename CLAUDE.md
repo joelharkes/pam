@@ -141,8 +141,9 @@ hearts, faster hunger) and grows stronger through milestones and by doing things
   (ACTIVE state = look only), `Waypoint` record, `Waypoints` (shared list as an Overworld attachment;
   turn on/rename/break, XP cost, charge-up, safe landing, pets, text-display name labels)
 - `journal/`: Explorer's Journal: `JournalContent` (item + `JournalInk` component), `ExplorersJournalItem` (ink bar,
-  refill by clicking items onto it, right-click opens the screen through a client hook), `JournalMap` (the one shared
-  Overworld map: packed map colours per chunk, an attachment), `JournalMarker` (markers players place, shared), `Journals`
+  refill by clicking items onto it, right-click opens the screen through a client hook), `JournalMap` (one shared
+  map per world, an attachment on the Overworld and on the Nether: packed map colours per chunk), `NetherMap` (the flat Nether
+  map: biome/lava/structure bits per pixel, painted with own colours by `JournalClient`), `JournalMarker` (markers players place, shared), `Journals`
   (drawing every second, ink and journal perks, answering map requests, markers incl. Waypoint Stones, bed, treasure)
 - `perk/`: `Perks` (definitions, costs, requirements, status), `PerkEffects` (server behaviour:
   durability, prospector, timber/lumberjack, forester, clear cut (delayed via a tick queue), flint finder, vein miner, excavator, archaeologist, orchard, bird's nest,

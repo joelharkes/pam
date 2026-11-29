@@ -79,13 +79,13 @@ public final class PamAttachments {
 					.persistent(Waypoint.CODEC.listOf())
 					.initializer(List::of));
 
-	/** On the Overworld: the one map every Explorer's Journal draws into (shared by all players, Overworld only). */
+	/** On the Overworld and the Nether: that world's one map every Explorer's Journal draws into (shared by all players). */
 	public static final AttachmentType<JournalMap> JOURNAL_MAP = AttachmentRegistry.create(
 			ProgressiveAdventure.id("journal_map"), builder -> builder
 					.persistent(JournalMap.CODEC)
 					.initializer(JournalMap::new));
 
-	/** On the Overworld: markers players put on the journal map (shared, like the map). */
+	/** On the Overworld and the Nether: markers players put on that world's journal map (shared, like the map). */
 	public static final AttachmentType<List<JournalMarker>> JOURNAL_MARKERS = AttachmentRegistry.create(
 			ProgressiveAdventure.id("journal_markers"), builder -> builder
 					.persistent(JournalMarker.CODEC.listOf())

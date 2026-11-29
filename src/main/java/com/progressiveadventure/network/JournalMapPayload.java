@@ -10,8 +10,11 @@ import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 
 import java.util.List;
 
-/** Server sends drawn journal chunks (packed chunk position + 16×16 map colours) the client doesn't have yet. */
-public record JournalMapPayload(List<Chunk> chunks) implements CustomPacketPayload {
+/**
+ * Server sends drawn journal chunks (packed chunk position + 16×16 pixels) the client doesn't have yet, for one map
+ * ({@code Journals.MAP_OVERWORLD}: vanilla packed map colours, {@code MAP_NETHER}: {@code NetherMap} pixels).
+ */
+public record JournalMapPayload(int map, List<Chunk> chunks) implements CustomPacketPayload {
 	public static final Type<JournalMapPayload> TYPE = new Type<>(ProgressiveAdventure.id("journal_map"));
 
 	public record Chunk(long pos, byte[] colors) {
@@ -21,8 +24,10 @@ public record JournalMapPayload(List<Chunk> chunks) implements CustomPacketPaylo
 				Chunk::new);
 	}
 
-	public static final StreamCodec<RegistryFriendlyByteBuf, JournalMapPayload> CODEC =
-			Chunk.CODEC.apply(ByteBufCodecs.list()).map(JournalMapPayload::new, JournalMapPayload::chunks);
+	public static final StreamCodec<RegistryFriendlyByteBuf, JournalMapPayload> CODEC = StreamCodec.composite(
+			ByteBufCodecs.VAR_INT, JournalMapPayload::map,
+			Chunk.CODEC.apply(ByteBufCodecs.list()), JournalMapPayload::chunks,
+			JournalMapPayload::new);
 
 	@Override
 	public Type<JournalMapPayload> type() {

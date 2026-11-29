@@ -18,6 +18,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -48,10 +49,11 @@ import java.util.UUID;
 import java.util.stream.Stream;
 
 /**
- * Server side of the Explorer's Journal. Every second, each player in the Overworld who carries a journal draws the
- * loaded chunks around them into the one shared map: a new chunk costs ink from the first journal in their inventory,
- * redrawing a drawn one is free (one per pass, plus the chunk they stand in, so builds show up). Colours follow
- * vanilla's map (MapItem.update) at 1 pixel per block.
+ * Server side of the Explorer's Journal. Every second, each player in the Overworld or the Nether who carries a
+ * journal draws the loaded chunks around them into that world's shared map: a new chunk costs ink from the first
+ * journal in their inventory. In the Overworld, redrawing a drawn chunk is free (one per pass, plus the chunk they
+ * stand in, so builds show up) and colours follow vanilla's map (MapItem.update) at 1 pixel per block. The Nether map
+ * is flat and never redrawn (see {@link NetherMap}).
  */
 public final class Journals {
 	/** Largest area (in chunks per side) one request may ask for; the journal screen at its widest zoom stays below it. */
@@ -61,8 +63,12 @@ public final class Journals {
 	private static final int DRAW_INTERVAL_TICKS = 20;
 	private static final int MIN_REQUEST_INTERVAL_TICKS = 5;
 
-	/** Per player: version of each chunk last sent, so a request only gets what changed. */
-	private static final Map<UUID, Long2IntOpenHashMap> SENT = new HashMap<>();
+	/** Map ids sent to the client: which world's map a chunk or marker belongs to. */
+	public static final int MAP_OVERWORLD = 0;
+	public static final int MAP_NETHER = 1;
+
+	/** Per player and map id: version of each chunk last sent, so a request only gets what changed. */
+	private static final Map<UUID, Long2IntOpenHashMap[]> SENT = new HashMap<>();
 	private static final Map<UUID, Integer> LAST_REQUEST = new HashMap<>();
 	/** Players who were told their journal is out of ink; told again only after it drew something. */
 	private static final Set<UUID> WARNED_EMPTY = new HashSet<>();
@@ -93,8 +99,14 @@ public final class Journals {
 		SENT_MARKERS.remove(player.getUUID());
 	}
 
-	public static JournalMap map(MinecraftServer server) {
-		return server.overworld().getAttachedOrCreate(PamAttachments.JOURNAL_MAP);
+	/** The journal draws in these worlds; -1 elsewhere (the End). */
+	public static int mapId(ResourceKey<Level> dimension) {
+		return dimension == Level.OVERWORLD ? MAP_OVERWORLD : dimension == Level.NETHER ? MAP_NETHER : -1;
+	}
+
+	/** The shared map of a world the journal draws in (an attachment on that world). */
+	public static JournalMap map(ServerLevel level) {
+		return level.getAttachedOrCreate(PamAttachments.JOURNAL_MAP);
 	}
 
 	/** The first journal in the inventory (only that one draws and pays), or empty. */
@@ -114,10 +126,9 @@ public final class Journals {
 			return;
 		}
 		pass++;
-		ServerLevel overworld = server.overworld();
 		for (ServerPlayer player : server.getPlayerList().getPlayers()) {
-			if (player.level() == overworld && !player.isSpectator()) {
-				draw(player, overworld);
+			if (mapId(player.level().dimension()) >= 0 && !player.isSpectator()) {
+				draw(player, player.level());
 			}
 		}
 	}
@@ -128,7 +139,8 @@ public final class Journals {
 			return;
 		}
 		PamConfig config = PamConfig.get();
-		JournalMap map = map(level.getServer());
+		JournalMap map = map(level);
+		boolean nether = mapId(level.dimension()) == MAP_NETHER;
 		ChunkPos center = player.chunkPosition();
 		int[][] offsets = offsets(config.journalDrawRadius + (Perks.has(player, Perks.WIDE_VIEW) ? config.wideViewRadiusBonus : 0));
 		boolean free = player.hasInfiniteMaterials();
@@ -161,7 +173,7 @@ public final class Journals {
 				owed = owed + costPerChunk - pay;
 				inkLeft -= pay;
 			}
-			map.put(pos, drawChunk(level, chunk));
+			map.put(pos, nether ? NetherMap.drawChunk(level, chunk) : drawChunk(level, chunk));
 			drawn++;
 			WARNED_EMPTY.remove(player.getUUID());
 		}
@@ -178,6 +190,9 @@ public final class Journals {
 			player.sendOverlayMessage(Component.translatable("message.progressive_adventure.journal.out_of_ink").withStyle(ChatFormatting.YELLOW));
 		}
 
+		if (nether) {
+			return;
+		}
 		// Free redraws: where you stand, and one other drawn chunk in reach per pass
 		redraw(level, map, center.x(), center.z());
 		int[] other = offsets[pass % offsets.length];
@@ -278,13 +293,16 @@ public final class Journals {
 			return;
 		}
 		LAST_REQUEST.put(player.getUUID(), server.getTickCount());
-		// Only with a journal; the whole shared map may be looked at, but not all at once
-		if (findJournal(player).isEmpty() || maxChunkX < minChunkX || maxChunkZ < minChunkZ
+		// Only with a journal, in a world it draws; the whole shared map may be looked at, but not all at once
+		ServerLevel level = player.level();
+		int mapId = mapId(level.dimension());
+		if (findJournal(player).isEmpty() || mapId < 0 || maxChunkX < minChunkX || maxChunkZ < minChunkZ
 				|| maxChunkX - minChunkX >= MAX_REQUEST_CHUNKS || maxChunkZ - minChunkZ >= MAX_REQUEST_CHUNKS) {
 			return;
 		}
-		JournalMap map = map(server);
-		Long2IntOpenHashMap sent = SENT.computeIfAbsent(player.getUUID(), id -> new Long2IntOpenHashMap());
+		JournalMap map = map(level);
+		Long2IntOpenHashMap[] sentPerMap = SENT.computeIfAbsent(player.getUUID(), id -> new Long2IntOpenHashMap[] {new Long2IntOpenHashMap(), new Long2IntOpenHashMap()});
+		Long2IntOpenHashMap sent = sentPerMap[mapId];
 		List<JournalMapPayload.Chunk> chunks = new ArrayList<>();
 		for (int x = minChunkX; x <= maxChunkX; x++) {
 			for (int z = minChunkZ; z <= maxChunkZ; z++) {
@@ -294,46 +312,53 @@ public final class Journals {
 					sent.put(pos, version);
 					chunks.add(new JournalMapPayload.Chunk(pos, Arrays.copyOf(map.get(pos), JournalMap.CHUNK_PIXELS)));
 					if (chunks.size() == CHUNKS_PER_PACKET) {
-						ServerPlayNetworking.send(player, new JournalMapPayload(chunks));
+						ServerPlayNetworking.send(player, new JournalMapPayload(mapId, chunks));
 						chunks = new ArrayList<>();
 					}
 				}
 			}
 		}
 		if (!chunks.isEmpty()) {
-			ServerPlayNetworking.send(player, new JournalMapPayload(chunks));
+			ServerPlayNetworking.send(player, new JournalMapPayload(mapId, chunks));
 		}
 		sendMarkers(player);
 	}
 
+	/** Markers of the world the player is in (the journal only shows that world's map). */
 	private static void sendMarkers(ServerPlayer player) {
-		MinecraftServer server = player.level().getServer();
-		ServerLevel overworld = server.overworld();
+		ServerLevel level = player.level();
+		ResourceKey<Level> dimension = level.dimension();
+		int mapId = mapId(dimension);
+		if (mapId < 0) {
+			return;
+		}
+		ServerLevel overworld = level.getServer().overworld();
 		boolean op = player.permissions().hasPermission(Permissions.COMMANDS_GAMEMASTER);
 		List<JournalMarkersPayload.Marker> markers = new ArrayList<>();
-		for (JournalMarker marker : overworld.getAttachedOrElse(PamAttachments.JOURNAL_MARKERS, List.of())) {
+		for (JournalMarker marker : level.getAttachedOrElse(PamAttachments.JOURNAL_MARKERS, List.of())) {
 			markers.add(new JournalMarkersPayload.Marker(marker.id(), JournalMarkersPayload.KIND_MARKER, marker.icon(), marker.name(),
 					marker.x(), marker.z(), marker.ownerName(), op || marker.owner().equals(player.getUUID())));
 		}
 		for (Waypoint waypoint : overworld.getAttachedOrElse(PamAttachments.WAYPOINTS, List.<Waypoint>of())) {
-			if (waypoint.dimension().equals(Level.OVERWORLD)) {
+			if (waypoint.dimension().equals(dimension)) {
 				markers.add(new JournalMarkersPayload.Marker(waypoint.id(), JournalMarkersPayload.KIND_WAYPOINT, "", waypoint.name(),
 						waypoint.pos().getX(), waypoint.pos().getZ(), waypoint.ownerName(), false));
 			}
 		}
 		ServerPlayer.RespawnConfig respawn = player.getRespawnConfig();
-		if (respawn != null && respawn.respawnData().dimension().equals(Level.OVERWORLD)) {
+		// Your bed, or your respawn anchor in the Nether
+		if (respawn != null && respawn.respawnData().dimension().equals(dimension)) {
 			BlockPos bed = respawn.respawnData().pos();
 			markers.add(new JournalMarkersPayload.Marker(new UUID(0, 0), JournalMarkersPayload.KIND_BED, "", "", bed.getX(), bed.getZ(), "", false));
 		}
-		if (Perks.has(player, Perks.TREASURE_MARKS)) {
+		if (mapId == MAP_OVERWORLD && Perks.has(player, Perks.TREASURE_MARKS)) {
 			addTreasureMarks(player, markers);
 		}
 		// Ids of automatic markers are fixed, so the hash only changes when something really changed
-		int hash = markers.hashCode();
+		int hash = markers.hashCode() * 31 + mapId;
 		Integer lastHash = SENT_MARKERS.put(player.getUUID(), hash);
 		if (lastHash == null || lastHash != hash) {
-			ServerPlayNetworking.send(player, new JournalMarkersPayload(markers));
+			ServerPlayNetworking.send(player, new JournalMarkersPayload(mapId, markers));
 		}
 	}
 
@@ -364,18 +389,18 @@ public final class Journals {
 		}
 	}
 
-	/** Adds or removes a marker on the shared map (from the journal screen). */
+	/** Adds or removes a marker on the shared map of the world the player is in (from the journal screen). */
 	public static void onMarkerEdit(ServerPlayer player, boolean remove, UUID id, int x, int z, String name, String icon) {
-		if (findJournal(player).isEmpty()) {
+		ServerLevel level = player.level();
+		if (findJournal(player).isEmpty() || mapId(level.dimension()) < 0) {
 			return;
 		}
-		ServerLevel overworld = player.level().getServer().overworld();
-		List<JournalMarker> markers = overworld.getAttachedOrElse(PamAttachments.JOURNAL_MARKERS, List.of());
+		List<JournalMarker> markers = level.getAttachedOrElse(PamAttachments.JOURNAL_MARKERS, List.of());
 		if (remove) {
 			boolean op = player.permissions().hasPermission(Permissions.COMMANDS_GAMEMASTER);
 			List<JournalMarker> kept = markers.stream().filter(m -> !(m.id().equals(id) && (op || m.owner().equals(player.getUUID())))).toList();
 			if (kept.size() != markers.size()) {
-				overworld.setAttached(PamAttachments.JOURNAL_MARKERS, kept);
+				level.setAttached(PamAttachments.JOURNAL_MARKERS, kept);
 				sendMarkers(player);
 			}
 			return;
@@ -383,7 +408,7 @@ public final class Journals {
 		String cleanName = JournalMarker.cleanName(name);
 		long owned = markers.stream().filter(m -> m.owner().equals(player.getUUID())).count();
 		// Only on drawn land, so markers stay where the map is
-		if (cleanName.isEmpty() || !JournalMarker.ICONS.contains(icon) || !map(player.level().getServer()).isDrawn(ChunkPos.pack(x >> 4, z >> 4))) {
+		if (cleanName.isEmpty() || !JournalMarker.ICONS.contains(icon) || !map(level).isDrawn(ChunkPos.pack(x >> 4, z >> 4))) {
 			return;
 		}
 		if (owned >= PamConfig.get().journalMaxMarkersPerPlayer) {
@@ -392,7 +417,7 @@ public final class Journals {
 			return;
 		}
 		JournalMarker marker = new JournalMarker(UUID.randomUUID(), cleanName, x, z, icon, player.getUUID(), player.getName().getString());
-		overworld.setAttached(PamAttachments.JOURNAL_MARKERS, Stream.concat(markers.stream(), Stream.of(marker)).toList());
+		level.setAttached(PamAttachments.JOURNAL_MARKERS, Stream.concat(markers.stream(), Stream.of(marker)).toList());
 		Milestones.grant(player, Milestones.FIRST_MARKER);
 		sendMarkers(player);
 	}

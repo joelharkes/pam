@@ -24,7 +24,6 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.ChunkPos;
-import net.minecraft.world.level.Level;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -121,8 +120,9 @@ public class JournalScreen extends Screen {
 				viewRight - viewLeft + 2 * BORDER, viewBottom - viewTop + 2 * BORDER, 64, 64, 64, 64);
 		graphics.text(font, title, (width - font.width(title)) / 2, viewTop - BORDER - 12, 0xFFFFFFFF);
 
-		if (player.level().dimension() != Level.OVERWORLD) {
-			Component text = Component.translatable("screen.progressive_adventure.journal.overworld_only");
+		int map = JournalClient.mapOf(player);
+		if (map < 0) {
+			Component text = Component.translatable("screen.progressive_adventure.journal.not_here");
 			graphics.text(font, text, (width - font.width(text)) / 2, (viewTop + viewBottom) / 2 - 4, 0xFF3F3F3F, false);
 			return;
 		}
@@ -133,15 +133,22 @@ public class JournalScreen extends Screen {
 		requestVisibleArea();
 
 		graphics.enableScissor(viewLeft, viewTop, viewRight, viewBottom);
-		drawLand(graphics);
-		JournalMarkersPayload.Marker hovered = drawMarkers(graphics, player, mouseX, mouseY);
+		drawLand(graphics, map);
+		JournalMarkersPayload.Marker hovered = drawMarkers(graphics, player, map, mouseX, mouseY);
 		drawPlayer(graphics, player);
 		graphics.disableScissor();
 
 		drawEdgeLetters(graphics);
 		drawFooter(graphics, player);
 		if (hovered != null) {
-			AdventureScreen.wrappedTooltip(graphics, font, markerTooltip(hovered, player), mouseX, mouseY);
+			AdventureScreen.wrappedTooltip(graphics, font, markerTooltip(hovered, player, map), mouseX, mouseY);
+		} else if (map == Journals.MAP_NETHER && isInView(mouseX, mouseY) && !dragging) {
+			// The Nether map is flat colours: tell what's under the mouse
+			Component region = JournalClient.netherRegion(Mth.floor(leftBlock() + (mouseX - viewLeft) / pixelsPerBlock()),
+					Mth.floor(topBlock() + (mouseY - viewTop) / pixelsPerBlock()));
+			if (region != null) {
+				AdventureScreen.wrappedTooltip(graphics, font, List.of(region), mouseX, mouseY);
+			}
 		}
 	}
 
@@ -163,7 +170,7 @@ public class JournalScreen extends Screen {
 		JournalClient.request(minChunkX, minChunkZ, maxChunkX, maxChunkZ);
 	}
 
-	private void drawLand(GuiGraphicsExtractor graphics) {
+	private void drawLand(GuiGraphicsExtractor graphics, int map) {
 		double pixelsPerBlock = pixelsPerBlock();
 		int step = pixelsPerBlock >= 1 ? 1 : (int) Math.round(1 / pixelsPerBlock);
 		int texelSize = (int) Math.round(pixelsPerBlock * step);
@@ -181,10 +188,10 @@ public class JournalScreen extends Screen {
 		}
 		int minX = Math.floorDiv(Mth.floor(leftBlock()), step) * step;
 		int minZ = Math.floorDiv(Mth.floor(topBlock()), step) * step;
-		String key = minX + "," + minZ + "," + step + "," + JournalClient.changes();
+		String key = map + "," + minX + "," + minZ + "," + step + "," + JournalClient.changes();
 		if (!key.equals(paintedKey)) {
 			paintedKey = key;
-			JournalClient.paint(texture.getPixels(), width, height, minX, minZ, step);
+			JournalClient.paint(texture.getPixels(), map, width, height, minX, minZ, step);
 			texture.upload();
 		}
 		int x = (int) Math.round(screenX(minX));
@@ -194,10 +201,10 @@ public class JournalScreen extends Screen {
 	}
 
 	/** Draws all markers in view; returns the one under the mouse, if any. */
-	private JournalMarkersPayload.Marker drawMarkers(GuiGraphicsExtractor graphics, LocalPlayer player, int mouseX, int mouseY) {
-		List<JournalMarkersPayload.Marker> markers = new ArrayList<>(JournalClient.markers());
+	private JournalMarkersPayload.Marker drawMarkers(GuiGraphicsExtractor graphics, LocalPlayer player, int map, int mouseX, int mouseY) {
+		List<JournalMarkersPayload.Marker> markers = new ArrayList<>(JournalClient.markers(map));
 		GlobalPos death = player.getLastDeathLocation().orElse(null);
-		if (death != null && death.dimension() == Level.OVERWORLD) {
+		if (death != null && death.dimension() == player.level().dimension()) {
 			markers.add(new JournalMarkersPayload.Marker(new UUID(0, 1), -1, "target_point", "", death.pos().getX(), death.pos().getZ(), "", false));
 		}
 		JournalMarkersPayload.Marker hovered = null;
@@ -267,10 +274,11 @@ public class JournalScreen extends Screen {
 		graphics.text(font, hint, (width - font.width(hint)) / 2, y, 0xFFC0C0C0);
 	}
 
-	private List<Component> markerTooltip(JournalMarkersPayload.Marker marker, LocalPlayer player) {
+	private List<Component> markerTooltip(JournalMarkersPayload.Marker marker, LocalPlayer player, int map) {
 		List<Component> lines = new ArrayList<>();
 		Component title = switch (marker.kind()) {
-			case JournalMarkersPayload.KIND_BED -> Component.translatable("screen.progressive_adventure.journal.marker.bed");
+			case JournalMarkersPayload.KIND_BED -> Component.translatable(map == Journals.MAP_NETHER
+					? "screen.progressive_adventure.journal.marker.respawn_anchor" : "screen.progressive_adventure.journal.marker.bed");
 			case JournalMarkersPayload.KIND_TREASURE -> Component.literal(marker.name());
 			case -1 -> Component.translatable("screen.progressive_adventure.journal.marker.death");
 			case JournalMarkersPayload.KIND_WAYPOINT -> Component.translatable("screen.progressive_adventure.journal.marker.waypoint", marker.name());
@@ -312,7 +320,7 @@ public class JournalScreen extends Screen {
 		if (super.mouseClicked(event, doubleClick)) {
 			return true;
 		}
-		if (!isInView(event.x(), event.y()) || minecraft.player == null || minecraft.player.level().dimension() != Level.OVERWORLD) {
+		if (!isInView(event.x(), event.y()) || minecraft.player == null || JournalClient.mapOf(minecraft.player) < 0) {
 			return false;
 		}
 		if (event.button() == 0) {
@@ -328,7 +336,8 @@ public class JournalScreen extends Screen {
 
 	private void onRightClick(double mouseX, double mouseY) {
 		// Your own marker under the mouse: remove it
-		for (JournalMarkersPayload.Marker marker : JournalClient.markers()) {
+		int map = JournalClient.mapOf(minecraft.player);
+		for (JournalMarkersPayload.Marker marker : JournalClient.markers(map)) {
 			if (marker.kind() == JournalMarkersPayload.KIND_MARKER && marker.mine()
 					&& Math.hypot(mouseX - screenX(marker.x() + 0.5), mouseY - screenY(marker.z() + 0.5)) < HOVER_RADIUS) {
 				ClientPlayNetworking.send(new JournalMarkerEditPayload(true, marker.id(), 0, 0, "", ""));
@@ -337,7 +346,7 @@ public class JournalScreen extends Screen {
 		}
 		int x = Mth.floor(leftBlock() + (mouseX - viewLeft) / pixelsPerBlock());
 		int z = Mth.floor(topBlock() + (mouseY - viewTop) / pixelsPerBlock());
-		if (JournalClient.chunk(ChunkPos.pack(x >> 4, z >> 4)) == null) {
+		if (JournalClient.chunk(map, ChunkPos.pack(x >> 4, z >> 4)) == null) {
 			showNotice(Component.translatable("screen.progressive_adventure.journal.not_drawn").withStyle(ChatFormatting.YELLOW));
 			return;
 		}

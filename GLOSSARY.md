@@ -117,7 +117,9 @@ Words Minecraft already uses. We use them the same way and never give them anoth
 |---|---|---|
 | Explorer's Journal, journal | `ExplorersJournalItem`, `JournalContent` | The map item that draws itself as you walk. Not "atlas". |
 | Ink | `JournalInk` (item component) | What drawing costs; refilled with coal, ink sacs or glow ink sacs. |
-| The map, shared map | `JournalMap` (`JOURNAL_MAP` attachment) | The one Overworld map all journals draw into and show. |
+| The map, shared map | `JournalMap` (`JOURNAL_MAP` attachment) | A world's one map all journals draw into and show; the Overworld and the Nether each have one. |
+| Nether map | `NetherMap` | The journal's flat Nether map: biome colours, lava, structure shapes. Not a "slice" (that's the not-built cave idea). |
+| Region (journal) | `JournalClient.netherRegion` | What the Nether map shows under the mouse: a structure, lava or a biome. |
 | Drawn chunk | `JournalMap.isDrawn` | A chunk the journal has drawn; only new chunks cost ink. |
 | Marker | `JournalMarker` (`JOURNAL_MARKERS` attachment), `JournalMarkersPayload` | A named icon on the journal map, placed by a player (shared), or shown automatically (Waypoint Stones; your bed and last death only for you). |
 | Chunks drawn | `PlayerProgress.chunksDrawn` | Chunks a player drew first (paid ink for). Unlocks the journal perks and advancements. |

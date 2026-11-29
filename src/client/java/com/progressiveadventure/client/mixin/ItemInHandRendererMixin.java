@@ -17,7 +17,6 @@ import net.minecraft.client.renderer.state.MapRenderState;
 import net.minecraft.core.component.DataComponentType;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.level.Level;
 
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
@@ -61,14 +60,15 @@ public class ItemInHandRendererMixin {
 			buffer.addVertex(pose, 135.0F, -7.0F, 0.0F).setColor(-1).setUv(1.0F, 0.0F).setLight(lightCoords);
 			buffer.addVertex(pose, -7.0F, -7.0F, 0.0F).setColor(-1).setUv(0.0F, 0.0F).setLight(lightCoords);
 		});
-		if (player.level().dimension() != Level.OVERWORLD) {
+		int map = JournalClient.mapOf(player);
+		if (map < 0) {
 			return;
 		}
 		MapRenderState state = pam$journalState;
 		state.texture = JournalClient.heldTexture(player);
 		state.decorations.clear();
 		double half = JournalClient.HELD_BLOCKS / 2.0;
-		for (JournalMarkersPayload.Marker marker : JournalClient.markers()) {
+		for (JournalMarkersPayload.Marker marker : JournalClient.markers(map)) {
 			double dx = marker.x() + 0.5 - player.getX();
 			double dz = marker.z() + 0.5 - player.getZ();
 			if (Math.abs(dx) < half && Math.abs(dz) < half) {

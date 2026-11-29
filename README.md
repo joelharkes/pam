@@ -94,6 +94,9 @@ one map for the whole server, so everyone fills it in together, and a new journa
 yours. Drawing new land costs **ink**: click ink sacs, glow ink sacs or coal onto the journal to refill it. Hold it
 to see the map in your hand, or right-click to open it: zoom, look around and put down your own markers ("Home",
 "Cool cave"). Carry a compass and the map shows which way you're looking. Perks make the ink last longer.
+In the **Nether** the journal draws its own map: the biomes in clear colours, lava lakes and seas in see-through
+orange, and the real shapes of Nether Fortresses, Bastions and Ruined Portals, so they're much easier to find.
+Hover the map to see what's there.
 
 ## Multiplayer
 
@@ -141,8 +144,9 @@ when you open a world to LAN, the settings of the server (the host) count.
 - **Removing PAM** from a world doesn't reset hearts: players keep the max health they had.
   An op can undo it per player with
   `/attribute <player> minecraft:max_health modifier remove progressive_adventure:milestone_hearts`.
-- **Explorer's Journal** only works in the Overworld for now. There is one map per server: on a
-  public server everyone with a journal can see all the land anyone drew, and all markers.
+- **Explorer's Journal** works in the Overworld and the Nether, not in the End. There is one map per world
+  per server: on a public server everyone with a journal can see all the land anyone drew, and all markers.
+  The Nether map shows structures as soon as their land is drawn, even ones nobody has seen yet.
 - **Mob unlocks and elites** only change natural spawns in the Overworld. The Nether, the End,
   spawners, structures (like witch huts) and raids stay vanilla.
 - **Land-claim mods:** perks that break blocks (Timber, Vein Miner, ...) follow the normal

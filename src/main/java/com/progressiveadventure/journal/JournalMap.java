@@ -13,8 +13,8 @@ import java.util.Arrays;
 import java.util.List;
 
 /**
- * The one shared Overworld map every Explorer's Journal draws into: per chunk, 16×16 vanilla packed map colours
- * (index z * 16 + x, 0 = not drawn). Mutable and not synced through the attachment (clients ask for the part they
+ * The one shared map of a world (Overworld or Nether) every Explorer's Journal draws into: per chunk, 16×16 pixels
+ * (index z * 16 + x): vanilla packed map colours in the Overworld, {@link NetherMap} pixels in the Nether. Mutable and not synced through the attachment (clients ask for the part they
  * look at), so the immutable-value rule doesn't apply. Versions only exist in memory: they tell which chunks changed
  * since they were last sent to a player.
  */
