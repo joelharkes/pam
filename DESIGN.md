@@ -1332,6 +1332,8 @@ Players can suggest more through the GitHub issue forms.
 - 2026-11-10: **0.8.0 released** (tag `v0.8.0`, Alpha): Explorer's Journal and its perks, Health and Exploration perk categories,
   Campfire Catch, Sunken Riches, Sea's Favor, Challenges and Skills tabs, walking/structure/harder advancements, Mining XP by ore,
   foods-eaten grid, shared Elite Slayer. Released with parts still on the playtest checklist (user's call: more testing later).
+- 2026-11-29: **0.9.0 released** (tag `v0.9.0`, Alpha): Nether map in the Explorer's Journal, journal ink halved per chunk,
+  tougher elites (health x2 to x3 with Rank, knockback resistance, 20% gear drops). Released before playtesting these (user's call).
 
 ## Playtest checklist
 
