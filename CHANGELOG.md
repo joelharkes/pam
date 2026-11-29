@@ -1,5 +1,24 @@
 # Changelog
 
+## 0.9.0: The Nether Journal
+
+### New
+
+- **Nether map:** the Explorer's Journal now draws a map in the Nether too. It shows the biomes in their
+  own colours, lava seas you can see through, and the real shapes of fortresses, bastions and ruined
+  portals. Point at the map to see what is there. The Nether has its own shared map and markers: the
+  journal shows the world you are in.
+
+### Changes
+
+- **Ink lasts longer:** drawing a new chunk now costs half as much ink.
+- **Tougher elites:** elites now have twice the health of a normal mob at the start, growing to three
+  times at Adventure Rank 100. They are barely pushed back by hits. Each piece of their gear (armor and
+  weapon) now has a 20% chance to drop. Only elites that spawn after the update change.
+- **Config:** `eliteHealthBonus` is replaced by `eliteHealth` (it grows with Rank). If you changed the
+  old setting, set the new one; the old one is ignored. New settings: `eliteKnockbackResistance` and
+  `eliteGearDropChance`.
+
 ## 0.8.0: Explorer's Journal and Challenges
 
 ### New
