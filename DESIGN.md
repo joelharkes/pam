@@ -487,7 +487,8 @@ leather → chainmail (Rank 30) → iron (Rank 60). No stat changes; vanilla dro
   parched, spiders, cave spiders, endermen, slimes. No creepers, witches or pillagers.
 - Start 5 ranks after the type unlocks (zombies at Rank 5, skeletons 15, creepers never,
   spiders 25, ...): 2% of that type's spawns, +0.1% per rank, max 10%.
-- 20% bigger (vanilla `scale` attribute), +50% health, +25% damage, named (name shows
+- 20% bigger (vanilla `scale` attribute), ×2 health at Rank 0 → ×3 at Rank 100, +25% damage, +0.5 knockback
+  resistance (they barely get pushed back), named (name shows
   when you look at it). They despawn like normal mobs.
 - Elite zombie types get a sword (stone / iron / diamond by rolled material).
 - Zombie/skeleton types get gear that builds up gradually and randomly: every armor slot
@@ -510,8 +511,8 @@ leather → chainmail (Rank 30) → iron (Rank 60). No stat changes; vanilla dro
   materials like an elite at half their rank.
 
 **Elite rewards** (scale with the rank the elite spawned at):
-- Gear always drops, but only for player kills and with random wear (vanilla rule for
-  drop chance 1.0).
+- Each armor piece and the weapon drop on their own roll, 20% each (`eliteGearDropChance`; vanilla rules: player
+  kills only, random wear, Looting adds a little). Was 100%, which flooded chests with armor.
 - XP ×3 → ×6 at Rank 100 (vanilla XP rules: player kills only).
 - Bestiary: an elite kill counts as 3 kills.
 - Bonus loot, player kills only: emerald 10% (1) → 50% (1–3) at Rank 100; enchanted book
@@ -1322,6 +1323,8 @@ Players can suggest more through the GitHub issue forms.
 ## Playtest checklist
 
 Built but not confirmed by the user's playtest yet; don't assume these work or feel right:
+- **Tougher elites (2026-11-29):** ×2 health (Rank 0) → ×3 (Rank 100), barely pushed back, gear drops 20% per piece.
+  Only new spawns change. Test: `/pam elite zombie` at low and high rank; does it feel like a mini-boss but not unfair?
 - **Challenges round 2 (2026-11-10):** the Challenges tab in branches (movement, melee, danger, archery, shield, village).
   Bare Knuckles (fists on a zombie, not your first monster ever), Two for One (needs a weakened second monster or Wide
   Sweep), Quick Hands, Shockwave Combo (`/pam skill melee 30`, Shockwave perk, mace), Trick Shot, Skewered, Right Back at
@@ -1498,6 +1501,10 @@ override applied, typo warned).
   taken, so Right Back at You. Challenges are branches by kind, each a chain from easy to hard.
 - 2026-11-29: **Journal ink cost halved** (`journalInkPerChunk` 1 → 0.5, now a decimal): ink ran out much too fast,
   even with Steady Hand. Fractions carry over between chunks like Steady Hand's already did.
+- 2026-11-29: **Elites tougher, less gear.** They died almost as fast as normal mobs (+50% health ≈ one extra hit, and
+  the bestiary damage bonus on top). Health now grows with Rank: ×2 at Rank 0 → ×3 at Rank 100 (config `eliteHealth`,
+  a Ramp, replaces `eliteHealthBonus`: CHANGELOG note). Flat ×3 would be too hard for kids early on. New +0.5 knockback
+  resistance so they feel heavy. Gear drop 100% → 20% per piece, weapon too. Existing elites keep their old stats.
 
 ## Roadmap
 

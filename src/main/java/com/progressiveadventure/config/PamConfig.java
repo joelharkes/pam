@@ -284,9 +284,15 @@ public class PamConfig {
 	public double eliteChanceStart = 0.02;
 	public double eliteChancePerRank = 0.001;
 	public double eliteChanceMax = 0.10;
-	public double eliteHealthBonus = 0.5;
+	// Extra health on top of the mob's own: +100% (x2) at Rank 0 -> +200% (x3) at Rank 100
+	public Ramp eliteHealth = new Ramp(0, 1.0, 100, 2.0);
 	public double eliteDamageBonus = 0.25;
 	public double eliteScaleBonus = 0.2;
+	// Added to knockback resistance (1.0 = no knockback)
+	public double eliteKnockbackResistance = 0.5;
+	// Chance for each armor piece and the weapon to drop, rolled on its own (player kills only, with random wear;
+	// Looting adds a little)
+	public double eliteGearDropChance = 0.2;
 	// Elite gear: every armor slot is rolled on its own (at least 1 piece), and every piece and the weapon roll
 	// their own material. Material odds are weights per rank; between two rows they shift smoothly.
 	public Ramp eliteArmorPieceChance = new Ramp(0, 0.35, 160, 0.95);

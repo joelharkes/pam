@@ -56,6 +56,7 @@ public final class Elites {
 	private static final Identifier HEALTH_MODIFIER = ProgressiveAdventure.id("elite_health");
 	private static final Identifier DAMAGE_MODIFIER = ProgressiveAdventure.id("elite_damage");
 	private static final Identifier SCALE_MODIFIER = ProgressiveAdventure.id("elite_scale");
+	private static final Identifier KNOCKBACK_MODIFIER = ProgressiveAdventure.id("elite_knockback_resistance");
 	private static final Identifier SWIFT_MODIFIER = ProgressiveAdventure.id("elite_swift");
 	private static final EquipmentSlot[] ARMOR_SLOTS = {EquipmentSlot.HEAD, EquipmentSlot.CHEST, EquipmentSlot.LEGS, EquipmentSlot.FEET};
 	private static final String[] ARMOR_PIECES = {"helmet", "chestplate", "leggings", "boots"};
@@ -169,9 +170,15 @@ public final class Elites {
 	private static void makeElite(ServerLevel level, Mob mob, int rank, RandomSource random, EliteTrait trait) {
 		PamConfig config = PamConfig.get();
 		mob.setAttached(PamAttachments.ELITE_RANK, rank);
-		addModifier(mob, Attributes.MAX_HEALTH, HEALTH_MODIFIER, config.eliteHealthBonus);
+		addModifier(mob, Attributes.MAX_HEALTH, HEALTH_MODIFIER, config.eliteHealth.at(rank));
 		addModifier(mob, Attributes.ATTACK_DAMAGE, DAMAGE_MODIFIER, config.eliteDamageBonus);
 		addModifier(mob, Attributes.SCALE, SCALE_MODIFIER, config.eliteScaleBonus);
+		AttributeInstance knockback = mob.getAttribute(Attributes.KNOCKBACK_RESISTANCE);
+		if (knockback != null && config.eliteKnockbackResistance != 0) {
+			// ADD_VALUE: the base is 0 for most mobs, so a multiplier would do nothing
+			knockback.addPermanentModifier(new AttributeModifier(KNOCKBACK_MODIFIER, config.eliteKnockbackResistance,
+					AttributeModifier.Operation.ADD_VALUE));
+		}
 		mob.setHealth(mob.getMaxHealth());
 
 		if (trait == null && random.nextDouble() < config.eliteTraitChance.at(rank)) {
@@ -209,11 +216,12 @@ public final class Elites {
 			weapon = new ItemStack(BuiltInRegistries.ITEM.getValue(Identifier.parse(sword)));
 		}
 		mob.setItemSlot(EquipmentSlot.MAINHAND, maybeEnchant(level, weapon, rank, random));
-		// 1.0 = always drops, but only for player kills and with random wear (vanilla rules below 1.0)
+		// Vanilla rules for a chance up to 1.0: only player kills, random wear, Looting adds a little
+		float dropChance = (float) config.eliteGearDropChance;
 		for (EquipmentSlot slot : ARMOR_SLOTS) {
-			mob.setDropChance(slot, 1.0f);
+			mob.setDropChance(slot, dropChance);
 		}
-		mob.setDropChance(EquipmentSlot.MAINHAND, 1.0f);
+		mob.setDropChance(EquipmentSlot.MAINHAND, dropChance);
 	}
 
 	private static void addModifier(Mob mob, Holder<Attribute> attribute, Identifier id, double amount) {
