@@ -335,9 +335,9 @@ public class PamConfig {
 	public int summonerHelpers = 2;
 
 	// Explorer's Journal: draws the chunks within this radius (in chunks) around a player who carries one. Each chunk
-	// drawn for the first time costs ink; redrawing is free. Refills: item id → ink per item.
+	// drawn for the first time costs ink (fractions add up over chunks); redrawing is free. Refills: item id → ink per item.
 	public int journalDrawRadius = 2;
-	public int journalInkPerChunk = 1;
+	public double journalInkPerChunk = 0.5;
 	public int journalMaxInk = 128;
 	public int journalStartInk = 16;
 	public Map<String, Integer> journalInkRefills = Map.of(

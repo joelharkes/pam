@@ -728,7 +728,7 @@ is ours.)
   map colours. Everyone who carries a journal draws into it and every journal shows all of it.
 - **Drawing:** every second, for each player in the Overworld who carries a journal (anywhere in the inventory),
   the loaded chunks within `journalDrawRadius` (2) are drawn, nearest first. A chunk drawn for the first time costs
-  `journalInkPerChunk` (1) ink from the **first** journal in the inventory; chunks someone else drew are free.
+  `journalInkPerChunk` (0.5; was 1 in 0.8.0, halved because ink ran out too fast) ink from the **first** journal in the inventory; chunks someone else drew are free.
   Redrawing is free: the chunk you stand in every second, plus one other chunk in reach per second, so builds show
   up. Colours and shading follow vanilla's map at 1 pixel per block. Creative players pay no ink.
 - **Ink:** shown as a blue bar on the item (red when empty) and "Ink: 37 / 128" in the tooltip. Refill by clicking
@@ -1496,6 +1496,8 @@ override applied, typo warned).
   the challenge: the user finds the timing harder than the count), Bare Knuckles, Two for One, Quick Hands, Trick Shot,
   Skewered, and Shockwave Combo now ("later" meant late game, not build later). Vanilla's "Return to Sender" name is
   taken, so Right Back at You. Challenges are branches by kind, each a chain from easy to hard.
+- 2026-11-29: **Journal ink cost halved** (`journalInkPerChunk` 1 → 0.5, now a decimal): ink ran out much too fast,
+  even with Steady Hand. Fractions carry over between chunks like Steady Hand's already did.
 
 ## Roadmap
 
