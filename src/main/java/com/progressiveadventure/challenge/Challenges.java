@@ -3,6 +3,7 @@ package com.progressiveadventure.challenge;
 import com.progressiveadventure.ProgressiveAdventure;
 import com.progressiveadventure.data.PamAttachments;
 import com.progressiveadventure.milestone.Milestones;
+import com.progressiveadventure.skill.Melee;
 import com.progressiveadventure.world.Elites;
 
 import net.minecraft.advancements.AdvancementHolder;
@@ -251,7 +252,7 @@ public final class Challenges {
 			return;
 		}
 		int tick = player.level().getServer().getTickCount();
-		boolean melee = source.getDirectEntity() == player;
+		boolean melee = Melee.meleeAttacker(source) == player;
 		if (melee && player.getMainHandItem().isEmpty() && victim instanceof Zombie && !firstKill) {
 			Milestones.grant(player, Milestones.BARE_KNUCKLES);
 		}

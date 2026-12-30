@@ -1,7 +1,9 @@
 package com.progressiveadventure.mixin;
 
+import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
+import com.llamalad7.mixinextras.sugar.Local;
 import com.progressiveadventure.world.Elites;
 import com.progressiveadventure.world.MobUnlocks;
 
@@ -12,6 +14,7 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.MobCategory;
 import net.minecraft.world.level.NaturalSpawner;
+import net.minecraft.world.level.ServerLevelAccessor;
 import net.minecraft.world.level.StructureManager;
 import net.minecraft.world.level.biome.MobSpawnSettings.SpawnerData;
 import net.minecraft.world.level.chunk.ChunkGenerator;
@@ -33,6 +36,14 @@ public class NaturalSpawnerMixin {
 		if (picked.isPresent()) {
 			cir.setReturnValue(MobUnlocks.filterNaturalSpawn(level, structureManager, generator, category, random, pos, picked.get()));
 		}
+	}
+
+	// Animals placed in new land. Vanilla's never need a rank, but another mod's dangerous mobs can be in the animal group.
+	// An empty result makes vanilla skip the group. Runs on the chunk generation threads.
+	@ModifyExpressionValue(method = "spawnMobsForChunkGeneration", at = @At(value = "INVOKE",
+			target = "Lnet/minecraft/util/random/WeightedList;getRandom(Lnet/minecraft/util/RandomSource;)Ljava/util/Optional;"))
+	private static Optional<SpawnerData> pam$mobUnlocksInNewChunk(Optional<SpawnerData> picked, @Local(argsOnly = true) ServerLevelAccessor level) {
+		return picked.filter(data -> !MobUnlocks.isLockedInNewChunk(level.getLevel(), data.type()));
 	}
 
 	// Only the regular spawn loop, not chunk generation (which only spawns animals anyway)

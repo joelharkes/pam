@@ -114,6 +114,7 @@ server (`runServer`) and client, then re-read the vanilla code marked "re-read".
 | `FoodDataMixin` (Steady Healing) | every `addExhaustion` in `FoodData.tick` (two in 26.2) | only the natural healing costs |
 | `FoodDataMixin` (Quick Healing, Deep Reserves) | 1st constant `80` and the constant `18` in `FoodData.tick` | the healing timer (the 2nd `80` is starving) and the food level for healing without saturation |
 | `PlayerMixin` Whirlwind | `getEntitiesOfClass` and `isAlliedTo` in `Player.doSweepAttack` | the sweep's target search and team filter; the 3-block distance check (Whirlwind's radius) |
+| `NaturalSpawnerMixin` (dinosaurs in new land) | every `WeightedList.getRandom` in `NaturalSpawner.spawnMobsForChunkGeneration` (one in 26.2) | the pick of the animal type; an empty result skips the group |
 | `RaidMixin` (Safe and Sound) | every `PlayerTrigger.trigger` in `Raid.tick` (one in 26.2: `RAID_WIN`) | only the raid-won call for each hero |
 | Client `ItemInHandRendererMixin` (journal in hand) | every `ItemStack.has` in `ItemInHandRenderer.submitArmWithItem` (one in 26.2) | the "is this a map?" check (`has(MAP_ID)`) |
 

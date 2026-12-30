@@ -259,15 +259,18 @@ public class PamConfig {
 	public double ricochetRange = 8.0;
 	public double ricochetMinSpeed = 1.5;
 
-	// Mob unlocks: an Overworld hostile mob in this list only spawns naturally once the lowest Adventure Rank
-	// among players within 128 blocks reaches its rank. Unlisted mobs (zombies, other mods) always spawn.
+	// Mob unlocks: an Overworld mob in this list only spawns naturally once the lowest Adventure Rank
+	// among players within 128 blocks reaches its rank. Unlisted mobs (zombies, animals, most other mods) always spawn.
+	// Mobs of a mod that isn't installed are skipped, so other mods' mobs can be listed safely.
 	public boolean mobUnlocksEnabled = true;
 	public List<MobUnlock> mobUnlocks = List.of(
 			new MobUnlock("skeletons", 10, List.of("minecraft:skeleton", "minecraft:stray", "minecraft:bogged", "minecraft:parched")),
+			new MobUnlock("raptors", 15, List.of("jurassic_cages:raptor")),
 			new MobUnlock("creepers", 18, List.of("minecraft:creeper")),
 			new MobUnlock("spiders", 20, List.of("minecraft:spider", "minecraft:cave_spider")),
 			new MobUnlock("drowned", 20, List.of("minecraft:drowned")),
 			new MobUnlock("endermen", 30, List.of("minecraft:enderman")),
+			new MobUnlock("giant_dinosaurs", 35, List.of("jurassic_cages:trex", "jurassic_cages:spinosaurus", "jurassic_cages:mosasaurus")),
 			new MobUnlock("slimes", 40, List.of("minecraft:slime", "minecraft:sulfur_cube")),
 			new MobUnlock("witches", 50, List.of("minecraft:witch")),
 			new MobUnlock("patrols", 50, List.of("minecraft:pillager")));

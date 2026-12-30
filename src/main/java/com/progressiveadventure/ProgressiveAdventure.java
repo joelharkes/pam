@@ -72,6 +72,7 @@ public class ProgressiveAdventure implements ModInitializer {
 			Waypoints.onServerStopped();
 			Journals.onServerStopped();
 			Challenges.onServerStopped();
+			MobUnlocks.onServerStopped();
 			BestiaryInfo.clearCache();
 		});
 		ServerLifecycleEvents.END_DATA_PACK_RELOAD.register((server, resourceManager, success) -> BestiaryInfo.clearCache());
@@ -152,6 +153,7 @@ public class ProgressiveAdventure implements ModInitializer {
 		ServerTickEvents.END_SERVER_TICK.register(server -> {
 			if (server.getTickCount() % 20 == 0) {
 				Trackers.tick(server);
+				MobUnlocks.tick(server);
 				DeathPerks.tick(server);
 			}
 			MovementPerks.tick(server);

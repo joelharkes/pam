@@ -15,6 +15,8 @@ hearts, faster hunger) and grows stronger through milestones and by doing things
   into its pillar when it gets built.
 - Naming: [GLOSSARY.md](GLOSSARY.md) lists the words for things (Minecraft's vs ours, in-game vs code). Check it
   before naming something; add new terms when you build them.
+- Our other mods (Jurassic Cages, War Mod, Construction Mod) must keep working next to PAM, in any combination: read
+  [docs/mod-compatibility.md](docs/mod-compatibility.md) before changing spawning, damage or shared mixins, and on every update.
 - Performance review (fixed and open items): [PERFORMANCE.md](PERFORMANCE.md)
 - Code/design audit (bugs, smaller issues, doc drift; fixed and open items): [AUDIT.md](AUDIT.md). Its **Minecraft
   update checklist** lists the hooks that can break silently: go through it on every Minecraft update, and add to it
@@ -133,7 +135,7 @@ hearts, faster hunger) and grows stronger through milestones and by doing things
 - `bestiary/Bestiary`: familiarity tiers → damage multiplier, what each tier unlocks (labels known/familiar/expert/master),
   assist kills (CombatTracker entries via `CombatTrackerAccessor`), Master double loot, collections; `BestiaryInfo`:
   answers the mob page's request (drop chances sampled from the loot table, cached; unlock rank; elite traits)
-- `world/MobUnlocks`: which hostile mobs may spawn naturally at a rank (lowest rank of nearby players),
+- `world/MobUnlocks`: which listed mobs may spawn naturally at a rank (lowest rank of nearby players; in new land, of everyone online),
   unlock messages, "next unlock" for the snapshot; `world/Elites`: extra gear on normal mobs, elites
   (persistent `ELITE_RANK` attachment on the mob), elite XP/loot/milestone; `world/EliteTrait`: traits
   (persistent `ELITE_TRAIT`; Leaping goal re-added on every entity load since goals aren't saved); `world/EliteMap`: treasure and explorer maps elites drop

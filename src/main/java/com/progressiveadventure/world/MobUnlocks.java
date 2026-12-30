@@ -5,12 +5,15 @@ import com.progressiveadventure.config.PamConfig;
 import com.progressiveadventure.config.PamConfig.MobUnlock;
 import com.progressiveadventure.data.PamAttachments;
 
+import net.fabricmc.loader.api.FabricLoader;
+
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
+import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.util.RandomSource;
@@ -32,9 +35,10 @@ import java.util.Map;
 import java.util.Optional;
 
 /**
- * Overworld hostile mobs unlock one group at a time as Adventure Rank goes up. Near several players, the lowest
- * rank counts. Only natural spawns from the biome list are affected: structures, spawners and other mods' mobs
- * (unless listed in the config) are left alone.
+ * Overworld mobs in the config list unlock one group at a time as Adventure Rank goes up. Near several players, the
+ * lowest rank counts. Only natural spawns from the biome list are affected: structures, spawners and unlisted mobs
+ * (animals, most other mods' mobs) are left alone. Dangerous mobs of other mods can use any spawn group: the dinosaurs
+ * of Jurassic Cages spawn like animals, also when new land is generated.
  */
 public final class MobUnlocks {
 	/**
@@ -45,7 +49,12 @@ public final class MobUnlocks {
 	private static final double PLAYER_RADIUS = 128;
 
 	/** Rank needed per locked mob type, built from the config once mobs are registered (asked on every spawn attempt). */
-	private static Map<EntityType<?>, Integer> requiredRanks;
+	private static volatile Map<EntityType<?>, Integer> requiredRanks;
+	/**
+	 * Lowest Adventure Rank among online players, 0 when nobody is online. For chunk generation: that runs on other
+	 * threads, which must not read players, and mostly further away from them than {@link #PLAYER_RADIUS}.
+	 */
+	private static volatile int lowestOnlineRank;
 
 	private MobUnlocks() {
 	}
@@ -57,6 +66,9 @@ public final class MobUnlocks {
 			for (String mob : unlock.mobs()) {
 				Identifier id = Identifier.tryParse(mob);
 				Optional<EntityType<?>> type = id == null ? Optional.empty() : BuiltInRegistries.ENTITY_TYPE.getOptional(id);
+				if (type.isEmpty() && id != null && !FabricLoader.getInstance().isModLoaded(id.getNamespace())) {
+					continue; // a mob of a mod that isn't installed
+				}
 				if (type.isEmpty()) {
 					ProgressiveAdventure.LOGGER.warn("Unknown mob '{}' in mob unlock '{}'", mob, unlock.name());
 				} else {
@@ -74,6 +86,24 @@ public final class MobUnlocks {
 			loadConfig();
 		}
 		return requiredRanks.getOrDefault(type, 0);
+	}
+
+	/** Every second. */
+	public static void tick(MinecraftServer server) {
+		lowestOnlineRank = server.getPlayerList().getPlayers().stream()
+				.filter(player -> !player.isSpectator())
+				.mapToInt(player -> PamAttachments.snapshot(player).rank())
+				.min().orElse(0);
+	}
+
+	public static void onServerStopped() {
+		lowestOnlineRank = 0;
+	}
+
+	/** Whether this mob may not be placed in newly generated land. Safe to call from the generation threads. */
+	public static boolean isLockedInNewChunk(ServerLevel level, EntityType<?> type) {
+		int required = requiredRank(type);
+		return required > 0 && lowestOnlineRank < required && PamConfig.get().mobUnlocksEnabled && level.dimension() == Level.OVERWORLD;
 	}
 
 	/** Lowest Adventure Rank among non-spectator players near the position, or MAX_VALUE if nobody is near. */
@@ -103,7 +133,7 @@ public final class MobUnlocks {
 	 */
 	public static Optional<SpawnerData> filterNaturalSpawn(ServerLevel level, StructureManager structureManager, ChunkGenerator generator,
 			MobCategory category, RandomSource random, BlockPos pos, SpawnerData picked) {
-		if (category != MobCategory.MONSTER || !isLockedAt(level, picked.type(), pos)) {
+		if (!isLockedAt(level, picked.type(), pos)) {
 			return Optional.of(picked);
 		}
 		Holder<Biome> biome = level.getBiome(pos);
@@ -121,13 +151,18 @@ public final class MobUnlocks {
 		return WeightedList.of(unlocked).getRandom(random);
 	}
 
+	/** Whether any mob of this group is in the game: groups of a mod that isn't installed are never shown. */
+	private static boolean exists(MobUnlock unlock) {
+		return unlock.mobs().stream().map(Identifier::tryParse).anyMatch(id -> id != null && BuiltInRegistries.ENTITY_TYPE.containsKey(id));
+	}
+
 	/** The next group to unlock after this rank, if any. */
 	public static Optional<MobUnlock> next(int rank) {
 		if (!PamConfig.get().mobUnlocksEnabled) {
 			return Optional.empty();
 		}
 		return PamConfig.get().mobUnlocks.stream()
-				.filter(unlock -> unlock.rank() > rank)
+				.filter(unlock -> unlock.rank() > rank && exists(unlock))
 				.min(Comparator.comparingInt(MobUnlock::rank));
 	}
 
@@ -137,7 +172,7 @@ public final class MobUnlocks {
 			return;
 		}
 		PamConfig.get().mobUnlocks.stream()
-				.filter(unlock -> unlock.rank() > oldRank && unlock.rank() <= newRank)
+				.filter(unlock -> unlock.rank() > oldRank && unlock.rank() <= newRank && exists(unlock))
 				.sorted(Comparator.comparingInt(MobUnlock::rank))
 				.forEach(unlock -> player.sendSystemMessage(Component.translatable("message.progressive_adventure.mob_unlocked",
 						groupName(unlock.name())).withStyle(ChatFormatting.DARK_RED)));

@@ -50,10 +50,13 @@ public final class Melee {
 		return Skills.bonus(Skill.MELEE, Skills.level(player, Skill.MELEE));
 	}
 
-	/** The player behind this damage if they dealt it by hand (not arrows, thorns or explosions), or null. */
-	private static ServerPlayer meleeAttacker(DamageSource source) {
+	/**
+	 * The player behind this damage if they dealt it by hand (not arrows, thorns or explosions), or null. Other mods' guns
+	 * hit without a projectile entity, so the player is the direct source; their damage type is tagged as a projectile.
+	 */
+	public static ServerPlayer meleeAttacker(DamageSource source) {
 		if (source.getEntity() instanceof ServerPlayer player && source.getDirectEntity() == player
-				&& !source.is(DamageTypes.THORNS) && !source.is(DamageTypeTags.IS_EXPLOSION)) {
+				&& !source.is(DamageTypes.THORNS) && !source.is(DamageTypeTags.IS_EXPLOSION) && !source.is(DamageTypeTags.IS_PROJECTILE)) {
 			return player;
 		}
 		return null;

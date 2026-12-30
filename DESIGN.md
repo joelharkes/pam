@@ -448,9 +448,11 @@ reaches vanilla danger fairly quickly.
 |------|--------------------------------------------------|------------------------|
 | 0    | Zombies (incl. husks, zombie villagers)          | ~⅙                     |
 | 10   | Skeletons (incl. strays, bogged, parched)        | ~⅓                     |
+| 15   | Raptors (only with Jurassic Cages)               |                        |
 | 18   | Creepers                                         | ~½                     |
 | 20   | Spiders (incl. cave spiders), drowned            | ~⅔                     |
 | 30   | Endermen                                         |                        |
+| 35   | T-Rex, Spinosaurus, Mosasaurus (only with Jurassic Cages) |               |
 | 40   | Slimes (incl. sulfur cubes)                      |                        |
 | 50   | Witches, pillager patrols                        | vanilla                |
 
@@ -458,8 +460,10 @@ reaches vanilla danger fairly quickly.
   that spawn group is skipped. Night 1 has about vanilla's number of zombies and
   nothing else. Config `lockedMobReplacementChance` (default 0) can instead replace a
   locked mob with an unlocked one from the same biome, if nights feel too empty.
-- **Only hostile mobs:** animals spawn in their own category with their own cap and are
-  never touched.
+- **Only listed mobs:** normal animals are never touched. The spawn group doesn't matter: the dinosaurs of Jurassic
+  Cages count as animals for spawning. In newly generated land the lowest rank of everyone online counts (nobody
+  online = Rank 0); they can still appear there later through normal spawning.
+- **Other mods:** groups of a mod that isn't installed are skipped and never shown.
 - **Multiplayer:** the lowest rank among non-spectator players within 128 blocks of the
   spawn counts, so the world stays kid-friendly around a kid.
 - **Visible:** chat message when a group unlocks ("New danger: Creepers can now
@@ -1335,9 +1339,16 @@ Players can suggest more through the GitHub issue forms.
 - 2026-11-29: **0.9.0 released** (tag `v0.9.0`, Alpha): Nether map in the Explorer's Journal, journal ink halved per chunk,
   tougher elites (health x2 to x3 with Rank, knockback resistance, 20% gear drops). Released before playtesting these (user's call).
 
+- 2026-12-30: **Works with the other mods in `~/dev`** (Jurassic Cages, War Mod, Construction Mod), without needing them.
+  Raptors unlock at Rank 15, the T-Rex, Spinosaurus and Mosasaurus at 35: a T-Rex bite (6 hearts) kills a new 5-heart player.
+  Damage tagged `#minecraft:is_projectile` never counts as melee, so guns that hit instantly give no Melee XP. See
+  [docs/mod-compatibility.md](docs/mod-compatibility.md).
+
 ## Playtest checklist
 
 Built but not confirmed by the user's playtest yet; don't assume these work or feel right:
+- **Dinosaur ranks (2026-12-30, needs Jurassic Cages):** raptors at 15 and giants at 35 feel right? None before that, also in
+  new land. The unlock messages show only with Jurassic Cages installed.
 - **Journal ink halved and Nether map (2026-11-29):** ink lasts twice as long (0.5 per new chunk). In the Nether the
   journal draws biome colours, see-through lava, fortress/bastion/ruined portal shapes; hover names them. Check: colours
   readable, lava seas look right (not everywhere, not missing), fortress shape matches the real bridges, markers and a
