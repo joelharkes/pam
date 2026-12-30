@@ -139,6 +139,16 @@ Everything you don't list follows the mod's defaults, so when an update rebalanc
 you get the new numbers automatically. A list setting is replaced as a whole. On a server, or
 when you open a world to LAN, the settings of the server (the host) count.
 
+## Works well with
+
+These mods are made to run together with PAM, in any combination (use versions for the same Minecraft version):
+
+- [Jurassic Cages](https://github.com/joelharkes/jurassic-cages): prehistoric animals, and cages to catch them
+- [War Mod](https://github.com/joelharkes/war-mod): guns, bombs, a tank and a missile truck
+- [Construction Mod](https://github.com/joelharkes/construction-mod): blueprints that build a whole building
+
+With Jurassic Cages, raptors unlock at Adventure Rank 15 and the giant hunters (T-Rex, Spinosaurus, Mosasaurus) at 35.
+
 ## Known limitations
 
 - **Removing PAM** from a world doesn't reset hearts: players keep the max health they had.
