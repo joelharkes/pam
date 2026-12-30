@@ -105,7 +105,7 @@ public final class Achievements {
 		if (root.holder().id().equals(ProgressiveAdventure.id("root"))) {
 			return Component.translatable("screen.progressive_adventure.achievements.group.mod");
 		}
-		return root.advancement().display().map(DisplayInfo::getTitle).orElse(Component.literal(root.holder().id().getNamespace()));
+		return root.advancement().display().map(DisplayInfo::title).orElse(Component.literal(root.holder().id().getNamespace()));
 	}
 
 	/** Depth first, so an achievement sits next to the ones it leads to. Tab roots aren't listed: they give no Rank. */
@@ -113,7 +113,7 @@ public final class Achievements {
 		List<AdvancementNode> children = new ArrayList<>();
 		node.children().forEach(children::add);
 		children.sort(Comparator.<AdvancementNode>comparingInt(child -> siblingOrder(child.holder().id()))
-				.thenComparingInt(child -> child.advancement().display().map(display -> difficulty(display.getType())).orElse(0))
+				.thenComparingInt(child -> child.advancement().display().map(display -> difficulty(display.type())).orElse(0))
 				.thenComparing(child -> child.holder().id().toString()));
 		for (AdvancementNode child : children) {
 			child.advancement().display().ifPresent(display -> entries.add(entry(player, child, display)));
@@ -153,8 +153,8 @@ public final class Achievements {
 		if (COUNT_ONLY.contains(holder.id())) {
 			missing.clear();
 		}
-		return new Entry(holder.id().toString(), display.getTitle(), display.getDescription(), display.getIcon().create(),
-				display.isHidden() && !progress.isDone(), progress.isDone(), parentDone, Progression.perkPoints(holder), completed, total,
+		return new Entry(holder.id().toString(), display.title(), display.description(), display.icon().create(),
+				display.hidden() && !progress.isDone(), progress.isDone(), parentDone, Progression.perkPoints(holder), completed, total,
 				List.copyOf(missing));
 	}
 
@@ -175,7 +175,7 @@ public final class Achievements {
 		}
 		boolean done = player.getAdvancements().getOrStartProgress(holder).isDone();
 		PlayerProgress progress = PamAttachments.progress(player);
-		if (done || holder.value().display().get().isHidden() || tip != progress.tipsBoughtOf(advancement) + 1) {
+		if (done || holder.value().display().get().hidden() || tip != progress.tipsBoughtOf(advancement) + 1) {
 			return;
 		}
 		List<Integer> costs = PamConfig.get().achievementTipCosts;

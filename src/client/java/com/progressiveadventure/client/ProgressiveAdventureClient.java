@@ -18,7 +18,7 @@ import net.fabricmc.fabric.api.client.rendering.v1.ClientTooltipComponentCallbac
 
 import net.minecraft.client.KeyMapping;
 
-import org.lwjgl.glfw.GLFW;
+import com.mojang.blaze3d.platform.InputConstants;
 
 public class ProgressiveAdventureClient implements ClientModInitializer {
 	private static final KeyMapping.Category CATEGORY = KeyMapping.Category.register(ProgressiveAdventure.id("main"));
@@ -26,7 +26,7 @@ public class ProgressiveAdventureClient implements ClientModInitializer {
 	@Override
 	public void onInitializeClient() {
 		KeyMapping openScreen = KeyMappingHelper.registerKeyMapping(new KeyMapping(
-				"key.progressive_adventure.open_screen", InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_K, CATEGORY));
+				"key.progressive_adventure.open_screen", InputConstants.Type.KEYBOARD, InputConstants.KEY_K, CATEGORY));
 
 		ClientPlayNetworking.registerGlobalReceiver(OpenWaypointNamePayload.TYPE, (payload, context) ->
 				context.client().gui.setScreen(new WaypointNameScreen(payload.pos(), payload.shardCost(), payload.currentName())));

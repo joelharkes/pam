@@ -1,7 +1,9 @@
 package com.progressiveadventure.client.screen;
 
+import com.mojang.blaze3d.platform.InputConstants;
 import com.progressiveadventure.ProgressiveAdventure;
 import com.progressiveadventure.client.JournalClient;
+import com.progressiveadventure.client.JournalTexture;
 import com.progressiveadventure.journal.ExplorersJournalItem;
 import com.progressiveadventure.journal.JournalInk;
 import com.progressiveadventure.journal.Journals;
@@ -16,8 +18,7 @@ import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.client.player.LocalPlayer;
-import net.minecraft.client.renderer.RenderPipelines;
-import net.minecraft.client.renderer.texture.DynamicTexture;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.core.GlobalPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
@@ -60,7 +61,7 @@ public class JournalScreen extends Screen {
 	private int viewRight;
 	private int viewBottom;
 
-	private DynamicTexture texture;
+	private JournalTexture texture;
 	private int textureWidth;
 	private int textureHeight;
 	private String paintedKey = "";
@@ -82,7 +83,7 @@ public class JournalScreen extends Screen {
 	@Override
 	public void removed() {
 		if (texture != null) {
-			minecraft.getTextureManager().release(MAP_TEXTURE);
+			texture.close();
 			texture = null;
 		}
 	}
@@ -109,14 +110,16 @@ public class JournalScreen extends Screen {
 	}
 
 	@Override
-	public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
-		super.extractRenderState(graphics, mouseX, mouseY, partialTick);
+	public void extractRenderState(GuiGraphicsExtractor graphics) {
+		int mouseX = graphics.mouseX();
+		int mouseY = graphics.mouseY();
+		super.extractRenderState(graphics);
 		LocalPlayer player = minecraft.player;
 		if (player == null) {
 			return;
 		}
 		centerButton.active = !following;
-		graphics.blit(RenderPipelines.GUI_TEXTURED, BACKGROUND, viewLeft - BORDER, viewTop - BORDER, 0, 0,
+		graphics.blit(GuiPipeline.TEXTURED, BACKGROUND, viewLeft - BORDER, viewTop - BORDER, 0, 0,
 				viewRight - viewLeft + 2 * BORDER, viewBottom - viewTop + 2 * BORDER, 64, 64, 64, 64);
 		graphics.text(font, title, (width - font.width(title)) / 2, viewTop - BORDER - 12, 0xFFFFFFFF);
 
@@ -178,10 +181,9 @@ public class JournalScreen extends Screen {
 		int height = (viewBottom - viewTop) / texelSize + 2;
 		if (texture == null || width != textureWidth || height != textureHeight) {
 			if (texture != null) {
-				minecraft.getTextureManager().release(MAP_TEXTURE);
+				texture.close();
 			}
-			texture = new DynamicTexture(() -> "Explorer's Journal map", width, height, true);
-			minecraft.getTextureManager().register(MAP_TEXTURE, texture);
+			texture = new JournalTexture(MAP_TEXTURE, width, height);
 			textureWidth = width;
 			textureHeight = height;
 			paintedKey = "";
@@ -191,12 +193,12 @@ public class JournalScreen extends Screen {
 		String key = map + "," + minX + "," + minZ + "," + step + "," + JournalClient.changes();
 		if (!key.equals(paintedKey)) {
 			paintedKey = key;
-			JournalClient.paint(texture.getPixels(), map, width, height, minX, minZ, step);
+			JournalClient.paint(texture.pixels(), map, width, height, minX, minZ, step);
 			texture.upload();
 		}
 		int x = (int) Math.round(screenX(minX));
 		int y = (int) Math.round(screenY(minZ));
-		graphics.blit(RenderPipelines.GUI_TEXTURED, MAP_TEXTURE, x, y, 0, 0, width * texelSize, height * texelSize,
+		graphics.blit(GuiPipeline.TEXTURED, MAP_TEXTURE, x, y, 0, 0, width * texelSize, height * texelSize,
 				width, height, width, height);
 	}
 
@@ -216,7 +218,7 @@ public class JournalScreen extends Screen {
 			if (x < viewLeft - MARKER_SIZE || x > viewRight + MARKER_SIZE || y < viewTop - MARKER_SIZE || y > viewBottom + MARKER_SIZE) {
 				continue;
 			}
-			graphics.blitSprite(RenderPipelines.GUI_TEXTURED, JournalClient.sprite(JournalClient.spriteOf(marker)),
+			graphics.blitSprite(GuiPipeline.TEXTURED, JournalClient.sprite(JournalClient.spriteOf(marker)),
 					x - MARKER_SIZE / 2, y - MARKER_SIZE / 2, MARKER_SIZE, MARKER_SIZE);
 			if (showNames && !marker.name().isEmpty()
 					&& (marker.kind() == JournalMarkersPayload.KIND_MARKER || marker.kind() == JournalMarkersPayload.KIND_WAYPOINT)) {
@@ -241,7 +243,7 @@ public class JournalScreen extends Screen {
 			// The sprite points up (north); facing south is yaw 0
 			graphics.pose().rotate((float) Math.toRadians(player.getYRot() + 180));
 		}
-		graphics.blitSprite(RenderPipelines.GUI_TEXTURED, JournalClient.sprite(compass ? "player" : "player_off_map"),
+		graphics.blitSprite(GuiPipeline.TEXTURED, JournalClient.sprite(compass ? "player" : "player_off_map"),
 				-MARKER_SIZE / 2, -MARKER_SIZE / 2, MARKER_SIZE, MARKER_SIZE);
 		graphics.pose().popMatrix();
 	}
@@ -323,11 +325,11 @@ public class JournalScreen extends Screen {
 		if (!isInView(event.x(), event.y()) || minecraft.player == null || JournalClient.mapOf(minecraft.player) < 0) {
 			return false;
 		}
-		if (event.button() == 0) {
+		if (event.button() == InputConstants.MOUSE_BUTTON_LEFT) {
 			dragging = true;
 			return true;
 		}
-		if (event.button() == 1) {
+		if (event.button() == InputConstants.MOUSE_BUTTON_RIGHT) {
 			onRightClick(event.x(), event.y());
 			return true;
 		}
@@ -375,7 +377,7 @@ public class JournalScreen extends Screen {
 		if (!isInView(mouseX, mouseY) || scrollY == 0) {
 			return super.mouseScrolled(mouseX, mouseY, scrollX, scrollY);
 		}
-		int newZoom = Mth.clamp(zoom + (scrollY > 0 ? 1 : -1), 0, ZOOMS.length - 1);
+		int newZoom = Math.clamp(zoom + (scrollY > 0 ? 1 : -1), 0, ZOOMS.length - 1);
 		if (newZoom != zoom && !following) {
 			// Keep the spot under the mouse where it is
 			double worldX = leftBlock() + (mouseX - viewLeft) / pixelsPerBlock();

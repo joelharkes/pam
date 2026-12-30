@@ -10,10 +10,11 @@ import com.progressiveadventure.network.JournalMarkersPayload;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.LocalPlayer;
-import net.minecraft.client.renderer.ItemInHandRenderer;
+import net.minecraft.client.renderer.FirstPersonHandsAndItemsRenderer;
 import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.client.renderer.state.MapRenderState;
+import net.minecraft.client.renderer.state.level.FirstPersonHandsAndItemsRenderState;
 import net.minecraft.core.component.DataComponentType;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.ItemStack;
@@ -28,8 +29,8 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
  * Holding an Explorer's Journal shows its map in first person, like a vanilla map: the "is this a map?" check also
  * accepts the journal, and the map drawing itself uses the journal's texture and markers instead of map data.
  */
-@Mixin(ItemInHandRenderer.class)
-public class ItemInHandRendererMixin {
+@Mixin(FirstPersonHandsAndItemsRenderer.class)
+public class FirstPersonHandsMixin {
 	@Unique
 	private static final Identifier BACKGROUND = Identifier.withDefaultNamespace("textures/map/map_background.png");
 	@Unique
@@ -41,16 +42,18 @@ public class ItemInHandRendererMixin {
 		return original.call(stack, type) || stack.is(JournalContent.EXPLORERS_JOURNAL);
 	}
 
-	@Inject(method = "renderMap", at = @At("HEAD"), cancellable = true)
-	private void pam$renderJournal(PoseStack poseStack, SubmitNodeCollector submitNodeCollector, int lightCoords, ItemStack stack, CallbackInfo ci) {
+	@Inject(method = "submitMap", at = @At("HEAD"), cancellable = true)
+	private void pam$renderJournal(PoseStack poseStack, SubmitNodeCollector submitNodeCollector, int lightCoords, boolean mainHand,
+			FirstPersonHandsAndItemsRenderState hands, CallbackInfo ci) {
+		ItemStack stack = mainHand ? hands.mainHandItem : hands.offHandItem;
 		LocalPlayer player = Minecraft.getInstance().player;
 		if (!stack.is(JournalContent.EXPLORERS_JOURNAL) || player == null) {
 			return;
 		}
 		ci.cancel();
-		// Same placement as vanilla's renderMap
-		poseStack.mulPose(Axis.YP.rotationDegrees(180.0F));
-		poseStack.mulPose(Axis.ZP.rotationDegrees(180.0F));
+		// Same placement as vanilla's submitMap
+		poseStack.rotateDegrees(Axis.YP, 180.0F);
+		poseStack.rotateDegrees(Axis.ZP, 180.0F);
 		poseStack.scale(0.38F, 0.38F, 0.38F);
 		poseStack.translate(-0.5F, -0.5F, 0.0F);
 		poseStack.scale(0.0078125F, 0.0078125F, 0.0078125F);
@@ -78,7 +81,7 @@ public class ItemInHandRendererMixin {
 		boolean compass = JournalClient.hasCompass(player);
 		state.decorations.add(pam$decoration(compass ? "player" : "player_off_map", 0, 0,
 				compass ? JournalClient.mapRotation(player.getYRot()) : 0));
-		Minecraft.getInstance().getMapRenderer().render(state, poseStack, submitNodeCollector, false, lightCoords);
+		Minecraft.getInstance().getMapRenderer().submit(state, poseStack, submitNodeCollector, false, lightCoords);
 	}
 
 	/** dx/dz in blocks from the middle; map decorations use 2 units per map pixel. */

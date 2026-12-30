@@ -1,7 +1,5 @@
 package com.progressiveadventure.waypoint;
 
-import com.mojang.serialization.MapCodec;
-
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
@@ -21,17 +19,11 @@ import net.minecraft.world.phys.BlockHitResult;
  * the waypoint itself (name, owner) is stored in {@link Waypoints}.
  */
 public class WaypointStoneBlock extends Block {
-	public static final MapCodec<WaypointStoneBlock> CODEC = simpleCodec(WaypointStoneBlock::new);
 	public static final BooleanProperty ACTIVE = BooleanProperty.create("active");
 
 	public WaypointStoneBlock(Properties properties) {
 		super(properties);
 		registerDefaultState(stateDefinition.any().setValue(ACTIVE, false));
-	}
-
-	@Override
-	protected MapCodec<WaypointStoneBlock> codec() {
-		return CODEC;
 	}
 
 	@Override

@@ -110,13 +110,13 @@ server (`runServer`) and client, then re-read the vanilla code marked "re-read".
 | `KineticWeaponMixin` (Running Charge) | 1st `Vec3.dot` in `KineticWeapon.damageEntities` | the attacker's speed (`attackerLookVector.dot(getMotion(livingEntity))`) |
 | `FishingHookMixin` (bite speed, Keen Eye, Sea's Favor) | 1st, 2nd and 3rd `Mth.nextInt` in `FishingHook.catchingFish` | the reel-in window, the swim-up and the wait before a fish swims up |
 | `FishingHookMixin` (Campfire Catch) | the `ItemEntity` created in `FishingHook.retrieve` | must stay after the `fishing_rod_hooked` trigger, or Fish Collector never sees raw fish |
-| `ProjectileWeaponItemMixin` (Thrifty Quiver) | every `EnchantmentHelper.processAmmoUse` in `useAmmo` (one in 26.2); the 2nd `ItemStack` argument of `useAmmo` | a single ammo-count call; the projectile stack |
-| `FoodDataMixin` (Steady Healing) | every `addExhaustion` in `FoodData.tick` (two in 26.2) | only the natural healing costs |
+| `ProjectileWeaponItemMixin` (Thrifty Quiver) | every `EnchantmentHelper.processAmmoUse` in `useAmmo` (one in 26.4.1); the 2nd `ItemStack` argument of `useAmmo` | a single ammo-count call; the projectile stack |
+| `FoodDataMixin` (Steady Healing) | every `addExhaustion` in `FoodData.tick` (two in 26.4.1) | only the natural healing costs |
 | `FoodDataMixin` (Quick Healing, Deep Reserves) | 1st constant `80` and the constant `18` in `FoodData.tick` | the healing timer (the 2nd `80` is starving) and the food level for healing without saturation |
 | `PlayerMixin` Whirlwind | `getEntitiesOfClass` and `isAlliedTo` in `Player.doSweepAttack` | the sweep's target search and team filter; the 3-block distance check (Whirlwind's radius) |
-| `NaturalSpawnerMixin` (dinosaurs in new land) | every `WeightedList.getRandom` in `NaturalSpawner.spawnMobsForChunkGeneration` (one in 26.2) | the pick of the animal type; an empty result skips the group |
-| `RaidMixin` (Safe and Sound) | every `PlayerTrigger.trigger` in `Raid.tick` (one in 26.2: `RAID_WIN`) | only the raid-won call for each hero |
-| Client `ItemInHandRendererMixin` (journal in hand) | every `ItemStack.has` in `ItemInHandRenderer.submitArmWithItem` (one in 26.2) | the "is this a map?" check (`has(MAP_ID)`) |
+| `NaturalSpawnerMixin` (dinosaurs in new land) | every `WeightedList.getRandom` in `NaturalSpawner.spawnMobsForChunkGeneration` (one in 26.4.1) | the pick of the animal type; an empty result skips the group |
+| `RaidMixin` (Safe and Sound) | every `PlayerTrigger.trigger` in `Raid.tick` (one in 26.4.1: `RAID_WIN`) | only the raid-won call for each hero |
+| Client `FirstPersonHandsMixin` (journal in hand) | every `ItemStack.has` in `FirstPersonHandsAndItemsRenderer.submitArmWithItem` (one in 26.4.1) | the "is this a map?" check (`has(MAP_ID)`) |
 
 **Copies of vanilla rules (update by hand if vanilla changes):**
 
@@ -136,7 +136,7 @@ server (`runServer`) and client, then re-read the vanilla code marked "re-read".
 | `Targets.isFriendly` | shulkers extend `AbstractGolem` |
 | `Bestiary.onKill` (Master double loot) | `LivingEntity.shouldDropLoot` = not a baby (and the `mobDrops` game rule) |
 | `Journals.drawChunk`, `surface` | `MapItem.update` colours at scale 1: surface search, fluid handling, water depth and height shading |
-| Client `ItemInHandRendererMixin.pam$renderJournal` | `ItemInHandRenderer.renderMap` transforms and background quad; `MapRenderer.render` decoration units (2 per pixel) |
+| Client `FirstPersonHandsMixin.pam$renderJournal` | `FirstPersonHandsAndItemsRenderer.submitMap` transforms and background quad; `MapRenderer.submit` decoration units (2 per pixel) |
 | `JournalClient.mapRotation` | the player rotation in `MapItemSavedData` (16 steps) |
 | `Challenges` (Nailed the Landing) | fall damage is dealt before the landing tick is seen (so it spoils the fall); top fall speed under 5 blocks per tick (more = teleport) |
 | `Challenges` (Ghost, Untouchable) | night = `isDarkOutside()` (when beds work, about 545 s), Ghost needs 400 s of it |
@@ -144,6 +144,15 @@ server (`runServer`) and client, then re-read the vanilla code marked "re-read".
 | `Challenges.beforeDeath` (Bare Knuckles) | Fabric's `ALLOW_DEATH` runs before `die()`, so vanilla's kill triggers haven't fired yet |
 | `Trackers.trackWalking` | the on-foot `*_ONE_CM` statistics (a new way to walk would need adding) |
 | `EliteMap` | `ExplorationMapFunction` steps, and the structure tags, decorations, zoom and names in vanilla's loot tables and cartographer trades |
+
+**Hooks that compile but stop the game when a vanilla method gets another parameter or return type** (26.4 did this to
+`applyItemBlocking`, `getVisibilityPercent` and `EntityRenderDispatcher.shouldRender`): compare the signature of every hooked method.
+
+**Data files:** wrong JSON in an advancement stops every world from loading (`Failed to parse` in the log). Compare with
+vanilla's files (26.3/26.4: `functions` became `modifier`, `conditions` became `condition`,
+`function`/`condition` ids became `type`, `recipe_unlocked` wants `recipes`) and open a new world.
+
+**Input:** use the `InputConstants` names, never numbers. 26.3 renumbered the mouse buttons (left 0 to 1, right 1 to 3).
 
 **Also check:** vanilla mob list vs. the bestiary hint/tip lang keys and `mobUnlocks`; item tags used
 (`SWORDS`, `SPEARS`, `MACE_ENCHANTABLE`, `TRIDENT_ENCHANTABLE`, ore/log tags); `fishing_treasure` tag contents;

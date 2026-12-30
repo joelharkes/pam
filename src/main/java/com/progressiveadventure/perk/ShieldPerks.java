@@ -20,6 +20,7 @@ import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.projectile.arrow.AbstractArrow;
+import net.minecraft.world.item.component.SwingAnimation;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.component.BlocksAttacks;
 import net.minecraft.world.phys.Vec3;
@@ -59,7 +60,7 @@ public final class ShieldPerks {
 		// Thorns damage: credited to the player (bestiary, loot) without counting as a Melee hit
 		attacker.hurtServer(level, player.damageSources().thorns(player), Math.min(damage, config.parryMaxDamage));
 		attacker.knockback(config.parryKnockback, player.getX() - attacker.getX(), player.getZ() - attacker.getZ(), source, damage);
-		attacker.hurtMarked = true;
+		attacker.syncVelocity = true;
 		parryEffects(player, level, attacker.position().add(0, attacker.getBbHeight() * 0.6, 0));
 		Skills.addXp(player, Skill.MELEE, config.parryXp);
 		Challenges.onParry(player);
@@ -75,7 +76,8 @@ public final class ShieldPerks {
 
 	private static void parryEffects(ServerPlayer player, ServerLevel level, Vec3 at) {
 		level.sendParticles(ParticleTypes.CRIT, at.x, at.y, at.z, 10, 0.3, 0.3, 0.3, 0.3);
-		level.playSound(null, player.getX(), player.getY(), player.getZ(), SoundEvents.ANVIL_PLACE, SoundSource.PLAYERS, 0.4f, 1.8f);
+		SoundEvents.ANVIL.placeSound().ifPresent(sound ->
+				level.playSound(null, player.getX(), player.getY(), player.getZ(), sound.value(), SoundSource.PLAYERS, 0.4f, 1.8f));
 		player.sendOverlayMessage(Component.translatable("message.progressive_adventure.parry").withStyle(ChatFormatting.GOLD));
 	}
 
@@ -110,6 +112,8 @@ public final class ShieldPerks {
 			return;
 		}
 
+		// The player's own game already shows it; this is for everyone else
+		player.swing(player.getUsedItemHand(), SwingAnimation.DEFAULT, false);
 		Vec3 look = player.getLookAngle().multiply(1, 0, 1).normalize();
 		for (Mob mob : level.getEntitiesOfClass(Mob.class, player.getBoundingBox().inflate(config.shieldBashRange), mob -> Targets.isHostile(mob, player))) {
 			Vec3 toMob = mob.position().subtract(player.position()).multiply(1, 0, 1);
@@ -119,7 +123,7 @@ public final class ShieldPerks {
 			}
 			Vec3 push = distance > 0.01 ? toMob.scale(config.shieldBashKnockback / distance) : look.scale(config.shieldBashKnockback);
 			mob.push(push.x, 0.3, push.z);
-			mob.hurtMarked = true;
+			mob.syncVelocity = true;
 		}
 		level.playSound(null, player.getX(), player.getY(), player.getZ(), SoundEvents.SHIELD_BLOCK.value(), SoundSource.PLAYERS, 1f, 0.7f);
 		level.playSound(null, player.getX(), player.getY(), player.getZ(), SoundEvents.PLAYER_ATTACK_KNOCKBACK, SoundSource.PLAYERS, 1f, 1f);

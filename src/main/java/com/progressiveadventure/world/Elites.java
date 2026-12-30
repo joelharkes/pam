@@ -17,6 +17,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.util.RandomSource;
 import net.minecraft.sounds.SoundEvents;
+import net.minecraft.util.Prediction;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
@@ -295,7 +296,7 @@ public final class Elites {
 	private static void giveFirstShard(ServerPlayer helper, LivingEntity elite, ServerLevel level) {
 		ItemStack shard = new ItemStack(WaypointContent.WAYPOINT_SHARD);
 		if (helper.isAlive()) {
-			helper.getInventory().placeItemBackInInventory(shard);
+			helper.getInventory().placeItemBackInInventory(shard, Prediction.SERVER_ONLY);
 		} else {
 			elite.spawnAtLocation(level, shard);
 		}

@@ -78,7 +78,7 @@ public class WaypointNameScreen extends Screen {
 	}
 
 	@Override
-	public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
+	public void extractRenderState(GuiGraphicsExtractor graphics) {
 		int left = (width - PANEL_WIDTH) / 2;
 		int top = (height - PANEL_HEIGHT) / 2;
 		graphics.fill(left, top, left + PANEL_WIDTH, top + PANEL_HEIGHT, 0xE0101018);
@@ -88,7 +88,7 @@ public class WaypointNameScreen extends Screen {
 			graphics.centeredText(font, Component.translatable("screen.progressive_adventure.waypoint.shard_cost", shardCost),
 					width / 2, top + 48, AdventureScreen.TEXT_PURPLE);
 		}
-		super.extractRenderState(graphics, mouseX, mouseY, partialTick);
+		super.extractRenderState(graphics);
 	}
 
 	@Override

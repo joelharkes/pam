@@ -269,6 +269,7 @@ public class PamConfig {
 			new MobUnlock("creepers", 18, List.of("minecraft:creeper")),
 			new MobUnlock("spiders", 20, List.of("minecraft:spider", "minecraft:cave_spider")),
 			new MobUnlock("drowned", 20, List.of("minecraft:drowned")),
+			new MobUnlock("frostbites", 20, List.of("minecraft:frostbite")),
 			new MobUnlock("endermen", 30, List.of("minecraft:enderman")),
 			new MobUnlock("giant_dinosaurs", 35, List.of("jurassic_cages:trex", "jurassic_cages:spinosaurus", "jurassic_cages:mosasaurus")),
 			new MobUnlock("slimes", 40, List.of("minecraft:slime", "minecraft:sulfur_cube")),

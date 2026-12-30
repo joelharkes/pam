@@ -16,8 +16,8 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 @Mixin(FarmlandBlock.class)
 public class FarmlandBlockMixin {
-	@Inject(method = "turnToDirt", at = @At("HEAD"), cancellable = true)
-	private static void pam$lightStep(Entity sourceEntity, BlockState state, Level level, BlockPos pos, CallbackInfo ci) {
+	@Inject(method = "turnToBaseBlock", at = @At("HEAD"), cancellable = true)
+	private void pam$lightStep(Entity sourceEntity, BlockState state, Level level, BlockPos pos, CallbackInfo ci) {
 		if (sourceEntity instanceof Player player && Perks.has(player, Perks.LIGHT_STEP)) {
 			ci.cancel();
 		}

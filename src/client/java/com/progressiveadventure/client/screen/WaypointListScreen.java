@@ -102,7 +102,7 @@ public class WaypointListScreen extends Screen {
 	}
 
 	@Override
-	public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
+	public void extractRenderState(GuiGraphicsExtractor graphics) {
 		int left = (width - PANEL_WIDTH) / 2;
 		int top = (height - panelHeight()) / 2;
 		graphics.fill(left, top, left + PANEL_WIDTH, top + panelHeight(), 0xE0101018);
@@ -119,7 +119,7 @@ public class WaypointListScreen extends Screen {
 		if (pages() > 1) {
 			graphics.text(font, Component.literal((page + 1) + "/" + pages()), left + 60, top + panelHeight() - 20, AdventureScreen.TEXT_DIM);
 		}
-		super.extractRenderState(graphics, mouseX, mouseY, partialTick);
+		super.extractRenderState(graphics);
 	}
 
 	@Override

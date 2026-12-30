@@ -18,9 +18,9 @@ import net.minecraft.world.level.saveddata.maps.MapItemSavedData;
 /** Treasure and explorer maps elites can drop. Same maps as vanilla's loot tables and cartographer trades. */
 public enum EliteMap {
 	BURIED_TREASURE(StructureTags.ON_TREASURE_MAPS, MapDecorationTypes.RED_X, 1, "filled_map.buried_treasure"),
-	TRIAL_CHAMBERS(StructureTags.ON_TRIAL_CHAMBERS_MAPS, MapDecorationTypes.TRIAL_CHAMBERS, 2, "filled_map.trial_chambers"),
-	OCEAN_MONUMENT(StructureTags.ON_OCEAN_EXPLORER_MAPS, MapDecorationTypes.OCEAN_MONUMENT, 2, "filled_map.monument"),
-	WOODLAND_MANSION(StructureTags.ON_WOODLAND_EXPLORER_MAPS, MapDecorationTypes.WOODLAND_MANSION, 2, "filled_map.mansion");
+	TRIAL_CHAMBERS(StructureTags.ON_BURIED_TRIAL_CHAMBERS_MAPS, MapDecorationTypes.TRIAL_CHAMBERS, 2, "filled_map.trial_chambers"),
+	OCEAN_MONUMENT(StructureTags.ON_OCEAN_MONUMENT_MAPS, MapDecorationTypes.OCEAN_MONUMENT, 2, "filled_map.monument"),
+	WOODLAND_MANSION(StructureTags.ON_WOODLAND_MANSION_MAPS, MapDecorationTypes.WOODLAND_MANSION, 2, "filled_map.mansion");
 
 	public final String id = name().toLowerCase();
 	private final TagKey<Structure> destination;

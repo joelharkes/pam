@@ -5,7 +5,7 @@
 <h1 align="center">PAM: Progressive Adventure Mod</h1>
 
 <p align="center"><b>Start weak, grow strong.</b><br>
-A Fabric mod for Minecraft 26.2 where you and the world grow stronger together.</p>
+A Fabric mod for Minecraft 26.4.1 where you and the world grow stronger together.</p>
 
 ---
 
@@ -106,7 +106,7 @@ so friends at different progress levels can play together. Mob unlocks follow th
 
 ## Installation
 
-1. Install [Fabric Loader](https://fabricmc.net/use/) for Minecraft **26.2**.
+1. Install [Fabric Loader](https://fabricmc.net/use/) for Minecraft **26.4.1**.
 2. Download [Fabric API](https://modrinth.com/mod/fabric-api).
 3. Put both jars and the PAM jar in your `mods` folder.
 

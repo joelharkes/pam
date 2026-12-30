@@ -1,5 +1,6 @@
 package com.progressiveadventure.client.screen;
 
+import com.mojang.blaze3d.platform.InputConstants;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.Button;
@@ -131,11 +132,13 @@ public class AdventureScreen extends Screen {
 	}
 
 	@Override
-	public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
+	public void extractRenderState(GuiGraphicsExtractor graphics) {
+		int mouseX = graphics.mouseX();
+		int mouseY = graphics.mouseY();
 		graphics.fill(left, top, left + panelWidth, top + panelHeight, 0xE0101018);
 		graphics.outline(left, top, panelWidth, panelHeight, 0xFF6B6B7A);
 		graphics.fill(left + 4, top + TAB_BAR_HEIGHT, left + panelWidth - 4, top + TAB_BAR_HEIGHT + 1, 0xFF3A3A48);
-		super.extractRenderState(graphics, mouseX, mouseY, partialTick);
+		super.extractRenderState(graphics);
 		tabs.get(selectedTab).render(graphics, contentLeft(), contentTop(), contentWidth(), contentHeight(), mouseX, mouseY);
 	}
 
@@ -145,13 +148,13 @@ public class AdventureScreen extends Screen {
 			return true;
 		}
 		// The current tab's button is greyed out to mark it, so it doesn't take the click itself
-		if (event.button() == 0 && PerksTab.isInside(event.x(), event.y(), selectedTabButton.getX(), selectedTabButton.getY(),
+		if (event.button() == InputConstants.MOUSE_BUTTON_LEFT && PerksTab.isInside(event.x(), event.y(), selectedTabButton.getX(), selectedTabButton.getY(),
 				selectedTabButton.getWidth(), selectedTabButton.getHeight())) {
 			selectedTabButton.playDownSound(minecraft.getSoundManager());
 			selectTab(selectedTab);
 			return true;
 		}
-		return event.button() == 0 && tabs.get(selectedTab).mouseClicked(event.x(), event.y());
+		return event.button() == InputConstants.MOUSE_BUTTON_LEFT && tabs.get(selectedTab).mouseClicked(event.x(), event.y());
 	}
 
 	@Override

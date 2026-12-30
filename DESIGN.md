@@ -450,7 +450,7 @@ reaches vanilla danger fairly quickly.
 | 10   | Skeletons (incl. strays, bogged, parched)        | ~⅓                     |
 | 15   | Raptors (only with Jurassic Cages)               |                        |
 | 18   | Creepers                                         | ~½                     |
-| 20   | Spiders (incl. cave spiders), drowned            | ~⅔                     |
+| 20   | Spiders (incl. cave spiders), drowned, frostbites | ~⅔                     |
 | 30   | Endermen                                         |                        |
 | 35   | T-Rex, Spinosaurus, Mosasaurus (only with Jurassic Cages) |               |
 | 40   | Slimes (incl. sulfur cubes)                      |                        |
@@ -1343,6 +1343,8 @@ Players can suggest more through the GitHub issue forms.
   Raptors unlock at Rank 15, the T-Rex, Spinosaurus and Mosasaurus at 35: a T-Rex bite (6 hearts) kills a new 5-heart player.
   Damage tagged `#minecraft:is_projectile` never counts as melee, so guns that hit instantly give no Melee XP. See
   [docs/mod-compatibility.md](docs/mod-compatibility.md).
+- 2026-12-30: **0.10.0 released** (tag `v0.10.0`, Alpha): Minecraft 26.4.1. Frostbites (ranged zombies in snowy places) unlock at
+  Rank 20 as their own group. They are not elites yet: elite zombies get a sword, and this one throws.
 
 ## Playtest checklist
 

@@ -19,7 +19,6 @@ import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.LocalPlayer;
-import net.minecraft.client.renderer.texture.DynamicTexture;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.data.AtlasIds;
 import net.minecraft.network.chat.Component;
@@ -71,7 +70,7 @@ public final class JournalClient {
 	private static int lastRequestTick = -100;
 	private static int[] lastRequestArea = new int[0];
 
-	private static DynamicTexture heldTexture;
+	private static JournalTexture heldTexture;
 	private static int heldX = Integer.MIN_VALUE;
 	private static int heldZ = Integer.MIN_VALUE;
 	private static int heldChanges = -1;
@@ -104,7 +103,7 @@ public final class JournalClient {
 			changes++;
 			lastRequestTick = -100;
 			if (heldTexture != null) {
-				client.getTextureManager().release(HELD_TEXTURE);
+				heldTexture.close();
 				heldTexture = null;
 			}
 		});
@@ -236,10 +235,8 @@ public final class JournalClient {
 
 	/** The texture of the map in your hand, centred on you, redrawn when you move a block or the map changes. */
 	public static Identifier heldTexture(Player player) {
-		Minecraft minecraft = Minecraft.getInstance();
 		if (heldTexture == null) {
-			heldTexture = new DynamicTexture(() -> "Explorer's Journal (held)", HELD_BLOCKS, HELD_BLOCKS, true);
-			minecraft.getTextureManager().register(HELD_TEXTURE, heldTexture);
+			heldTexture = new JournalTexture(HELD_TEXTURE, HELD_BLOCKS, HELD_BLOCKS);
 			heldChanges = -1;
 		}
 		int x = Mth.floor(player.getX());
@@ -250,7 +247,7 @@ public final class JournalClient {
 			heldZ = z;
 			heldChanges = changes;
 			heldMap = map;
-			paint(heldTexture.getPixels(), map, HELD_BLOCKS, HELD_BLOCKS, x - HELD_BLOCKS / 2, z - HELD_BLOCKS / 2, 1);
+			paint(heldTexture.pixels(), map, HELD_BLOCKS, HELD_BLOCKS, x - HELD_BLOCKS / 2, z - HELD_BLOCKS / 2, 1);
 			heldTexture.upload();
 		}
 		return HELD_TEXTURE;

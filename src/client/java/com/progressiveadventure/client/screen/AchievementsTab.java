@@ -138,7 +138,7 @@ class AchievementsTab implements AdventureTab {
 		}
 		if (selected != null) {
 			if (buyTip > 0 && buyAffordable && PerksTab.isInside(mouseX, mouseY, buyX, buyY, buyWidth, BUY_BUTTON_HEIGHT)) {
-				Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK, 1f));
+				Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK));
 				AchievementsClient.buyTip(selected, buyTip);
 				return true;
 			}

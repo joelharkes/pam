@@ -108,7 +108,7 @@ public final class MeleeMoves {
 			if (power > 0) {
 				Vec3 push = direction.multiply(1, 0, 1).normalize().scale(power);
 				mob.push(push.x, 0.7, push.z);
-				mob.hurtMarked = true;
+				mob.syncVelocity = true;
 			}
 		}
 		shockwave(player, null, player.position(), fallDistance);

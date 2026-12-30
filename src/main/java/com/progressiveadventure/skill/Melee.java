@@ -118,7 +118,7 @@ public final class Melee {
 		double dx = player.getX() - mob.getX();
 		double dz = player.getZ() - mob.getZ();
 		mob.knockback(config.heavySwingKnockback, dx, dz, source, damage);
-		mob.hurtMarked = true; // send the new motion to clients now
+		mob.syncVelocity = true; // send the new motion to clients now
 		mob.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, config.heavySwingSlownessTicks, 1));
 	}
 

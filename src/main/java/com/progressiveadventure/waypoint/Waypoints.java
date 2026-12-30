@@ -235,11 +235,11 @@ public final class Waypoints {
 	}
 
 	private static int countShards(ServerPlayer player) {
-		return player.getInventory().clearOrCountMatchingItems(stack -> stack.is(WaypointContent.WAYPOINT_SHARD), 0, player.inventoryMenu.getCraftSlots());
+		return player.getInventory().clearOrCountMatchingItems(stack -> stack.is(WaypointContent.WAYPOINT_SHARD), true, 0, player.inventoryMenu.getCraftSlots());
 	}
 
 	private static void removeShards(ServerPlayer player, int count) {
-		player.getInventory().clearOrCountMatchingItems(stack -> stack.is(WaypointContent.WAYPOINT_SHARD), count, player.inventoryMenu.getCraftSlots());
+		player.getInventory().clearOrCountMatchingItems(stack -> stack.is(WaypointContent.WAYPOINT_SHARD), false, count, player.inventoryMenu.getCraftSlots());
 		player.inventoryMenu.broadcastChanges();
 	}
 

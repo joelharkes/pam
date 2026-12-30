@@ -12,7 +12,7 @@ import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.input.KeyEvent;
 import net.minecraft.client.input.MouseButtonEvent;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.network.chat.Component;
 
 import java.util.UUID;
@@ -114,7 +114,7 @@ public class JournalMarkerScreen extends Screen {
 	}
 
 	@Override
-	public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
+	public void extractRenderState(GuiGraphicsExtractor graphics) {
 		graphics.fill(left(), top(), left() + PANEL_WIDTH, top() + PANEL_HEIGHT, 0xE0101018);
 		graphics.outline(left(), top(), PANEL_WIDTH, PANEL_HEIGHT, 0xFF6B6B7A);
 		graphics.centeredText(font, title, width / 2, top() + 9, AdventureScreen.TEXT_AQUA);
@@ -123,9 +123,9 @@ public class JournalMarkerScreen extends Screen {
 			int iconX = iconsLeft() + i * (ICON_SIZE + ICON_GAP);
 			int background = name.equals(icon) ? 0xFFC8B98C : 0xFF3A3A48;
 			graphics.fill(iconX - 2, iconsTop() - 2, iconX + ICON_SIZE + 2, iconsTop() + ICON_SIZE + 2, background);
-			graphics.blitSprite(RenderPipelines.GUI_TEXTURED, JournalClient.sprite(name), iconX, iconsTop(), ICON_SIZE, ICON_SIZE);
+			graphics.blitSprite(GuiPipeline.TEXTURED, JournalClient.sprite(name), iconX, iconsTop(), ICON_SIZE, ICON_SIZE);
 		}
-		super.extractRenderState(graphics, mouseX, mouseY, partialTick);
+		super.extractRenderState(graphics);
 	}
 
 	@Override

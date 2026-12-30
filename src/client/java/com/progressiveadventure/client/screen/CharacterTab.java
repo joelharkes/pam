@@ -18,7 +18,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.player.LocalPlayer;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
@@ -136,9 +136,9 @@ class CharacterTab implements AdventureTab {
 		for (int i = 0; i < hearts; i++) {
 			int hx = x + (i % 10) * 8;
 			int hy = y + (i / 10) * rowStep;
-			graphics.blitSprite(RenderPipelines.GUI_TEXTURED, HEART_CONTAINER, hx, hy, 9, 9);
+			graphics.blitSprite(GuiPipeline.TEXTURED, HEART_CONTAINER, hx, hy, 9, 9);
 			boolean half = i * 2 + 1 == halfHearts;
-			graphics.blitSprite(RenderPipelines.GUI_TEXTURED, half ? HEART_HALF : HEART_FULL, hx, hy, 9, 9);
+			graphics.blitSprite(GuiPipeline.TEXTURED, half ? HEART_HALF : HEART_FULL, hx, hy, 9, 9);
 		}
 	}
 

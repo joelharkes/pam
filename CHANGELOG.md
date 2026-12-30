@@ -1,5 +1,22 @@
 # Changelog
 
+## 0.10.0: Minecraft 26.4
+
+### New
+
+- **Frostbites:** the new ice-throwing zombies come at Rank 20. They have a page in the Bestiary, and there are tips for the new
+  advancement What Goes Around Comes Around.
+- **Works together with our other mods:** [Jurassic Cages](https://github.com/joelharkes/jurassic-cages),
+  [War Mod](https://github.com/joelharkes/war-mod) and [Construction Mod](https://github.com/joelharkes/construction-mod).
+
+### Changes
+
+- **Made for Minecraft 26.4.1.** Update Fabric API to 0.170.1 or newer too, and
+  update all your mods together: a mod for 26.2 does not start on 26.4.1.
+- **Jurassic Cages:** raptors only appear from Rank 15, and the T-Rex, Spinosaurus and Mosasaurus from Rank 35. Also in new land.
+- **War Mod:** shooting a gun no longer gives Melee XP.
+- Did you change `mobUnlocks` in the config file yourself? Then your own list stays, without these new mobs.
+
 ## 0.9.0: The Nether Journal
 
 ### New

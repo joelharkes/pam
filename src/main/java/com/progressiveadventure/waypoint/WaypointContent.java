@@ -14,7 +14,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.Rarity;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.level.material.PushReaction;
@@ -27,8 +27,8 @@ public final class WaypointContent {
 			.mapColor(MapColor.STONE)
 			// Creepers and TNT can't break it; only the owner (or an op) can
 			.strength(3.5f, 3_600_000f)
-			.sound(SoundType.LODESTONE)
-			.pushReaction(PushReaction.BLOCK)
+			.sound(BlockSoundSets.LODESTONE)
+			.pushReaction(PushReaction.IMMOVEABLE)
 			.lightLevel(state -> state.getValue(WaypointStoneBlock.ACTIVE) ? 7 : 0));
 
 	public static final Item WAYPOINT_STONE_ITEM = registerItem("waypoint_stone",

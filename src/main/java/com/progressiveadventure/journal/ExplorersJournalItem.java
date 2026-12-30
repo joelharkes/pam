@@ -4,7 +4,6 @@ import com.progressiveadventure.config.PamConfig;
 
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.sounds.SoundEvents;
-import net.minecraft.util.Mth;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.SlotAccess;
@@ -68,7 +67,7 @@ public class ExplorersJournalItem extends Item {
 	@Override
 	public int getBarWidth(ItemStack stack) {
 		JournalInk ink = ink(stack);
-		return ink.max() <= 0 ? 0 : Mth.clamp(Math.round(13.0f * ink.ink() / ink.max()), 0, 13);
+		return ink.max() <= 0 ? 0 : Math.clamp(Math.round(13.0f * ink.ink() / ink.max()), 0, 13);
 	}
 
 	@Override

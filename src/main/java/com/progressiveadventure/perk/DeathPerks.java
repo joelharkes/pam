@@ -16,6 +16,7 @@ import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.TamableAnimal;
+import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.gamerules.GameRules;
@@ -68,8 +69,10 @@ public final class DeathPerks {
 		for (int slot = 0; slot < inventory.getContainerSize(); slot++) {
 			if (!keeps(tier, slot)) {
 				ItemStack stack = inventory.removeItemNoUpdate(slot);
-				if (!stack.isEmpty()) {
-					player.drop(stack, true, false);
+				// Null when the stack is empty
+				ItemEntity drop = player.createItemStackToDrop(stack, true, false);
+				if (drop != null) {
+					player.level().addFreshEntity(drop);
 				}
 			}
 		}

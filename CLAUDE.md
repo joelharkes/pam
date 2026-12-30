@@ -21,7 +21,7 @@ hearts, faster hunger) and grows stronger through milestones and by doing things
 - Code/design audit (bugs, smaller issues, doc drift; fixed and open items): [AUDIT.md](AUDIT.md). Its **Minecraft
   update checklist** lists the hooks that can break silently: go through it on every Minecraft update, and add to it
   when a new mixin targets a call by position (`ordinal`) or code copies a vanilla rule.
-- Status: **0.9.0 released** (tag `v0.9.0`, Modrinth Alpha; 0.4.0 was the first public release). **v0.1 tagged** (`v0.1.0`, playtested). **v0.2** (perks + Adventure screen) playtested,
+- Status: **0.10.0 released** (tag `v0.10.0`, Modrinth Alpha, Minecraft 26.4.1; 0.4.0 was the first public release). **v0.1 tagged** (`v0.1.0`, playtested). **v0.2** (perks + Adventure screen) playtested,
   not tagged yet. Farming skill/perks/milestones, Fishing skill/perks/milestones, Melee skill (all 4 slices, shield perks in Defense), bestiary pages and collections, Defense perks, Deep Breath and Fleet Foot tiers,
   **v0.3a** mob unlocks, **v0.3b** mob gear + elites, **v0.3c** elite traits and **v0.4a** waypoints are implemented;
   what still needs a playtest is in the DESIGN.md playtest checklist.
@@ -38,8 +38,8 @@ hearts, faster hunger) and grows stronger through milestones and by doing things
 
 ## Stack
 
-- Minecraft **26.2**, Fabric Loader 0.20.1 (mod accepts >=0.19.5), Fabric API 0.161.0+26.2
-- Loom 1.19.3 (`net.fabricmc.fabric-loom` plugin), Gradle 9.8 wrapper, Java 25
+- Minecraft **26.4.1**, Fabric Loader 0.20.1 (mod accepts >=0.19.5), Fabric API 0.170.1+26.4.1
+- Loom 1.20.2 (`net.fabricmc.fabric-loom` plugin), Gradle 9.9 wrapper, Java 25
 - Minecraft is **unobfuscated since 26.1**: Mojang names, no Yarn/mappings.
   Note the 1.21.11+ renames: `Identifier` (not ResourceLocation), `ResourceKey.identifier()`.
 - Base template: FabricMC/fabric-example-mod (split client/main source sets)
@@ -56,7 +56,7 @@ hearts, faster hunger) and grows stronger through milestones and by doing things
 - The dev client logs in with a fixed name (`--username Player502` in `build.gradle`). Without it
   Loom picks a random `PlayerNNN` each launch = new UUID = a fresh player with no progress.
 - Look up vanilla signatures with javap against
-  `~/.gradle/caches/fabric-loom/minecraftMaven/net/minecraft/minecraft-common-deobf/26.2/minecraft-common-deobf-26.2.jar`
+  `~/.gradle/caches/fabric-loom/minecraftMaven/net/minecraft/minecraft-common-deobf/26.4.1/minecraft-common-deobf-26.4.1.jar`
   (client-only classes: `minecraft-clientonly-deobf`). Vanilla advancement/lang JSON can
   be unzipped from the same jar as format references.
 - No `curl` on this machine; use `python3 -I` + urllib for HTTP.
@@ -175,7 +175,7 @@ hearts, faster hunger) and grows stronger through milestones and by doing things
   `CharacterTab`, `PerksTab` (scrollable list), `BestiaryTab` (grid + mob page, custom-drawn, simple Button tabs), `AchievementsTab` (grid + page, list from `AchievementsClient`);
   `BestiaryClient` (info cache per connection, discovery toast `BestiaryToast`);
   `WaypointNameScreen`, `WaypointListScreen`; `JournalClient` (map chunks and markers received this connection, requests, the
-  texture for the map in your hand), `JournalScreen` (zoom, drag, markers), `JournalMarkerScreen`; client mixin `ItemInHandRendererMixin` (journal in hand like a map)
+  texture for the map in your hand), `JournalScreen` (zoom, drag, markers), `JournalMarkerScreen`; client mixin `FirstPersonHandsMixin` (journal in hand like a map)
 - Milestone advancements: `src/main/resources/data/progressive_adventure/advancement/` (tabs: `root.json` = Adventure tab, `skills/root.json` = Skills tab, `challenges/root.json` = Challenges tab;
   a new tab's root goes in `Achievements.TAB_ORDER`)
 - Decompiled MC sources: `./gradlew genSources`, then the `-sources.jar` files under

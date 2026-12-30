@@ -7,6 +7,7 @@ import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.LocalPlayer;
+import net.minecraft.world.item.component.SwingAnimation;
 
 /**
  * Shield Bash: vanilla throws away attack clicks while you use an item, so this runs at the start of the client tick
@@ -22,7 +23,7 @@ final class ShieldBash {
 			return;
 		}
 		if (minecraft.options.keyAttack.consumeClick()) {
-			player.swing(player.getUsedItemHand());
+			player.swing(player.getUsedItemHand(), SwingAnimation.DEFAULT, false);
 			ClientPlayNetworking.send(new ShieldBashPayload());
 		}
 	}

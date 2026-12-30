@@ -4,7 +4,7 @@
     "has_the_recipe": {
       "trigger": "minecraft:recipe_unlocked",
       "conditions": {
-        "recipe": "progressive_adventure:explorers_journal"
+        "recipes": "progressive_adventure:explorers_journal"
       }
     },
     "has_map": {

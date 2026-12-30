@@ -1,5 +1,7 @@
 package com.progressiveadventure.mixin;
 
+import java.util.Optional;
+
 import com.progressiveadventure.bestiary.Bestiary;
 import com.progressiveadventure.perk.DeathPerks;
 import com.progressiveadventure.perk.MovementPerks;
@@ -51,8 +53,8 @@ public class LivingEntityMixin {
 
 	/** Parry and Deflect: the player's shield just blocked something. */
 	@Inject(method = "applyItemBlocking", at = @At("RETURN"))
-	private void pam$parry(ServerLevel level, DamageSource source, float damage, CallbackInfoReturnable<Float> cir) {
-		if ((Object) this instanceof ServerPlayer player && cir.getReturnValueF() > 0) {
+	private void pam$parry(ServerLevel level, DamageSource source, float damage, CallbackInfoReturnable<Optional<Float>> cir) {
+		if ((Object) this instanceof ServerPlayer player && cir.getReturnValue().orElse(0f) > 0) {
 			ShieldPerks.onBlocked(player, level, source, damage);
 		}
 	}
@@ -81,7 +83,7 @@ public class LivingEntityMixin {
 	}
 
 	@Inject(method = "getVisibilityPercent", at = @At("RETURN"), cancellable = true)
-	private void pam$shadowStep(Entity looker, CallbackInfoReturnable<Double> cir) {
+	private void pam$shadowStep(ServerLevel level, Entity looker, CallbackInfoReturnable<Double> cir) {
 		if ((Object) this instanceof Player player) {
 			double multiplier = MovementPerks.visibilityMultiplier(player, looker);
 			if (multiplier != 1) {

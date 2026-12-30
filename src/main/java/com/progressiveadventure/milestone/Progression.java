@@ -78,7 +78,7 @@ public final class Progression {
 		}
 		DisplayInfo display = holder.value().display().get();
 		PamConfig config = PamConfig.get();
-		return switch (display.getType()) {
+		return switch (display.type()) {
 			case TASK -> config.perkPointsTask;
 			case GOAL -> config.perkPointsGoal;
 			case CHALLENGE -> config.perkPointsChallenge;

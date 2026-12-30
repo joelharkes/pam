@@ -127,10 +127,10 @@ public final class NetherMap {
 	/** Per pixel, the structure whose piece covers that column (any height), or none. */
 	private static int[] structures(ServerLevel level, LevelChunk chunk, int minX, int minZ) {
 		int[] result = new int[JournalMap.CHUNK_PIXELS];
-		if (!chunk.hasAnyStructureReferences()) {
+		if (chunk.getAllReferences().isEmpty()) {
 			return result;
 		}
-		List<StructureStart> starts = level.structureManager().startsForStructure(chunk.getPos(), structure -> true);
+		List<StructureStart> starts = level.structureManager().startsForStructure(chunk.getPos().x(), chunk.getPos().z(), structure -> true);
 		var registry = level.registryAccess().lookupOrThrow(Registries.STRUCTURE);
 		for (StructureStart start : starts) {
 			Identifier id = registry.getKey(start.getStructure());

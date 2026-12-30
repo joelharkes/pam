@@ -15,6 +15,7 @@ import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Holder;
 import net.minecraft.core.Direction;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.Component;
@@ -34,6 +35,7 @@ import net.minecraft.world.level.chunk.LevelChunk;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.level.saveddata.maps.MapDecoration;
+import net.minecraft.world.level.saveddata.maps.MapDecorationType;
 import net.minecraft.world.level.saveddata.maps.MapDecorationTypes;
 import net.minecraft.world.level.saveddata.maps.MapItemSavedData;
 
@@ -362,6 +364,12 @@ public final class Journals {
 		}
 	}
 
+	/** Structure targets: shown in item frames and not counted (players, frames and banners are); not the /give-only target marks. */
+	private static boolean isExplorerTarget(Holder<MapDecorationType> type) {
+		return type.value().showOnItemFrame() && !type.value().trackCount() && !type.is(MapDecorationTypes.TARGET_X.unwrapKey().orElseThrow())
+				&& !type.is(MapDecorationTypes.TARGET_POINT.unwrapKey().orElseThrow());
+	}
+
 	/** Targets of treasure and explorer maps in the inventory (Treasure Marks perk). */
 	private static void addTreasureMarks(ServerPlayer player, List<JournalMarkersPayload.Marker> markers) {
 		Inventory inventory = player.getInventory();
@@ -376,7 +384,7 @@ public final class Journals {
 			}
 			int scale = 1 << data.scale;
 			for (MapDecoration decoration : data.getDecorations()) {
-				if (!decoration.type().value().explorationMapElement() && !decoration.type().value().equals(MapDecorationTypes.RED_X.value())) {
+				if (!isExplorerTarget(decoration.type())) {
 					continue;
 				}
 				// Decoration x/y are 2 units per map pixel, centred on the map

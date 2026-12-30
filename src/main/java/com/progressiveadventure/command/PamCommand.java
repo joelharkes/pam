@@ -1,8 +1,6 @@
 package com.progressiveadventure.command;
 
 import com.mojang.brigadier.CommandDispatcher;
-import com.mojang.brigadier.arguments.IntegerArgumentType;
-import com.mojang.brigadier.arguments.StringArgumentType;
 import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import com.mojang.brigadier.suggestion.Suggestions;
@@ -25,15 +23,21 @@ import com.progressiveadventure.world.Elites;
 import com.progressiveadventure.world.MobUnlocks;
 
 import net.minecraft.ChatFormatting;
+import net.minecraft.commands.CommandPermissionLevels;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
-import net.minecraft.commands.SharedSuggestionProvider;
 import net.minecraft.commands.arguments.EntityArgument;
+import net.minecraft.commands.arguments.IntegerArgument;
+import net.minecraft.commands.arguments.StringArgument;
+import net.minecraft.commands.suggestions.SuggestionContext;
+import net.minecraft.commands.suggestions.SuggestionProviders;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
+import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.util.Prediction;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.item.ItemStack;
 
@@ -54,56 +58,56 @@ public final class PamCommand {
 				.executes(PamCommand::showStats)
 				.then(Commands.literal("bestiary").executes(PamCommand::showBestiary))
 				// Test helper for ops: elites are rare, so spawn one on demand
-				.then(Commands.literal("elite").requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
-						.then(Commands.argument("mob", StringArgumentType.word())
-								.suggests((context, builder) -> SharedSuggestionProvider.suggest(
-										PamConfig.get().eliteMobs.stream().map(id -> Identifier.parse(id).getPath()), builder))
+				.then(Commands.literal("elite").requires(Commands.hasPermission(CommandPermissionLevels.LEVEL_GAMEMASTERS))
+						.then(Commands.argument("mob", StringArgument.word())
+								.suggests(SuggestionProviders.serverOnly((server, context, builder) -> SuggestionContext.suggest(
+										PamConfig.get().eliteMobs.stream().map(id -> Identifier.parse(id).getPath()), builder)))
 								.executes(context -> spawnElite(context, null))
-								.then(Commands.argument("trait", StringArgumentType.word())
-										.suggests((context, builder) -> SharedSuggestionProvider.suggest(
-												Arrays.stream(EliteTrait.values()).map(trait -> trait.id), builder))
-										.executes(context -> spawnElite(context, StringArgumentType.getString(context, "trait"))))))
+								.then(Commands.argument("trait", StringArgument.word())
+										.suggests(SuggestionProviders.serverOnly((server, context, builder) -> SuggestionContext.suggest(
+												Arrays.stream(EliteTrait.values()).map(trait -> trait.id), builder)))
+										.executes(context -> spawnElite(context, StringArgument.getString(context, "trait"))))))
 				// Test helper for ops: get an elite's map right away; the message shows how long the search took
-				.then(Commands.literal("elitemap").requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
-						.then(Commands.argument("map", StringArgumentType.word())
-								.suggests((context, builder) -> SharedSuggestionProvider.suggest(
-										Arrays.stream(EliteMap.values()).map(map -> map.id), builder))
+				.then(Commands.literal("elitemap").requires(Commands.hasPermission(CommandPermissionLevels.LEVEL_GAMEMASTERS))
+						.then(Commands.argument("map", StringArgument.word())
+								.suggests(SuggestionProviders.serverOnly((server, context, builder) -> SuggestionContext.suggest(
+										Arrays.stream(EliteMap.values()).map(map -> map.id), builder)))
 								.executes(PamCommand::giveEliteMap)))
 				// Test helper for ops: set a skill level to try perks without levelling
-				.then(Commands.literal("skill").requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
-						.then(Commands.argument("skill", StringArgumentType.word())
-								.suggests((context, builder) -> SharedSuggestionProvider.suggest(
-										Arrays.stream(Skill.values()).map(skill -> skill.id), builder))
-								.then(Commands.argument("level", IntegerArgumentType.integer(0, 100))
+				.then(Commands.literal("skill").requires(Commands.hasPermission(CommandPermissionLevels.LEVEL_GAMEMASTERS))
+						.then(Commands.argument("skill", StringArgument.word())
+								.suggests(SuggestionProviders.serverOnly((server, context, builder) -> SuggestionContext.suggest(
+										Arrays.stream(Skill.values()).map(skill -> skill.id), builder)))
+								.then(Commands.argument("level", IntegerArgument.integer(0, 100))
 										.executes(context -> setSkill(context, context.getSource().getPlayerOrException()))
 										.then(Commands.argument("player", EntityArgument.player())
 												.executes(context -> setSkill(context, EntityArgument.getPlayer(context, "player")))))))
 				// Test helper for ops: set bestiary kills to try familiarity tiers without grinding
-				.then(Commands.literal("kills").requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
-						.then(Commands.argument("mob", StringArgumentType.word())
-								.then(Commands.argument("count", IntegerArgumentType.integer(0, 10000))
+				.then(Commands.literal("kills").requires(Commands.hasPermission(CommandPermissionLevels.LEVEL_GAMEMASTERS))
+						.then(Commands.argument("mob", StringArgument.word())
+								.then(Commands.argument("count", IntegerArgument.integer(0, 10000))
 										.executes(context -> setKills(context, context.getSource().getPlayerOrException()))
 										.then(Commands.argument("player", EntityArgument.player())
 												.executes(context -> setKills(context, EntityArgument.getPlayer(context, "player")))))))
 				// Test helper for ops: set Explorer's Journal chunks drawn, to try the journal perks and advancements
-				.then(Commands.literal("chunks").requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
-						.then(Commands.argument("count", IntegerArgumentType.integer(0, 100000))
+				.then(Commands.literal("chunks").requires(Commands.hasPermission(CommandPermissionLevels.LEVEL_GAMEMASTERS))
+						.then(Commands.argument("count", IntegerArgument.integer(0, 100000))
 								.executes(context -> setChunksDrawn(context, context.getSource().getPlayerOrException()))
 								.then(Commands.argument("player", EntityArgument.player())
 										.executes(context -> setChunksDrawn(context, EntityArgument.getPlayer(context, "player"))))))
 				// Waypoint tools for ops: list all, travel for free, remove one (turns the stone off, drops its shards)
-				.then(Commands.literal("waypoint").requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
+				.then(Commands.literal("waypoint").requires(Commands.hasPermission(CommandPermissionLevels.LEVEL_GAMEMASTERS))
 						.then(Commands.literal("list").executes(PamCommand::listWaypoints))
 						.then(Commands.literal("tp")
-								.then(Commands.argument("name", StringArgumentType.greedyString()).suggests(PamCommand::suggestWaypoints)
+								.then(Commands.argument("name", StringArgument.greedyString()).suggests(SuggestionProviders.serverOnly(PamCommand::suggestWaypoints))
 										.executes(context -> waypointCommand(context, false))))
 						.then(Commands.literal("remove")
-								.then(Commands.argument("name", StringArgumentType.greedyString()).suggests(PamCommand::suggestWaypoints)
+								.then(Commands.argument("name", StringArgument.greedyString()).suggests(SuggestionProviders.serverOnly(PamCommand::suggestWaypoints))
 										.executes(context -> waypointCommand(context, true))))));
 	}
 
-	private static CompletableFuture<Suggestions> suggestWaypoints(CommandContext<CommandSourceStack> context, SuggestionsBuilder builder) {
-		return SharedSuggestionProvider.suggest(Waypoints.all(context.getSource().getServer()).stream().map(Waypoint::name), builder);
+	private static CompletableFuture<Suggestions> suggestWaypoints(MinecraftServer server, CommandContext<? extends SuggestionContext> context, SuggestionsBuilder builder) {
+		return SuggestionContext.suggest(Waypoints.all(server).stream().map(Waypoint::name), builder);
 	}
 
 	private static int listWaypoints(CommandContext<CommandSourceStack> context) {
@@ -119,7 +123,7 @@ public final class PamCommand {
 	}
 
 	private static int waypointCommand(CommandContext<CommandSourceStack> context, boolean remove) throws CommandSyntaxException {
-		String name = StringArgumentType.getString(context, "name");
+		String name = StringArgument.getString(context, "name");
 		Optional<Waypoint> waypoint = Waypoints.byName(context.getSource().getServer(), name);
 		if (waypoint.isEmpty()) {
 			context.getSource().sendFailure(Component.translatable("command.progressive_adventure.waypoint.unknown", name));
@@ -134,13 +138,13 @@ public final class PamCommand {
 	}
 
 	private static int setSkill(CommandContext<CommandSourceStack> context, ServerPlayer target) {
-		String id = StringArgumentType.getString(context, "skill");
+		String id = StringArgument.getString(context, "skill");
 		Skill skill = Arrays.stream(Skill.values()).filter(s -> s.id.equals(id)).findFirst().orElse(null);
 		if (skill == null) {
 			context.getSource().sendFailure(Component.translatable("command.progressive_adventure.skill_set.unknown", id));
 			return 0;
 		}
-		int level = IntegerArgumentType.getInteger(context, "level");
+		int level = IntegerArgument.getInteger(context, "level");
 		// Via addXp, so raising a level shows the usual level-up message
 		Skills.addXp(target, skill, Skills.xpForLevel(level) - PamAttachments.progress(target).xpOf(skill.id));
 		Component name = Component.translatable("skill.progressive_adventure." + skill.id);
@@ -150,14 +154,14 @@ public final class PamCommand {
 	}
 
 	private static int setKills(CommandContext<CommandSourceStack> context, ServerPlayer target) {
-		String mob = StringArgumentType.getString(context, "mob");
+		String mob = StringArgument.getString(context, "mob");
 		Identifier id = Identifier.tryParse(mob);
 		if (id == null || !BuiltInRegistries.ENTITY_TYPE.containsKey(id)) {
 			context.getSource().sendFailure(Component.translatable("command.progressive_adventure.kills_set.unknown", mob));
 			return 0;
 		}
 		EntityType<?> type = BuiltInRegistries.ENTITY_TYPE.getValue(id);
-		int count = IntegerArgumentType.getInteger(context, "count");
+		int count = IntegerArgument.getInteger(context, "count");
 		Bestiary.setKills(target, type, count);
 		context.getSource().sendSuccess(() -> Component.translatable("command.progressive_adventure.kills_set",
 				target.getDisplayName(), type.getDescription(), count), true);
@@ -165,7 +169,7 @@ public final class PamCommand {
 	}
 
 	private static int setChunksDrawn(CommandContext<CommandSourceStack> context, ServerPlayer target) {
-		int count = IntegerArgumentType.getInteger(context, "count");
+		int count = IntegerArgument.getInteger(context, "count");
 		PlayerProgress progress = PamAttachments.progress(target);
 		progress = progress.withChunksDrawn(count - progress.chunksDrawn());
 		PamAttachments.setProgress(target, progress);
@@ -176,7 +180,7 @@ public final class PamCommand {
 
 	private static int spawnElite(CommandContext<CommandSourceStack> context, String traitId) throws CommandSyntaxException {
 		ServerPlayer player = context.getSource().getPlayerOrException();
-		Identifier id = Identifier.tryParse(StringArgumentType.getString(context, "mob"));
+		Identifier id = Identifier.tryParse(StringArgument.getString(context, "mob"));
 		EliteTrait trait = traitId == null ? null : EliteTrait.byId(traitId);
 		if (id == null || !BuiltInRegistries.ENTITY_TYPE.containsKey(id) || (traitId != null && trait == null)
 				|| !Elites.spawnTestElite(player, BuiltInRegistries.ENTITY_TYPE.getValue(id), trait)) {
@@ -188,7 +192,7 @@ public final class PamCommand {
 
 	private static int giveEliteMap(CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
 		ServerPlayer player = context.getSource().getPlayerOrException();
-		EliteMap map = EliteMap.byId(StringArgumentType.getString(context, "map"));
+		EliteMap map = EliteMap.byId(StringArgument.getString(context, "map"));
 		if (map == null) {
 			context.getSource().sendFailure(Component.translatable("command.progressive_adventure.elitemap.unknown"));
 			return 0;
@@ -200,7 +204,7 @@ public final class PamCommand {
 			context.getSource().sendFailure(Component.translatable("command.progressive_adventure.elitemap.none", millis));
 			return 0;
 		}
-		player.getInventory().placeItemBackInInventory(stack);
+		player.getInventory().placeItemBackInInventory(stack, Prediction.SERVER_ONLY);
 		context.getSource().sendSuccess(() -> Component.translatable("command.progressive_adventure.elitemap.found", millis), false);
 		return 1;
 	}

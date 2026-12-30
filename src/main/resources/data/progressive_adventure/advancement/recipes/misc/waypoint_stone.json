@@ -4,7 +4,7 @@
     "has_the_recipe": {
       "trigger": "minecraft:recipe_unlocked",
       "conditions": {
-        "recipe": "progressive_adventure:waypoint_stone"
+        "recipes": "progressive_adventure:waypoint_stone"
       }
     },
     "has_compass": {

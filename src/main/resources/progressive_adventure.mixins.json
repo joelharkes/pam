@@ -24,7 +24,7 @@
 		"ProjectileWeaponItemMixin",
 		"RaidMixin",
 		"ServerPlayerMixin",
-		"ShovelItemMixin",
+		"BlockTransformerMixin",
 		"ThrownTridentMixin",
 		"TradeTriggerMixin"
 	],

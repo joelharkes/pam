@@ -9,7 +9,6 @@ import net.fabricmc.loader.api.FabricLoader;
 
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.Holder;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
@@ -21,9 +20,9 @@ import net.minecraft.util.random.Weighted;
 import net.minecraft.util.random.WeightedList;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
+import net.minecraft.world.attribute.EnvironmentAttributes;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.StructureManager;
-import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.biome.MobSpawnSettings.SpawnerData;
 import net.minecraft.world.level.chunk.ChunkGenerator;
 import net.minecraft.world.phys.Vec3;
@@ -136,10 +135,10 @@ public final class MobUnlocks {
 		if (!isLockedAt(level, picked.type(), pos)) {
 			return Optional.of(picked);
 		}
-		Holder<Biome> biome = level.getBiome(pos);
-		WeightedList<SpawnerData> biomeMobs = biome.value().getMobSettings().getMobs(category);
+		WeightedList<SpawnerData> biomeMobs = level.environmentAttributes().getValue(EnvironmentAttributes.NATURAL_MOB_SPAWNS, pos)
+				.getMobsToSpawn(category);
 		// Inside a structure with its own spawn list (witch hut, outpost, monument...): always vanilla
-		if (generator.getMobsAt(biome, structureManager, category, pos) != biomeMobs) {
+		if (generator.getMobsAt(level, structureManager, category, pos) != biomeMobs) {
 			return Optional.of(picked);
 		}
 		if (random.nextDouble() >= PamConfig.get().lockedMobReplacementChance) {

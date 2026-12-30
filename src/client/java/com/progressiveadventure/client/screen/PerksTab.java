@@ -17,7 +17,7 @@ import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.Tooltip;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.ItemStack;
@@ -139,8 +139,8 @@ class PerksTab implements AdventureTab {
 
 			int right = listLeft + listWidth - 4;
 			switch (status) {
-				case OWNED -> graphics.blitSprite(RenderPipelines.GUI_TEXTURED, CHECKMARK, right - 9, y + 6, 9, 8);
-				case LOCKED, NEEDS_PREREQUISITE -> graphics.blitSprite(RenderPipelines.GUI_TEXTURED, LOCK, right - 10, y + 3, 10, 14);
+				case OWNED -> graphics.blitSprite(GuiPipeline.TEXTURED, CHECKMARK, right - 9, y + 6, 9, 8);
+				case LOCKED, NEEDS_PREREQUISITE -> graphics.blitSprite(GuiPipeline.TEXTURED, LOCK, right - 10, y + 3, 10, 14);
 				case BUYABLE, TOO_EXPENSIVE -> {
 					Component cost = Component.translatable("screen.progressive_adventure.perk.points", perk.cost());
 					graphics.text(font, cost, right - font.width(cost), y + 6,
