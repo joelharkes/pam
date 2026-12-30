@@ -31,6 +31,18 @@ loom {
 	}
 }
 
+// "Robot player": ./gradlew runClientGameTest starts a real client, plays through some scenes and saves the pictures for
+// docs/screenshots in build/run/clientGameTest/screenshots. Not part of the mod jar.
+fabricApi {
+	configureTests {
+		createSourceSet = true
+		modId = "progressive_adventure_gametest"
+		enableGameTests = false
+		enableClientGameTests = true
+		eula = true
+	}
+}
+
 dependencies {
 	// To change the versions see the gradle.properties file
 	minecraft "com.mojang:minecraft:${project.minecraft_version}"
@@ -87,6 +99,11 @@ publishing {
 		// The repositories here will be used for publishing your artifact, not for
 		// retrieving dependencies.
 	}
+}
+
+// The robot player opens our client screens
+sourceSets.named('gametest') {
+	compileClasspath += sourceSets.client.output
 }
 
 // Release notes for the current version: its section of CHANGELOG.md ("## 0.4.0 ..." up to the next "## ")

@@ -66,6 +66,7 @@ mob together, everyone who hit it gets the kill in their bestiary. On an elite, 
 Elite Slayer milestone and, the first time, a Waypoint Shard.
 
 ![Bestiary](docs/screenshots/bestiary.jpg)
+![Zombie page in the bestiary](docs/screenshots/bestiary_zombie.jpg)
 ![New bestiary entry](docs/screenshots/big_new_bestiary.jpg)
 
 ### The world opens up as you grow
@@ -79,6 +80,8 @@ with special traits and better loot. Some elites drop a treasure or explorer map
 ### Advancements and tips
 The Adventure screen shows every advancement in one grid, so you can see what's left. Stuck on one? Buy a tip with
 a bit of XP, or read the free tip of the day.
+
+![Advancements](docs/screenshots/achievements.jpg)
 
 ### Waypoints
 Elites can drop **Waypoint Shards**. Craft a **Waypoint Stone** (8 stone bricks around a
@@ -97,6 +100,10 @@ to see the map in your hand, or right-click to open it: zoom, look around and pu
 In the **Nether** the journal draws its own map: the biomes in clear colours, lava lakes and seas in see-through
 orange, and the real shapes of Nether Fortresses, Bastions and Ruined Portals, so they're much easier to find.
 Hover the map to see what's there.
+
+![Explorer's Journal](docs/screenshots/journal_map.jpg)
+![Journal in your hand](docs/screenshots/journal_in_hand.jpg)
+![Nether map](docs/screenshots/journal_nether.jpg)
 
 ## Multiplayer
 

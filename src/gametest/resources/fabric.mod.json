@@ -1,0 +1,15 @@
+{
+	"schemaVersion": 1,
+	"id": "progressive_adventure_gametest",
+	"version": "1.0.0",
+	"name": "PAM screenshots",
+	"environment": "*",
+	"entrypoints": {
+		"fabric-client-gametest": [
+			"com.progressiveadventure.gametest.ScreenshotTest"
+		]
+	},
+	"depends": {
+		"progressive_adventure": "*"
+	}
+}

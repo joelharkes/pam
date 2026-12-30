@@ -68,8 +68,8 @@ hearts, faster hunger) and grows stronger through milestones and by doing things
 
 ## Workflow
 
-- The user playtests in the client (`./gradlew runClient`); Claude can't see the game window,
-  so report what was verified (compile, server start) vs. what still needs a playtest.
+- The user playtests in the client (`./gradlew runClient`); Claude can't see the game window
+  (only pictures from `ScreenshotTest`), so report what was verified (compile, server start) vs. what still needs a playtest.
 - The user wants **ideas and push-back**, not just execution: propose a design with a
   recommendation and 2–3 concrete questions, let them decide, then build. They often answer
   briefly ("agree on all 3, go").
@@ -98,7 +98,10 @@ hearts, faster hunger) and grows stronger through milestones and by doing things
 - One Minecraft version at a time (decided); no multi-version builds.
 - `README.md` is for players (GitHub). `docs/modrinth-description.md` is the same text with absolute
   `raw.githubusercontent.com` image links for the Modrinth page: update both together.
-- Screenshots in `docs/screenshots/` as JPG (quality 88) to keep the repo small.
+- Screenshots in `docs/screenshots/` as JPG (quality 88) to keep the repo small. Keep the file names: the web pages link to them.
+  Retake them with the "robot player" `src/gametest/.../ScreenshotTest` (needs the desktop display): `SHOTS=early,elite ./gradlew runClientGameTest`
+  (parts: early, elite, screens, journal, nether; 1.5-2 minutes per one or two parts). PNGs land in `build/run/clientGameTest/screenshots/`, which **every run empties**: copy them
+  out first. Claude can use this to see the game.
 - `install.sh` (Linux/macOS) and `install.ps1` (Windows): one-command install from the newest GitHub release, including pre-releases; they read
   `minecraft_version` and `fabric_api_version` from `gradle.properties` at that tag and need the jar name `progressive_adventure-<version>.jar`. Change both together.
 - Issue forms in `.github/ISSUE_TEMPLATE/` (bug, playtest feedback, perk/feature idea); `CONTRIBUTING.md`.
