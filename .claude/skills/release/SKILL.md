@@ -51,7 +51,9 @@ Show the entry to the user and wait for their OK or edits.
 
 - `gradle.properties`: `version` (and `release_channel` if it changed).
 - If features were added or counts changed (perks, milestones, skills), update `README.md`
-  **and** `docs/modrinth-description.md` together (the latter uses absolute image links).
+  **and** `docs/modrinth-description.md` together (the latter uses absolute image links), plus
+  `docs/curseforge-description.md` (no install scripts, other mods at the bottom) and
+  `docs/planet-minecraft-description.md` (short). Those two are pasted by hand: remind the user when they changed.
 - New Minecraft version? That's a different job: update the Stack section of CLAUDE.md, and
   `gameVersions` comes from `minecraft_version` automatically.
 
@@ -60,20 +62,21 @@ Show the entry to the user and wait for their OK or edits.
 ```sh
 ./gradlew build releaseNotes --no-configuration-cache
 MODRINTH_TOKEN=dummy ./gradlew modrinth -PmodrinthDebug --no-configuration-cache
+CURSEFORGE_TOKEN=dummy ./gradlew curseforge -PcurseforgeDebug --no-configuration-cache
 ```
 
-The second command prints what would be uploaded without uploading. Check the version number,
+The `modrinth` command prints what would be uploaded without uploading. Check the version number,
 channel, game version and changelog in its output.
 
 ## 6. Commit, tag, push (confirm first)
 
 ```sh
-git add CHANGELOG.md gradle.properties README.md docs/modrinth-description.md
+git add CHANGELOG.md gradle.properties README.md docs/*-description.md
 git commit -m "Release X.Y.Z"
 git tag -a vX.Y.Z -m "PAM X.Y.Z"
 ```
 
-Pushing publishes to Modrinth for everyone, so **ask the user before pushing**, then:
+Pushing publishes to Modrinth, GitHub and (once set up) CurseForge for everyone, so **ask the user before pushing**, then:
 
 ```sh
 git push origin main

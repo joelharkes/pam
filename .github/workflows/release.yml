@@ -1,6 +1,7 @@
 # Publish a release when a version tag (v0.4.0, ...) is pushed: upload the jar to Modrinth,
-# sync the Modrinth description, and create a GitHub release with the same changelog.
+# sync the Modrinth description, create a GitHub release with the same changelog, and upload to CurseForge.
 # Needs the repository secret MODRINTH_TOKEN (Modrinth PAT with "Create versions" and "Write projects").
+# CurseForge is skipped until curseforge_project_id (gradle.properties) and the secret CURSEFORGE_TOKEN are set.
 
 name: release
 on:
@@ -48,3 +49,14 @@ jobs:
           if [ "$CHANNEL" != "release" ]; then prerelease="--prerelease"; fi
           gh release create "$GITHUB_REF_NAME" "build/libs/progressive_adventure-$VERSION.jar" \
             --title "PAM $VERSION" --notes-file build/release-notes.md $prerelease
+      # Last, so a CurseForge problem never blocks the other two
+      - name: publish to curseforge
+        env:
+          CURSEFORGE_TOKEN: ${{ secrets.CURSEFORGE_TOKEN }}
+        run: |
+          project=$(grep '^curseforge_project_id=' gradle.properties | cut -d= -f2)
+          if [ -z "$project" ] || [ -z "$CURSEFORGE_TOKEN" ]; then
+            echo "::notice::CurseForge skipped: curseforge_project_id or CURSEFORGE_TOKEN is not set"
+            exit 0
+          fi
+          ./gradlew curseforge --no-configuration-cache

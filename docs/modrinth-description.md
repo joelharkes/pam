@@ -9,7 +9,7 @@ The world grows with you. New monsters only show up once you're ready for them.
 There is **no death penalty**. PAM is made to be fun for families and kids, and progress is
 always shown on screen so it's clear what you've done and what's next.
 
-> **Alpha:** this is the first public version. Expect rough edges and balance changes.
+> **Beta:** PAM is still being worked on. Expect some rough edges and balance changes.
 > Feedback is very welcome, see Feedback and ideas below.
 
 ## Features

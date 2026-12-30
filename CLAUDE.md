@@ -91,6 +91,10 @@ hearts, faster hunger) and grows stronger through milestones and by doing things
 - `CHANGELOG.md`: one `## X.Y.Z` section per release, written for players; `releaseNotes` and `modrinth` fail (plain `build` doesn't) if the
   current version has none (`./gradlew releaseNotes`). Dry run:
   `MODRINTH_TOKEN=dummy ./gradlew modrinth -PmodrinthDebug --no-configuration-cache` (Minotaur breaks the config cache).
+- **CurseForge**: the same workflow uploads there last (`curseforge` task), skipped until `curseforge_project_id` in `gradle.properties` and
+  the `CURSEFORGE_TOKEN` repo secret are set. Dry run: `CURSEFORGE_TOKEN=dummy ./gradlew curseforge -PcurseforgeDebug --no-configuration-cache`.
+  Its page text can't be synced: `docs/curseforge-description.md` is pasted by hand. CurseForge forbids external file downloads, so no install
+  scripts there, and links to our other mods go at the bottom. `docs/planet-minecraft-description.md` is a shorter page, also pasted by hand.
 - One Minecraft version at a time (decided); no multi-version builds.
 - `README.md` is for players (GitHub). `docs/modrinth-description.md` is the same text with absolute
   `raw.githubusercontent.com` image links for the Modrinth page: update both together.

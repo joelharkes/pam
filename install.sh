@@ -21,7 +21,7 @@ main() {
 	tmp_dir="$(mktemp -d)"
 	trap 'rm -rf "$tmp_dir"' EXIT
 
-	# Not /releases/latest: it skips pre-releases, and alpha versions are published as pre-releases.
+	# Not /releases/latest: it skips pre-releases, and alpha and beta versions are published as pre-releases.
 	releases="$(fetch "https://api.github.com/repos/$repo/releases?per_page=10")" \
 		|| fail "Could not reach GitHub. Check your internet, or try again in an hour (GitHub limits requests)."
 	jar_url="$(printf '%s' "$releases" \

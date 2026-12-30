@@ -27,7 +27,7 @@ function Install-Pam {
 	}
 	New-Item -ItemType Directory -Force -Path $modsDir | Out-Null
 
-	# Not /releases/latest: it skips pre-releases, and alpha versions are published as pre-releases.
+	# Not /releases/latest: it skips pre-releases, and alpha and beta versions are published as pre-releases.
 	$releases = Invoke-RestMethod "https://api.github.com/repos/$repo/releases?per_page=10"
 	$release = $null
 	$asset = $null

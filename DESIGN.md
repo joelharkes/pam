@@ -1354,6 +1354,10 @@ Players can suggest more through the GitHub issue forms.
   went to Ideas.
 - 2026-12-30: **0.11.0 released** (tag `v0.11.0`, Alpha): the two achievements, Frost Arrows and the Spelunker text. Released before
   playtesting them (user's call).
+- 2026-12-30: Also publish on CurseForge (automatic upload per release) and Planet Minecraft (by hand, after asking their staff
+  whether AI-assisted code is allowed), because the Modrinth review is taking long.
+- 2026-12-30: **Channel alpha -> beta** from the next release on: the user playtested it enough, and Alpha didn't work for the
+  CurseForge upload. 0.11.0 is Beta on CurseForge, Alpha on Modrinth.
 
 ## Playtest checklist
 

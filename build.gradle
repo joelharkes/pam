@@ -2,6 +2,7 @@ plugins {
 	id 'net.fabricmc.fabric-loom' version "${loom_version}"
 	id 'maven-publish'
 	id 'com.modrinth.minotaur' version '2.10.0'
+	id 'net.darkhax.curseforgegradle' version '1.3.37'
 }
 
 repositories {
@@ -129,4 +130,25 @@ modrinth {
 tasks.named("modrinth") {
 	notCompatibleWithConfigurationCache("Minotaur")
 	dependsOn jar
+}
+
+// Upload to CurseForge: run by .github/workflows/release.yml, skipped there while curseforge_project_id is empty.
+// Needs the CURSEFORGE_TOKEN environment variable. -PcurseforgeDebug only logs what would be uploaded.
+// The page description can't be synced: paste docs/curseforge-description.md by hand.
+tasks.register("curseforge", net.darkhax.curseforgegradle.TaskPublishCurseForge) {
+	notCompatibleWithConfigurationCache("CurseForgeGradle")
+	apiToken = System.getenv("CURSEFORGE_TOKEN")
+	debugMode = providers.gradleProperty("curseforgeDebug").isPresent()
+
+	disableVersionDetection()
+	def file = upload(providers.gradleProperty("curseforgeDebug").isPresent() ? (project.curseforge_project_id ?: "1") : project.curseforge_project_id, jar)
+	file.displayName = "PAM ${project.version}"
+	file.releaseType = project.release_channel
+	file.changelogType = "markdown"
+	file.changelog = releaseNotes()
+	file.addGameVersion(project.minecraft_version)
+	file.addModLoader("Fabric")
+	file.addJavaVersion("Java 25")
+	file.addEnvironment("Client", "Server")
+	file.addRequirement("fabric-api")
 }
