@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.11.0: Camps and Ice Caves
 
 ### New
 

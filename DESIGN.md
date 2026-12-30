@@ -1352,6 +1352,8 @@ Players can suggest more through the GitHub issue forms.
   wrongly asked for ice caves too). Frost Arrows also freeze: vanilla's Freezing needs 7 s to build up before it hurts, so the
   perk freezes a mob at once and keeps Slowness for everyone. No throwing skill for ice balls (one small item). Snowball Fighter
   went to Ideas.
+- 2026-12-30: **0.11.0 released** (tag `v0.11.0`, Alpha): the two achievements, Frost Arrows and the Spelunker text. Released before
+  playtesting them (user's call).
 
 ## Playtest checklist
 
