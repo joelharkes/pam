@@ -253,7 +253,7 @@ level 4 (~64 blocks) and cap near +60%.
 |---|---|---|---|
 | Thrifty Quiver I/II/III | 10/20/30% chance a shot uses no arrow (like Infinity: that arrow can't be picked up) | Archery 3/8/18 | 1/2/3 |
 | Fire Arrows | 15% chance the arrow is on fire | Archery 10 | 2 |
-| Frost Arrows | 15% chance the arrow slows the mob it hits (Slowness II, 3s), snowflake trail | Archery 6 | 2 |
+| Frost Arrows | 15% chance the arrow slows the mob it hits (Slowness II, 3s), snowflake trail. Mobs that can freeze (not undead, not burning) are also frozen at once for 2.5 s: one freeze hit of 1.5 damage (x5 for blazes, magma cubes, striders) | Archery 6 | 2 |
 | Piercing Shot | Arrows fly through 1 extra mob (stacks with the Piercing enchantment) | Archery 15 | 2 |
 | Steady Aim | Arrows turn up to 2°/tick toward the hostile mob nearest their path (15° cone, 20 blocks, in sight). Neutral mobs only when they target you; never animals, villagers, pets | Archery 20 | 3 |
 | Ricochet | After hitting (or killing) a mob, a new arrow flies to the nearest other hostile mob within 8 blocks, with the same damage, fire and frost. Bounces once; can't be picked up | Archery 40 | 5 |
@@ -959,6 +959,8 @@ Players can suggest more through the GitHub issue forms.
 - Show the stomach level as a small icon next to the hunger bar.
 
 ### Perks
+- **Snowball Fighter (2026-12-30):** a perk that makes thrown ice balls and snowballs hit harder or freeze longer. First play with ice
+  balls: are they fun enough to use? Also look at the announced throwing disc once it is in Minecraft.
 - A trail home (to bed/spawn), like the Sense perks.
 - Wall Slide.
 - Auto-smelt.
@@ -1345,6 +1347,11 @@ Players can suggest more through the GitHub issue forms.
   [docs/mod-compatibility.md](docs/mod-compatibility.md).
 - 2026-12-30: **0.10.0 released** (tag `v0.10.0`, Alpha): Minecraft 26.4.1. Frostbites (ranged zombies in snowy places) unlock at
   Rank 20 as their own group. They are not elites yet: elite zombies get a sword, and this one throws.
+- 2026-12-30: **After 26.4:** Happy Camper (abandoned camp) and Ice Breaker (ice caves), both normal and rank only: enough hearts
+  can be earned already. Spelunker stays at the three old caves, so it doesn't get harder for people working on it (0.10.0's text
+  wrongly asked for ice caves too). Frost Arrows also freeze: vanilla's Freezing needs 7 s to build up before it hurts, so the
+  perk freezes a mob at once and keeps Slowness for everyone. No throwing skill for ice balls (one small item). Snowball Fighter
+  went to Ideas.
 
 ## Playtest checklist
 
@@ -1357,6 +1364,9 @@ Built but not confirmed by the user's playtest yet; don't assume these work or f
   respawn anchor in the Nether, back in the Overworld the old map and markers show again, the End shows the message.
 - **Tougher elites (2026-11-29):** ×2 health (Rank 0) → ×3 (Rank 100), barely pushed back, gear drops 20% per piece.
   Only new spawns change. Test: `/pam elite zombie` at low and high rank; does it feel like a mini-boss but not unfair?
+- **Happy Camper, Ice Breaker, Frost Arrows (2026-12-30):** `/locate structure #minecraft:abandoned_camp` and `/locate biome
+  minecraft:ice_caves`, walk in: the achievement comes within a second. Frost Arrows (`/pam skill archery 6`): a spider or
+  creeper shakes and gets hurt once more, a zombie only gets slower. Does it feel good, and is it not too strong on blazes?
 - **Challenges round 2 (2026-11-10):** the Challenges tab in branches (movement, melee, danger, archery, shield, village).
   Bare Knuckles (fists on a zombie, not your first monster ever), Two for One (needs a weakened second monster or Wide
   Sweep), Quick Hands, Shockwave Combo (`/pam skill melee 30`, Shockwave perk, mace), Trick Shot, Skewered, Right Back at

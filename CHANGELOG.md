@@ -1,5 +1,20 @@
 # Changelog
 
+## Unreleased
+
+### New
+
+- **Two achievements for the new places:** Happy Camper (find an abandoned camp) and Ice Breaker (find an ice cave).
+
+### Changes
+
+- **Frost Arrows** now also freeze the mob for a moment, which hurts it a bit. Blazes, magma cubes and striders get hurt a lot more.
+  Undead mobs, like zombies and skeletons, can't freeze: they only get slower, like before.
+
+### Fixes
+
+- Spelunker's text said you need to visit ice caves too. You don't.
+
 ## 0.10.0: Minecraft 26.4
 
 ### New

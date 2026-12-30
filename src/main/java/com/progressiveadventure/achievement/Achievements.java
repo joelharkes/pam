@@ -57,8 +57,8 @@ public final class Achievements {
 			"survivor/first_night", "gourmet/first_food", "farmer/crops_3", "farmer/breed_5", "explorer/biomes_5",
 			"explorer/walk_5", "explorer/journal", "hunter/mob_types_5", "crafter/diamond_tools", "angler/treasure", "angler/all_fish",
 			// After Wanderer: villages and waypoints first, then structures from common to rare
-			"explorer/find_village", "explorer/waypoint", "explorer/mineshaft", "explorer/ruined_portal", "explorer/shipwreck",
-			"explorer/desert_pyramid", "explorer/jungle_temple", "explorer/witch_hut", "explorer/igloo", "explorer/trail_ruins",
+			"explorer/find_village", "explorer/waypoint", "explorer/abandoned_camp", "explorer/mineshaft", "explorer/ruined_portal", "explorer/shipwreck",
+			"explorer/desert_pyramid", "explorer/jungle_temple", "explorer/witch_hut", "explorer/igloo", "explorer/ice_caves", "explorer/trail_ruins",
 			"explorer/biomes_15", "explorer/five_professions", "explorer/pillager_outpost", "explorer/spelunker", "explorer/biomes_30",
 			"explorer/network", "explorer/long_jump", "explorer/first_marker", "explorer/mapmaker",
 			"hunter/night_watch", "hunter/elite", "hunter/mob_types_15",

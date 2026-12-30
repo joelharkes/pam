@@ -68,9 +68,22 @@ public final class Archery {
 		Skills.addXp(player, Skill.ARCHERY, PamConfig.get().archeryHitXp);
 		Challenges.onArrowHit(player, arrow);
 		if (arrow.hasAttached(PamAttachments.FROST_ARROW)) {
-			victim.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, PamConfig.get().frostArrowSlownessSeconds * 20, 1));
+			frost(victim);
 		}
 		tryRicochet(player, arrow, victim);
+	}
+
+	/**
+	 * Frost Arrows: every mob gets slower. Mobs that can freeze (not undead or burning ones) are frozen right away too:
+	 * vanilla's Freezing alone needs 7 seconds to build up before it hurts.
+	 */
+	private static void frost(LivingEntity victim) {
+		PamConfig config = PamConfig.get();
+		victim.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, config.frostArrowSlownessSeconds * 20, 1));
+		if (config.frostArrowFreezeTicks > 0 && victim.canFreeze()
+				&& victim.addEffect(new MobEffectInstance(MobEffects.FREEZING, config.frostArrowFreezeTicks))) {
+			victim.setTicksFrozen(victim.getTicksRequiredToFreeze());
+		}
 	}
 
 	public static void onKill(LivingEntity victim, DamageSource source) {

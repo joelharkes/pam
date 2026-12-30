@@ -249,6 +249,9 @@ public class PamConfig {
 	public double fireArrowChance = 0.15;
 	public double frostArrowChance = 0.15;
 	public int frostArrowSlownessSeconds = 3;
+	// How long mobs that can freeze stay frozen. Vanilla hurts a frozen mob once every 40 ticks, and a hit in the first 10
+	// ticks is lost in the arrow's damage cooldown: 50 ticks is one freeze hit (1.5 damage; x5 for blazes, magma cubes, striders)
+	public int frostArrowFreezeTicks = 50;
 	public int piercingShotExtraMobs = 1;
 	// Steady Aim: a flying arrow turns at most this many degrees per tick toward the hostile mob closest to its
 	// path, if that mob is within the cone and range and in sight
