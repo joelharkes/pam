@@ -8,7 +8,8 @@ show up once you're ready for them. There is **no death penalty**: PAM is made t
 - **Hearts from milestones:** grow from 5 up to 20 hearts. Your first night, finding a village, beating the Wither: 50 milestones in total.
 - **A stomach that grows:** eat different foods and grow crops, until you're better off than in vanilla.
 - **Seven skills:** Mining, Woodcutting, Digging, Farming, Melee, Archery and Fishing get better as you use them.
-- **131 perks:** Vein Miner, Timber, Double Jump, Parry, Ore Sense, Cat's Eyes and many more. Reset them at any time.
+- **178 perks:** Vein Miner, Timber, Double Jump, Parry, Ore Sense, Cat's Eyes and many more. Reset them at any time.
+- **Auras:** perks that also help the players and pets around you.
 - **A bestiary:** the more of a mob you've beaten, the more damage you deal to it, and the more you learn about it.
 - **A world that opens up:** only zombies on your first night. Other mobs unlock as your adventure rank goes up, and later rare elite mobs appear.
 - **Waypoint Stones:** travel between your own stones for a bit of XP. Pets come along.
@@ -25,7 +26,6 @@ has their own progress, and new mobs follow the lowest-ranked player nearby.
 
 ## Good to know
 
-- PAM is in beta: expect some rough edges and balance changes.
 - If you remove PAM from a world, players keep the max health they had.
 - Feedback and ideas are very welcome: https://github.com/joelharkes/pam/issues
 

@@ -19,7 +19,6 @@ The world grows with you. New monsters only show up once you're ready for them.
 There is **no death penalty**. PAM is made to be fun for families and kids, and progress is
 always shown on screen so it's clear what you've done and what's next.
 
-> **Beta:** PAM is still being worked on. Expect some rough edges and balance changes.
 > Feedback is very welcome, see [Feedback and ideas](#feedback-and-ideas).
 
 ## Features
@@ -48,8 +47,11 @@ bow draws and faster bites.
 
 ### Adventure rank and perks
 Every advancement raises your **adventure rank**, and every rank is a **perk point**. Spend them
-on **131 perks** in 12 categories: Vein Miner, Timber, Replant, Double Jump, Mantle, Whirlwind, Parry, Ore Sense,
+on **178 perks** in 12 categories: Vein Miner, Timber, Replant, Double Jump, Mantle, Whirlwind, Parry, Ore Sense,
 Cat's Eyes, Shadow Step and many more. You can reset your perks at any time.
+
+**Auras** are perks that help everyone around you: Tailwind makes you, your friends and your pets faster, Guardian
+protects you from mobs, and Warm Hearth slowly heals you.
 
 Press **K** to open the Adventure screen.
 

@@ -1,5 +1,27 @@
 # Changelog
 
+## 1.0.0: Stronger Together
+
+PAM is out of beta! Thank you to everyone who played and sent ideas.
+
+### New
+
+- **Auras:** perks that help everyone around you. They work on you, other players and tamed pets within 16 blocks, and you see
+  an icon for each one. If two players have the same aura, only the strongest counts.
+  - **Tailwind:** move up to 10% faster.
+  - **Guardian:** take up to 15% less damage from mobs.
+  - **Warm Hearth:** slowly heal when nothing has hurt you for a while.
+- **Sturdy perks go up to 90%:** four new tiers for every Sturdy perk. They cost a lot, so they are a good goal for
+  perk points you have left.
+- **Sturdy Bow** (bows and crossbows) and **Sturdy Rod** (fishing rods).
+
+### Changes
+
+- **The Perks tab is shorter:** all tiers of a perk now share one row. The row shows the next tier you can buy, and the little
+  blocks show how many you have. Your perks and points stay the same.
+- **Sturdy Armor** now works on shields too.
+- Did you change `sturdyChances` in the config file yourself? Then add four more numbers, or the new tiers use your last one.
+
 ## 0.11.0: Camps and Ice Caves
 
 ### New

@@ -3,9 +3,9 @@
 > Living document: how the mod works and why, decisions, ideas and open questions.
 > The pillars describe what is **built**; everything not built yet lives in [Ideas](#ideas).
 
-**Status (2026-10-26):** 0.5.0 released (Modrinth Alpha). All 7 pillars are built: hearts, metabolism,
-Mining/Woodcutting/Digging/Farming/Melee/Archery/Fishing skills, bestiary, mob unlocks, elites + traits, 131 perks in 10
-categories, the Adventure screen and waypoints. Much of it still needs a playtest: see the
+**Status (2027-01-01):** 1.0.0 released (out of beta). All 7 pillars are built: hearts, metabolism,
+Mining/Woodcutting/Digging/Farming/Melee/Archery/Fishing skills, bestiary, mob unlocks, elites + traits, 178 perks in 12
+categories, the Adventure screen, waypoints and the Explorer's Journal. Much of it still needs a playtest: see the
 [playtest checklist](#playtest-checklist).
 
 ## Vision
@@ -1391,6 +1391,8 @@ Players can suggest more through the GitHub issue forms.
 - 2027-01-01: **Auras** (Tailwind, Guardian, Warm Hearth first). They also work on yourself at full strength, so playing alone
   isn't weaker; this replaces the earlier idea of no always-on buffs for being near a friend. No limit on how many are on
   (user's call): expensive instead, 5/8/12 points. The same aura from two players doesn't add up.
+- 2027-01-01: **1.0.0 released** (tag `v1.0.0`), **channel beta -> release**: the user played it for a long time with their kids
+  and finds it ready. New in it: auras, Sturdy up to 90%, Sturdy Bow and Rod, one row per perk.
 
 ## Playtest checklist
 
