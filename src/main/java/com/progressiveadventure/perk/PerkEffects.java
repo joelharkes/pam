@@ -4,6 +4,7 @@ import com.progressiveadventure.config.PamConfig;
 import com.progressiveadventure.skill.PlacedBlocks;
 
 import net.fabricmc.fabric.api.tag.convention.v2.ConventionalBlockTags;
+import net.fabricmc.fabric.api.tag.convention.v2.ConventionalItemTags;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -113,17 +114,30 @@ public final class PerkEffects {
 	public static double durabilitySaveChance(ServerPlayer player, ItemStack stack) {
 		int tier;
 		if (stack.is(ItemTags.PICKAXES)) {
-			tier = Perks.tier(player, Perks.STURDY_PICKAXE_1, Perks.STURDY_PICKAXE_2, Perks.STURDY_PICKAXE_3);
+			tier = Perks.tier(player, Perks.STURDY_PICKAXE_1, Perks.STURDY_PICKAXE_2, Perks.STURDY_PICKAXE_3,
+					Perks.STURDY_PICKAXE_4, Perks.STURDY_PICKAXE_5, Perks.STURDY_PICKAXE_6, Perks.STURDY_PICKAXE_7);
 		} else if (stack.is(ItemTags.AXES)) {
-			tier = Perks.tier(player, Perks.STURDY_AXE_1, Perks.STURDY_AXE_2, Perks.STURDY_AXE_3);
+			tier = Perks.tier(player, Perks.STURDY_AXE_1, Perks.STURDY_AXE_2, Perks.STURDY_AXE_3,
+					Perks.STURDY_AXE_4, Perks.STURDY_AXE_5, Perks.STURDY_AXE_6, Perks.STURDY_AXE_7);
 		} else if (stack.is(ItemTags.SHOVELS)) {
-			tier = Perks.tier(player, Perks.STURDY_SHOVEL_1, Perks.STURDY_SHOVEL_2, Perks.STURDY_SHOVEL_3);
+			tier = Perks.tier(player, Perks.STURDY_SHOVEL_1, Perks.STURDY_SHOVEL_2, Perks.STURDY_SHOVEL_3,
+					Perks.STURDY_SHOVEL_4, Perks.STURDY_SHOVEL_5, Perks.STURDY_SHOVEL_6, Perks.STURDY_SHOVEL_7);
 		} else if (stack.is(ItemTags.HOES)) {
-			tier = Perks.tier(player, Perks.STURDY_HOE_1, Perks.STURDY_HOE_2, Perks.STURDY_HOE_3);
+			tier = Perks.tier(player, Perks.STURDY_HOE_1, Perks.STURDY_HOE_2, Perks.STURDY_HOE_3,
+					Perks.STURDY_HOE_4, Perks.STURDY_HOE_5, Perks.STURDY_HOE_6, Perks.STURDY_HOE_7);
 		} else if (isWeapon(stack)) {
-			tier = Perks.tier(player, Perks.STURDY_WEAPON_1, Perks.STURDY_WEAPON_2, Perks.STURDY_WEAPON_3);
-		} else if (stack.is(ItemTags.HEAD_ARMOR) || stack.is(ItemTags.CHEST_ARMOR) || stack.is(ItemTags.LEG_ARMOR) || stack.is(ItemTags.FOOT_ARMOR)) {
-			tier = Perks.tier(player, Perks.STURDY_ARMOR_1, Perks.STURDY_ARMOR_2, Perks.STURDY_ARMOR_3);
+			tier = Perks.tier(player, Perks.STURDY_WEAPON_1, Perks.STURDY_WEAPON_2, Perks.STURDY_WEAPON_3,
+					Perks.STURDY_WEAPON_4, Perks.STURDY_WEAPON_5, Perks.STURDY_WEAPON_6, Perks.STURDY_WEAPON_7);
+		} else if (stack.is(ConventionalItemTags.BOW_TOOLS) || stack.is(ConventionalItemTags.CROSSBOW_TOOLS)) {
+			tier = Perks.tier(player, Perks.STURDY_BOW_1, Perks.STURDY_BOW_2, Perks.STURDY_BOW_3,
+					Perks.STURDY_BOW_4, Perks.STURDY_BOW_5, Perks.STURDY_BOW_6, Perks.STURDY_BOW_7);
+		} else if (stack.is(ConventionalItemTags.FISHING_ROD_TOOLS)) {
+			tier = Perks.tier(player, Perks.STURDY_ROD_1, Perks.STURDY_ROD_2, Perks.STURDY_ROD_3,
+					Perks.STURDY_ROD_4, Perks.STURDY_ROD_5, Perks.STURDY_ROD_6, Perks.STURDY_ROD_7);
+		} else if (stack.is(ItemTags.HEAD_ARMOR) || stack.is(ItemTags.CHEST_ARMOR) || stack.is(ItemTags.LEG_ARMOR) || stack.is(ItemTags.FOOT_ARMOR)
+				|| stack.is(ConventionalItemTags.SHIELD_TOOLS)) {
+			tier = Perks.tier(player, Perks.STURDY_ARMOR_1, Perks.STURDY_ARMOR_2, Perks.STURDY_ARMOR_3,
+					Perks.STURDY_ARMOR_4, Perks.STURDY_ARMOR_5, Perks.STURDY_ARMOR_6, Perks.STURDY_ARMOR_7);
 		} else {
 			return 0;
 		}

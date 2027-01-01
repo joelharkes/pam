@@ -3,6 +3,7 @@ package com.progressiveadventure.mixin;
 import java.util.Optional;
 
 import com.progressiveadventure.bestiary.Bestiary;
+import com.progressiveadventure.perk.Auras;
 import com.progressiveadventure.perk.DeathPerks;
 import com.progressiveadventure.perk.MovementPerks;
 import com.progressiveadventure.perk.PerkEffects;
@@ -45,10 +46,11 @@ public class LivingEntityMixin {
 		if (source.getEntity() instanceof ServerPlayer player && !(self instanceof Player)) {
 			return amount * Bestiary.damageMultiplier(player, self);
 		}
+		float aura = Auras.damageTakenMultiplier(self, source);
 		if (self instanceof ServerPlayer player) {
-			return amount * PerkEffects.damageTakenMultiplier(player, source);
+			return amount * aura * PerkEffects.damageTakenMultiplier(player, source);
 		}
-		return amount;
+		return amount * aura;
 	}
 
 	/** Parry and Deflect: the player's shield just blocked something. */

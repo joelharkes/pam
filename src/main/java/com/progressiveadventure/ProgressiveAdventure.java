@@ -11,6 +11,7 @@ import com.progressiveadventure.journal.Journals;
 import com.progressiveadventure.milestone.Progression;
 import com.progressiveadventure.milestone.Trackers;
 import com.progressiveadventure.network.PamNetworking;
+import com.progressiveadventure.perk.Auras;
 import com.progressiveadventure.perk.Cooldown;
 import com.progressiveadventure.perk.DeathPerks;
 import com.progressiveadventure.perk.MovementPerks;
@@ -53,6 +54,7 @@ public class ProgressiveAdventure implements ModInitializer {
 		PamConfig.load();
 		WaypointContent.init();
 		JournalContent.init();
+		Auras.init();
 		PamAttachments.init();
 		PamNetworking.init();
 		Challenges.init();
@@ -155,6 +157,7 @@ public class ProgressiveAdventure implements ModInitializer {
 				Trackers.tick(server);
 				MobUnlocks.tick(server);
 				DeathPerks.tick(server);
+				Auras.tick(server);
 			}
 			MovementPerks.tick(server);
 			PerkEffects.tick();

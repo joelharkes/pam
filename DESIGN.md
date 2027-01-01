@@ -229,6 +229,7 @@ level 4 (~64 blocks) and cap near +60%.
 | Light Step | You no longer trample farmland | — | 1 |
 | Replant | Right-click a grown crop to harvest and replant it | Farming 5 | 2 |
 | Sturdy Hoe I/II/III | 10/20/30% chance hoes use no durability | — / Farming 8 / 18 | 1/2/3 |
+| Sturdy Hoe IV–VII | 50/70/80/90% chance | Farming 25 / 30 / 35 / 40 | 4/6/8/10 |
 | Bountiful Harvest I/II | 10%/20% chance of double crop drops | Farming 10/25 | 2/3 |
 | Harvester | Breaking or Replanting a grown crop with a hoe also does the grown crops in a 3×3 area | Farming 20 | 3 |
 | Rancher | 15% chance of twins when breeding | Farming 3 | 2 |
@@ -251,6 +252,7 @@ level 4 (~64 blocks) and cap near +60%.
 
 | Perk | Effect | Requires | Cost |
 |---|---|---|---|
+| Sturdy Bow I–VII | 10/20/30/50/70/80/90% chance bows and crossbows use no durability (tridents: Sturdy Weapon) | — / Archery 8 / 18 / 25 / 30 / 35 / 40 | 1/2/3/4/6/8/10 |
 | Thrifty Quiver I/II/III | 10/20/30% chance a shot uses no arrow (like Infinity: that arrow can't be picked up) | Archery 3/8/18 | 1/2/3 |
 | Fire Arrows | 15% chance the arrow is on fire | Archery 10 | 2 |
 | Frost Arrows | 15% chance the arrow slows the mob it hits (Slowness II, 3s), snowflake trail. Mobs that can freeze (not undead, not burning) are also frozen at once for 2.5 s: one freeze hit of 1.5 damage (x5 for blazes, magma cubes, striders) | Archery 6 | 2 |
@@ -277,6 +279,7 @@ Poison arrows were dropped: zombies and skeletons are immune, so it would look b
 
 | Perk | Effect | Requires | Cost |
 |---|---|---|---|
+| Sturdy Rod I–VII | 10/20/30/50/70/80/90% chance fishing rods use no durability | — / Fishing 8 / 18 / 25 / 30 / 35 / 40 | 1/2/3/4/6/8/10 |
 | Keen Eye | A bell rings when a fish bites; +1s (20 ticks) to reel in (vanilla 1–2s) | Fishing 3 | 1 |
 | Lucky | +2 luck (vanilla attribute, like Luck of the Sea II): more treasure, less junk | Fishing 8 | 2 |
 | Double Catch | 25% chance a fish catch gives the fish twice | Fishing 15 | 3 |
@@ -321,6 +324,7 @@ perks, in Defense), d (mace and spear).
 |---|---|---|---|---|
 | Any weapon | Quick Study | Kills count double towards familiarity | 5 mob types defeated | 2 |
 | Any weapon | Sturdy Weapon I/II/III | 10/20/30% chance swords, spears, maces and tridents use no durability (axes: Sturdy Axe) | 5 / 15 / 25 mob types | 1/2/3 |
+| Any weapon | Sturdy Weapon IV–VII | 50/70/80/90% chance | 25 / 30 / 35 / 40 mob types | 4/6/8/10 |
 | Sword | Careful Sweep | Your sweep no longer hurts tamed pets, villagers or golems (not shulkers) | Melee 3 | 1 |
 | Sword | Wide Sweep I/II | Sweep damage to the other mobs +25% / +50% of the hit (`sweeping_damage_ratio`, stacks with Sweeping Edge up to 1.0) | Melee 10 / 25 | 2/3 |
 | Sword | Whirlwind | A sweep while sneaking hits every hostile mob within 3 blocks around you (not only next to the target), ring of sweep particles + wind sound. Same sweep damage, so it needs Wide Sweep I | Melee 18, Wide Sweep I | 3 |
@@ -557,8 +561,8 @@ Trait elites have ×1.5 bonus loot (and shard) chances. Test: `/pam elite <mob> 
 - Points are **derived**, never stored: `available = earned − cost of owned perks`.
   Old worlds get points for advancements they already have, which is fine.
 - Budget: vanilla advancements give ~175 points, PAM's 50 advancements (milestones, collections, structures, journal) add 81, so ~255 Rank in total (2026-11-09); the Skills tab adds 47 (late game), walking 9, the Challenges tab 45 and the other harder ones 19, so ~375. Buying all
-  131 perks costs **316**, so early on you choose and owning everything is out of reach until more milestones
-  come (accepted 2026-10-26). Players can suggest perks and milestones through the GitHub
+  178 perks costs **627** (316 before the later Sturdy tiers, Sturdy Bow and Rod, and the auras), so owning everything is out of reach on purpose: those
+  two are where leftover points go late in the game. Players can suggest perks and milestones through the GitHub
   issue forms.
 
 #### Rules
@@ -581,6 +585,7 @@ Melee (by weapon) and the Shield perks (Defense) in 3e.
 | Mining      | Sturdy Pickaxe I    | 10% chance pickaxes use no durability               | —                   | 1    |
 | Mining      | Sturdy Pickaxe II   | 20% chance (replaces I)                             | Mining 8, perk I    | 2    |
 | Mining      | Sturdy Pickaxe III  | 30% chance                                          | Mining 18, perk II  | 3    |
+| Mining      | Sturdy Pickaxe IV–VII | 50/70/80/90% chance                             | Mining 25 / 30 / 35 / 40, the tier before | 4/6/8/10 |
 | Mining      | Prospector I        | 10% chance of double ore drops                      | Mining 10           | 2    |
 | Mining      | Prospector II       | 20% chance                                          | Mining 25, perk I   | 3    |
 | Mining      | Ore Sense           | Holding a pickaxe: particle trail points at the nearest ore within 12 blocks, coloured by ore type, bigger when closer | Mining 40 | 4 |
@@ -588,6 +593,7 @@ Melee (by weapon) and the Shield perks (Defense) in 3e.
 | Mining      | Vein Miner          | Mining an ore also mines up to 16 connected ores of the same kind (sneak = off) | Mining 30 | 4 |
 | Mining      | Cat's Eyes I/II     | 25% / 50% of Night Vision's brightening, always on  | Mining 5 / 35       | 2/3  |
 | Woodcutting | Sturdy Axe I/II/III | Same as pickaxe, for axes                           | — / Woodcutting 8 / 18 | 1/2/3|
+| Woodcutting | Sturdy Axe IV–VII   | 50/70/80/90% chance                               | Woodcutting 25 / 30 / 35 / 40 | 4/6/8/10 |
 | Woodcutting | Lumberjack          | Chopping a log also chops up to 6 connected logs (sneak = off) | Woodcutting 10 | 2 |
 | Woodcutting | Timber              | Chopping a log fells the whole tree (sneak = off)  | Woodcutting 25, Lumberjack | 4 |
 | Woodcutting | Forester            | Lumberjack/Timber plant the matching sapling where the bottom log stood | Woodcutting 13, Lumberjack | 2 |
@@ -595,14 +601,17 @@ Melee (by weapon) and the Shield perks (Defense) in 3e.
 | Woodcutting | Orchard             | Natural leaves you break: 5% apple, 0.04% golden apple (any tree) | Woodcutting 3 | 2 |
 | Woodcutting | Bird's Nest         | 2% per natural log chopped with an axe: 1–2 of feather/egg/string/stick/seeds, 10% of nests also an emerald | Woodcutting 6 | 2 |
 | Digging     | Sturdy Shovel I/II/III | Same, for shovels                                | — / Digging 8 / 18  | 1/2/3|
+| Digging     | Sturdy Shovel IV–VII | 50/70/80/90% chance                              | Digging 25 / 30 / 35 / 40 | 4/6/8/10 |
 | Digging     | Archaeologist       | 3% chance of a bonus find (flint, clay, bone, ...) from dirt, sand, gravel | Digging 10 | 2 |
 | Digging     | Flint Finder        | 30% chance of an extra flint from natural gravel    | Digging 6           | 1    |
 | Digging     | Path Maker          | Making a path with a shovel flattens a 3×3 square (sneak = single); each block uses durability | Digging 3 | 1 |
 | Digging     | Relic Sense         | Holding a brush or shovel: trail to the nearest suspicious sand/gravel within 16 blocks | Digging 15 | 2 |
 | Digging     | Excavator           | Shovels dig a 3×3 square facing you (sneak = off)   | Digging 20          | 4    |
 | Melee       | Sturdy Weapon I/II/III | 10/20/30% chance swords, spears, maces, tridents use no durability | — / 10 / 20 mob types defeated | 1/2/3 |
+| Melee       | Sturdy Weapon IV–VII | 50/70/80/90% chance                              | 25 / 30 / 35 / 40 mob types | 4/6/8/10 |
 | Melee       | Quick Study         | Kills count double towards familiarity              | 5 mob types defeated | 2   |
-| Defense     | Sturdy Armor I/II/III | 10/20/30% chance armor uses no durability       | 5 / 10 / 15 mob types defeated | 1/2/3 |
+| Defense     | Sturdy Armor I/II/III | 10/20/30% chance armor and shields use no durability| 5 / 10 / 15 mob types defeated | 1/2/3 |
+| Defense     | Sturdy Armor IV–VII | 50/70/80/90% chance                               | 20 / 25 / 30 / 35 mob types | 4/6/8/10 |
 | Defense     | Blast Guard I/II    | 15% / 30% less damage from explosions               | 5 / 10 mob types    | 2/3  |
 | Defense     | Arrow Guard I/II    | 15% / 30% less damage from projectiles              | 5 / 10 mob types    | 2/3  |
 | Defense     | Fire Guard I/II     | 15% / 30% less damage from fire, lava, burning      | 5 / 10 mob types    | 2/3  |
@@ -636,9 +645,19 @@ Melee (by weapon) and the Shield perks (Defense) in 3e.
 | Exploration | Wide View           | Journal draws 3 chunks around you instead of 2      | 300 chunks drawn    | 2    |
 | Exploration | Treasure Marks      | Treasure/explorer maps in your inventory show their target on the journal | Rank 15 | 2 |
 | Movement    | Swimmer I/II        | Water movement efficiency 0.33 / 0.66 (Depth Strider) | Rank 5 / 20       | 2/3  |
+| Movement    | Tailwind I/II/III (aura) | Everyone nearby moves 4% / 7% / 10% faster     | Rank 40 / 80 / 120  | 5/8/12 |
+| Defense     | Guardian I/II/III (aura) | Everyone nearby takes 5% / 10% / 15% less damage from mobs (hits, arrows, explosions), on top of the other Defense perks | 20 / 30 / 40 mob types | 5/8/12 |
+| Health      | Warm Hearth I/II/III (aura) | Everyone nearby heals half a heart every 10 / 7 / 5 s once nothing hurt them for 8 s, without hunger cost | Rank 40 / 80 / 120 | 5/8/12 |
+
+**Auras** work on the player who owns them, on all players and on tamed pets (anyone's) within 16 blocks, but not on
+another scoreboard team. So they are useful alone and better together. You can have all of them on at once; the price keeps
+that rare. Auras of one kind don't add up: the strongest counts.
 
 Implementation notes:
-- Durability: one hook where items lose durability; chance by tool type.
+- Durability: one hook where items lose durability; chance by tool type. Runs after Unbreaking, so they multiply: Unbreaking
+  III with Sturdy VII makes a tool last about 40 times as long (accepted: an endgame reward).
+- Auras: one status effect per aura (amplifier = tier - 1), renewed every second while in range, gone about 4 s after. Gives the
+  icon, the syncing and "strongest counts" for free. Shown like a beacon's effect, without particles.
 - Prospector: re-drops the block's loot (respects Fortune). Skipped when the drop is
   the ore block itself (Silk Touch).
 - Timber / Lumberjack: breaks connected logs (max 64 / 6), each log uses durability and gives skill xp.
@@ -865,14 +884,17 @@ Keep it simple and close to vanilla.
 │ Perk points: 7                       [Reset perks]   │
 │ ┌──┐┌──┐  Mining                                     │
 │ │⛏•││🪓│  ┌────────────────────────────────────────┐ │
-│ └──┘└──┘  │ ⛏ Sturdy Pickaxe I                   ✔ │ │
-│ ┌──┐┌──┐  │ ⛏ Sturdy Pickaxe II              2 pts │ │
-│ │🥄││🌾•│  │ ⛏ Sturdy Pickaxe III                🔒 │ │
-│ └──┘└──┘  │ 💎 Prospector I                  2 pts │ │
+│ └──┘└──┘  │ ⛏ Sturdy Pickaxe III             3 pts │ │
+│ ┌──┐┌──┐  │   ■■□□□□□                                │ │
+│ │🥄││🌾•│  │ 💎 Prospector I                  2 pts │ │
+│ └──┘└──┘  │   □□                                     │ │
 │  ... 12 icon tiles, 2 per row ...                 │ │
 │           └────────────────────────────────────────┘ │
 └──────────────────────────────────────────────────────┘
 ```
+- **One row per perk:** the tiers of a perk share a row, which shows the next tier to buy (the last one with ✔ when all are
+  owned) and a pip per tier. The tooltip lists what you have now and all tiers with their price. Rows never move, also not
+  after a reset. Clicks on a row are ignored for half a second after buying, so a double click doesn't buy two tiers.
 - Tooltips wrap at 200px (`AdventureScreen.wrappedTooltip`): long perk descriptions ran off the screen.
 - Categories are icon tiles of 20px, 2 per row (room for 16). Hover a tile for its name; the selected category's
   name is the heading above the list. A small gold dot on a tile means a perk there can be bought now.
@@ -945,10 +967,9 @@ Players can suggest more through the GitHub issue forms.
 - More milestones: raise a shield, buried treasure. Check first that vanilla
   has no advancement for it (if it does, put the reward on the vanilla one).
 - **Playing together (2026-10-31, still being explored):** a Mentor bonus (a lower-level player earns more skill XP near a higher-level
-  one, so kids can catch up) and a few milestones that need two players, e.g. a waypoint trip together. Co-op perks too
+  one, so kids can catch up; could be an aura, **Good Teacher**) and a few milestones that need two players, e.g. a waypoint trip together. Co-op perks too
   (Guardian, Feed a Friend). Limits from the user: a solo player must not see things they can't unlock, and playing alone
-  must not feel underpowered. Open proposals: co-op content stays hidden until you first play near someone; no always-on
-  stat buffs for being near a friend.
+  must not feel underpowered. Open proposal: co-op content stays hidden until you first play near someone.
 - **Group goals or random quests (2026-10-31, rejected for now):** a Family project ("100 wheat") needs a quest system
   we don't have, and random quests without a story feel boring and useless.
 
@@ -959,6 +980,9 @@ Players can suggest more through the GitHub issue forms.
 - Show the stomach level as a small icon next to the hunger bar.
 
 ### Perks
+- **More auras (2027-01-01, after playtesting the first three):** Work Song (break blocks 5/10/15% faster, Mining), Battle Cry
+  (5/10/15% more damage, Melee), Shared Feast (hunger drains 10/20/30% slower, Farming), Good Teacher (see Playing together).
+  Same price, 5/8/12.
 - **Snowball Fighter (2026-12-30):** a perk that makes thrown ice balls and snowballs hit harder or freeze longer. First play with ice
   balls: are they fun enough to use? Also look at the announced throwing disc once it is in Minecraft.
 - A trail home (to bed/spawn), like the Sense perks.
@@ -1358,10 +1382,24 @@ Players can suggest more through the GitHub issue forms.
   whether AI-assisted code is allowed), because the Modrinth review is taking long.
 - 2026-12-30: **Channel alpha -> beta** from the next release on: the user playtested it enough, and Alpha didn't work for the
   CurseForge upload. 0.11.0 is Beta on CurseForge, Alpha on Modrinth.
+- 2027-01-01: **Sturdy IV–VII** (50/70/80/90%, 4/6/8/10 points, also armor): somewhere to spend leftover points late in the
+  game. Each % is worth more than the last, so the rising price is fair.
+- 2027-01-01: **Sturdy Bow and Sturdy Rod** (I–VII, same numbers), so every skill has a Sturdy perk; Sturdy Armor also covers
+  shields. Left out: elytra (wearing out limits long flights), shears and brushes (cheap to replace).
+- 2027-01-01: **Perk tiers share one row** in the Perks tab. Rejected: hiding the next tier until you own the one before (rows
+  move on every purchase and reset, and kids don't see there is more) and rows that fold open (extra click).
+- 2027-01-01: **Auras** (Tailwind, Guardian, Warm Hearth first). They also work on yourself at full strength, so playing alone
+  isn't weaker; this replaces the earlier idea of no always-on buffs for being near a friend. No limit on how many are on
+  (user's call): expensive instead, 5/8/12 points. The same aura from two players doesn't add up.
 
 ## Playtest checklist
 
 Built but not confirmed by the user's playtest yet; don't assume these work or feel right:
+- **Auras (2027-01-01):** with two players and a pet: icons appear within 16 blocks and go a few seconds after walking away, the
+  other player feels Tailwind, no flicker. Is it strong enough to notice and not too strong with several together? Are the
+  three icons top right in the way? Test: `/pam kills`, `/advancement grant @s everything`.
+- **Sturdy IV–VII and one row per perk (2027-01-01):** is the row clear to kids (name = next tier, pips = what you have)? Does a
+  90% tool feel like a good reward for 34 points?
 - **Dinosaur ranks (2026-12-30, needs Jurassic Cages):** raptors at 15 and giants at 35 feel right? None before that, also in
   new land. The unlock messages show only with Jurassic Cages installed.
 - **Journal ink halved and Nether map (2026-11-29):** ink lasts twice as long (0.5 per new chunk). In the Nether the

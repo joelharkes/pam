@@ -120,7 +120,7 @@ public class PamConfig {
 	public int perkPointsChallenge = 3;
 
 	// Perk effects. Index = perk tier - 1.
-	public List<Double> sturdyChances = List.of(0.1, 0.2, 0.3);
+	public List<Double> sturdyChances = List.of(0.1, 0.2, 0.3, 0.5, 0.7, 0.8, 0.9);
 	// Steady Healing: less exhaustion from natural healing; stacks with the stomach multiplier
 	public List<Double> steadyHealingReductions = List.of(0.25, 0.5);
 	// Quick Healing: ticks per half heart of natural healing without saturation (vanilla 80)
@@ -242,6 +242,14 @@ public class PamConfig {
 	// Defense perks: share of damage taken away, by tier
 	public List<Double> guardDamageReductions = List.of(0.15, 0.30);
 	public List<Double> toughHideDamageReductions = List.of(0.10, 0.20);
+	// Auras: work on the player, other players and pets within auraRadius. Only the strongest of one kind counts
+	public double auraRadius = 16.0;
+	public List<Double> tailwindSpeedBonuses = List.of(0.04, 0.07, 0.10);
+	// Guardian: share of the damage from mobs taken away (also arrows and explosions), on top of the other Defense perks
+	public List<Double> guardianDamageReductions = List.of(0.05, 0.10, 0.15);
+	// Warm Hearth: seconds per half heart, once nothing hurt you for warmHearthQuietSeconds
+	public List<Integer> warmHearthHealSeconds = List.of(10, 7, 5);
+	public int warmHearthQuietSeconds = 8;
 	public List<Double> bountifulHarvestChances = List.of(0.1, 0.2);
 	public double rancherTwinChance = 0.15;
 	public double greenThumbChance = 0.25;

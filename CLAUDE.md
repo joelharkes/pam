@@ -119,7 +119,7 @@ hearts, faster hunger) and grows stronger through milestones and by doing things
   "Reward: ...") in `lang/en_us.json`. Code-driven ones use the `granted` impossible criterion.
   **Vanilla reward:** add to `Milestones.VANILLA` and override the vanilla description key
   (`advancements.<tab>.<name>.description`) in our lang file with the vanilla text + "\nReward: ...".
-- **Perk:** register in `Perks.java`, add name + description to the lang file, implement the
+- **Perk:** register in `Perks.java` (tiers are `<id>_1`, `<id>_2`, ...: the same id without the number shares one row in the Perks tab), add name + description to the lang file, implement the
   effect in `PerkEffects` (behaviour) or `Progression.apply` (attribute modifier).
 - **Text:** all player-facing text goes through `lang/en_us.json` (edit by hand).
 
@@ -158,7 +158,8 @@ hearts, faster hunger) and grows stronger through milestones and by doing things
   durability, prospector, timber/lumberjack, forester, clear cut (delayed via a tick queue), flint finder, vein miner, excavator, archaeologist, orchard, bird's nest,
   second wind, defense damage reduction); attribute perks are applied in `Progression`; `MovementPerks`
   (Shadow Step visibility/escape, server side of Double Jump and Mantle), `ShieldPerks` (Parry, Deflect, Shield Bash),
-  `Cooldown` (per-player perk cooldowns, cleared on server stop), `DeathPerks` (Keepsake, Way Back trail, Faithful Friend)
+  `Cooldown` (per-player perk cooldowns, cleared on server stop), `DeathPerks` (Keepsake, Way Back trail, Faithful Friend),
+  `Auras` (Tailwind, Guardian, Warm Hearth: status effects given to players and pets nearby every second; icons in `textures/mob_effect/`)
 - `challenge/Challenges`: Challenges tab (per-player state in memory: a night, a fall, an arrow streak, boss fights;
   counts over any time (creepers defused, attacks parried, deflected kills) are custom statistics registered in `init`)
 - `achievement/Achievements`: full advancement list for the Achievements tab (the client only gets ones near what the player did), buying tips

@@ -20,6 +20,7 @@ import net.minecraft.client.gui.components.Tooltip;
 import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
+import net.minecraft.util.Util;
 import net.minecraft.world.item.ItemStack;
 
 import java.util.ArrayList;
@@ -29,6 +30,8 @@ import java.util.List;
  * Category tiles on the left (icons, two per row; a gold dot means something there can be bought), the selected
  * category's name and perks on the right (scrollable). Click a perk to buy it.
  * Rows stay short (an icon or the cost); the details, including what blocks a perk, are in the row tooltip.
+ * The tiers of a perk share one row: it shows the next tier to buy, with a pip per tier. So rows never move, also
+ * not after a reset.
  * Perks with a group (Melee: one per weapon) get a small heading above each group.
  */
 class PerksTab implements AdventureTab {
@@ -38,6 +41,11 @@ class PerksTab implements AdventureTab {
 	private static final int TITLE_HEIGHT = 14;
 	private static final int ROW_HEIGHT = 22;
 	private static final int GROUP_HEIGHT = 12;
+	private static final int PIP_WIDTH = 5;
+	private static final int PIP_HEIGHT = 3;
+	private static final int PIP_GAP = 2;
+	/** After buying a tier the next one is under the mouse: a double click shouldn't buy that too. */
+	private static final long REBUY_DELAY_MILLIS = 500;
 	// Icon tiles, so up to 16 categories fit in the 192px below the header (8 rows of 2)
 	private static final int TILE_SIZE = 20;
 	private static final int TILE_GAP = 2;
@@ -46,6 +54,8 @@ class PerksTab implements AdventureTab {
 
 	private static PerkCategory selectedCategory = PerkCategory.MINING;
 	private static int scroll = 0;
+	private static String lastBoughtStack = "";
+	private static long lastBoughtAt;
 
 	// Layout of the last render, used for click handling
 	private int listLeft;
@@ -85,7 +95,7 @@ class PerksTab implements AdventureTab {
 		listTop = categoryTop + TITLE_HEIGHT;
 		listWidth = width - CATEGORY_WIDTH - 6;
 		listHeight = height - HEADER_HEIGHT - TITLE_HEIGHT;
-		List<Row> rows = rows(selectedCategory);
+		List<Row> rows = rows(selectedCategory, progress);
 		int maxScroll = maxScroll(rows);
 		scroll = Math.clamp(scroll, 0, maxScroll);
 		if (maxScroll > 0) {
@@ -127,7 +137,7 @@ class PerksTab implements AdventureTab {
 			Perks.Status status = Perks.status(perk, progress, snapshot);
 			boolean hovered = mouseInList && isInside(mouseX, mouseY, listLeft, y, listWidth, ROW_HEIGHT - 2);
 			int background = switch (status) {
-				case OWNED -> 0xFF1E3A1E;
+				case OWNED -> 0xFF1E3A1E; // all tiers owned
 				case BUYABLE -> hovered ? 0xFF4A3F1A : 0xFF33301C;
 				default -> 0xFF1C1C26;
 			};
@@ -135,7 +145,15 @@ class PerksTab implements AdventureTab {
 			graphics.item(new ItemStack(perk.icon()), listLeft + 2, y + 2);
 			int nameColor = status == Perks.Status.OWNED ? AdventureScreen.TEXT_GREEN
 					: status == Perks.Status.BUYABLE || status == Perks.Status.TOO_EXPENSIVE ? AdventureScreen.TEXT : AdventureScreen.TEXT_DIM;
-			graphics.text(font, perk.name(), listLeft + 22, y + 6, nameColor);
+			boolean tiers = row.stack().size() > 1;
+			graphics.text(font, perk.name(), listLeft + 22, tiers ? y + 3 : y + 6, nameColor);
+			if (tiers) {
+				for (int i = 0; i < row.stack().size(); i++) {
+					int x = listLeft + 22 + i * (PIP_WIDTH + PIP_GAP);
+					boolean owned = progress.perks().contains(row.stack().get(i).id());
+					graphics.fill(x, y + 14, x + PIP_WIDTH, y + 14 + PIP_HEIGHT, owned ? AdventureScreen.TEXT_GREEN : 0xFF4A4A5A);
+				}
+			}
 
 			int right = listLeft + listWidth - 4;
 			switch (status) {
@@ -149,7 +167,7 @@ class PerksTab implements AdventureTab {
 			}
 
 			if (hovered) {
-				AdventureScreen.wrappedTooltip(graphics, font, tooltip(perk, status, progress, snapshot), mouseX, mouseY);
+				AdventureScreen.wrappedTooltip(graphics, font, tooltip(row, status, progress, snapshot), mouseX, mouseY);
 			}
 		}
 		graphics.disableScissor();
@@ -193,21 +211,27 @@ class PerksTab implements AdventureTab {
 		return false;
 	}
 
-	/** A perk row, or a group heading when perk is null. y is relative to the top of the list. */
-	private record Row(Perk perk, String group, int y) {
+	/**
+	 * A perk row, or a group heading when perk is null. y is relative to the top of the list.
+	 *
+	 * @param perk  the tier the row shows: the next one to buy, or the highest when all are owned
+	 * @param stack all tiers of the perk
+	 */
+	private record Row(Perk perk, List<Perk> stack, String group, int y) {
 	}
 
-	private static List<Row> rows(PerkCategory category) {
+	private static List<Row> rows(PerkCategory category, PlayerProgress progress) {
 		List<Row> rows = new ArrayList<>();
 		String group = null;
 		int y = 0;
-		for (Perk perk : Perks.inCategory(category)) {
+		for (List<Perk> stack : Perks.stacksInCategory(category)) {
+			Perk perk = stack.stream().filter(tier -> !progress.perks().contains(tier.id())).findFirst().orElse(stack.getLast());
 			if (perk.group() != null && !perk.group().equals(group)) {
 				group = perk.group();
-				rows.add(new Row(null, group, y));
+				rows.add(new Row(null, List.of(), group, y));
 				y += GROUP_HEIGHT;
 			}
-			rows.add(new Row(perk, group, y));
+			rows.add(new Row(perk, stack, group, y));
 			y += ROW_HEIGHT;
 		}
 		return rows;
@@ -223,14 +247,19 @@ class PerksTab implements AdventureTab {
 		if (!isInside(mouseX, mouseY, listLeft, listTop, listWidth + 5, listHeight)) {
 			return false;
 		}
-		scroll = Math.clamp(scroll - (int) Math.round(scrollY * ROW_HEIGHT), 0, maxScroll(rows(selectedCategory)));
+		scroll = Math.clamp(scroll - (int) Math.round(scrollY * ROW_HEIGHT), 0, maxScroll(rows(selectedCategory, PamAttachments.progress(Minecraft.getInstance().player))));
 		return true;
 	}
 
-	private static List<Component> tooltip(Perk perk, Perks.Status status, PlayerProgress progress, ProgressionSnapshot snapshot) {
+	private static List<Component> tooltip(Row row, Perks.Status status, PlayerProgress progress, ProgressionSnapshot snapshot) {
+		Perk perk = row.perk();
 		List<Component> lines = new ArrayList<>();
 		lines.add(perk.name().copy().withStyle(ChatFormatting.GOLD));
 		lines.add(perk.description().copy().withStyle(ChatFormatting.GRAY));
+		int tier = row.stack().indexOf(perk);
+		if (status != Perks.Status.OWNED && tier > 0) {
+			lines.add(Component.translatable("screen.progressive_adventure.perk.now", row.stack().get(tier - 1).description()).withStyle(ChatFormatting.DARK_GREEN));
+		}
 		switch (status) {
 			case OWNED -> lines.add(Component.translatable("screen.progressive_adventure.perk.owned").withStyle(ChatFormatting.GREEN));
 			case BUYABLE -> lines.add(Component.translatable("screen.progressive_adventure.perk.click_to_buy", perk.cost()).withStyle(ChatFormatting.YELLOW));
@@ -246,6 +275,14 @@ class PerksTab implements AdventureTab {
 							perk.requirement().describe()).withStyle(ChatFormatting.RED));
 				}
 				lines.add(Component.translatable("screen.progressive_adventure.perk.cost", perk.cost()).withStyle(ChatFormatting.DARK_GRAY));
+			}
+		}
+		if (row.stack().size() > 1) {
+			lines.add(Component.literal(" ")); // an empty line would be dropped when wrapping
+			for (Perk other : row.stack()) {
+				lines.add(progress.perks().contains(other.id())
+						? Component.translatable("screen.progressive_adventure.perk.tier_owned", other.name()).withStyle(ChatFormatting.GREEN)
+						: Component.translatable("screen.progressive_adventure.perk.tier_cost", other.name(), other.cost()).withStyle(ChatFormatting.DARK_GRAY));
 			}
 		}
 		return lines;
@@ -266,11 +303,14 @@ class PerksTab implements AdventureTab {
 			return false;
 		}
 		Minecraft minecraft = Minecraft.getInstance();
-		for (Row row : rows(selectedCategory)) {
+		for (Row row : rows(selectedCategory, PamAttachments.progress(minecraft.player))) {
 			Perk perk = row.perk();
 			if (perk != null && isInside(mouseX, mouseY, listLeft, listTop + row.y() - scroll, listWidth, ROW_HEIGHT - 2)) {
 				Perks.Status status = Perks.status(perk, PamAttachments.progress(minecraft.player), PamAttachments.snapshot(minecraft.player));
-				if (status == Perks.Status.BUYABLE) {
+				boolean doubleClick = perk.stackId().equals(lastBoughtStack) && Util.getMillis() - lastBoughtAt < REBUY_DELAY_MILLIS;
+				if (status == Perks.Status.BUYABLE && !doubleClick) {
+					lastBoughtStack = perk.stackId();
+					lastBoughtAt = Util.getMillis();
 					ClientPlayNetworking.send(new BuyPerkPayload(perk.id()));
 				}
 				return true;

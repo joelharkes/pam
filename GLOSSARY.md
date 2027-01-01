@@ -74,6 +74,8 @@ Words Minecraft already uses. We use them the same way and never give them anoth
 |---|---|---|
 | Perk | `Perk`, `Perks` | A choosable upgrade bought with perk points. |
 | Tier (I, II, III) | `_1`, `_2`, `_3` id suffix | Stronger versions of one perk. Roman numerals in game, a higher tier replaces the lower one. |
+| Stack, pip | `Perk.stackId`, `PerksTab.Row` | All tiers of one perk, shown as one row; a pip is the little block per tier. |
+| Aura (Tailwind, Guardian, Warm Hearth) | `Auras` | A perk that also works on players and pets nearby, shown as a status effect. |
 | Category | `PerkCategory` | A tile in the Perks tab: one per skill, plus Defense, Health, Survival, Movement, Exploration. |
 | Group | perk `group` | A heading inside a category (Melee's weapons, Defense's Shield). |
 | Riches find, Message in a Bottle | `Fishing.rollRiches`, config `sunkenRiches` | Sunken Riches perks: an extra item fished up next to the catch. A Message in a Bottle is a riches find that is a map. |

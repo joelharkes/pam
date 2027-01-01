@@ -28,6 +28,10 @@ public final class Perks {
 	public static final Perk STURDY_PICKAXE_1 = register("sturdy_pickaxe_1", PerkCategory.MINING, Items.STONE_PICKAXE, 1, Requirement.NONE, null);
 	public static final Perk STURDY_PICKAXE_2 = register("sturdy_pickaxe_2", PerkCategory.MINING, Items.IRON_PICKAXE, 2, new SkillLevel(Skill.MINING, 8), "sturdy_pickaxe_1");
 	public static final Perk STURDY_PICKAXE_3 = register("sturdy_pickaxe_3", PerkCategory.MINING, Items.DIAMOND_PICKAXE, 3, new SkillLevel(Skill.MINING, 18), "sturdy_pickaxe_2");
+	public static final Perk STURDY_PICKAXE_4 = register("sturdy_pickaxe_4", PerkCategory.MINING, Items.NETHERITE_PICKAXE, 4, new SkillLevel(Skill.MINING, 25), "sturdy_pickaxe_3");
+	public static final Perk STURDY_PICKAXE_5 = register("sturdy_pickaxe_5", PerkCategory.MINING, Items.NETHERITE_PICKAXE, 6, new SkillLevel(Skill.MINING, 30), "sturdy_pickaxe_4");
+	public static final Perk STURDY_PICKAXE_6 = register("sturdy_pickaxe_6", PerkCategory.MINING, Items.NETHERITE_PICKAXE, 8, new SkillLevel(Skill.MINING, 35), "sturdy_pickaxe_5");
+	public static final Perk STURDY_PICKAXE_7 = register("sturdy_pickaxe_7", PerkCategory.MINING, Items.NETHERITE_PICKAXE, 10, new SkillLevel(Skill.MINING, 40), "sturdy_pickaxe_6");
 	public static final Perk PROSPECTOR_1 = register("prospector_1", PerkCategory.MINING, Items.RAW_IRON, 2, new SkillLevel(Skill.MINING, 10), null);
 	public static final Perk PROSPECTOR_2 = register("prospector_2", PerkCategory.MINING, Items.DIAMOND, 3, new SkillLevel(Skill.MINING, 25), "prospector_1");
 	public static final Perk ORE_SENSE = register("ore_sense", PerkCategory.MINING, Items.SPYGLASS, 4, new SkillLevel(Skill.MINING, 40), null);
@@ -39,6 +43,10 @@ public final class Perks {
 	public static final Perk STURDY_AXE_1 = register("sturdy_axe_1", PerkCategory.WOODCUTTING, Items.STONE_AXE, 1, Requirement.NONE, null);
 	public static final Perk STURDY_AXE_2 = register("sturdy_axe_2", PerkCategory.WOODCUTTING, Items.IRON_AXE, 2, new SkillLevel(Skill.WOODCUTTING, 8), "sturdy_axe_1");
 	public static final Perk STURDY_AXE_3 = register("sturdy_axe_3", PerkCategory.WOODCUTTING, Items.DIAMOND_AXE, 3, new SkillLevel(Skill.WOODCUTTING, 18), "sturdy_axe_2");
+	public static final Perk STURDY_AXE_4 = register("sturdy_axe_4", PerkCategory.WOODCUTTING, Items.NETHERITE_AXE, 4, new SkillLevel(Skill.WOODCUTTING, 25), "sturdy_axe_3");
+	public static final Perk STURDY_AXE_5 = register("sturdy_axe_5", PerkCategory.WOODCUTTING, Items.NETHERITE_AXE, 6, new SkillLevel(Skill.WOODCUTTING, 30), "sturdy_axe_4");
+	public static final Perk STURDY_AXE_6 = register("sturdy_axe_6", PerkCategory.WOODCUTTING, Items.NETHERITE_AXE, 8, new SkillLevel(Skill.WOODCUTTING, 35), "sturdy_axe_5");
+	public static final Perk STURDY_AXE_7 = register("sturdy_axe_7", PerkCategory.WOODCUTTING, Items.NETHERITE_AXE, 10, new SkillLevel(Skill.WOODCUTTING, 40), "sturdy_axe_6");
 	public static final Perk LUMBERJACK = register("lumberjack", PerkCategory.WOODCUTTING, Items.SPRUCE_LOG, 2, new SkillLevel(Skill.WOODCUTTING, 10), null);
 	public static final Perk TIMBER = register("timber", PerkCategory.WOODCUTTING, Items.OAK_LOG, 4, new SkillLevel(Skill.WOODCUTTING, 25), "lumberjack");
 	public static final Perk FORESTER = register("forester", PerkCategory.WOODCUTTING, Items.OAK_SAPLING, 2, new SkillLevel(Skill.WOODCUTTING, 13), "lumberjack");
@@ -49,6 +57,10 @@ public final class Perks {
 	public static final Perk STURDY_SHOVEL_1 = register("sturdy_shovel_1", PerkCategory.DIGGING, Items.STONE_SHOVEL, 1, Requirement.NONE, null);
 	public static final Perk STURDY_SHOVEL_2 = register("sturdy_shovel_2", PerkCategory.DIGGING, Items.IRON_SHOVEL, 2, new SkillLevel(Skill.DIGGING, 8), "sturdy_shovel_1");
 	public static final Perk STURDY_SHOVEL_3 = register("sturdy_shovel_3", PerkCategory.DIGGING, Items.DIAMOND_SHOVEL, 3, new SkillLevel(Skill.DIGGING, 18), "sturdy_shovel_2");
+	public static final Perk STURDY_SHOVEL_4 = register("sturdy_shovel_4", PerkCategory.DIGGING, Items.NETHERITE_SHOVEL, 4, new SkillLevel(Skill.DIGGING, 25), "sturdy_shovel_3");
+	public static final Perk STURDY_SHOVEL_5 = register("sturdy_shovel_5", PerkCategory.DIGGING, Items.NETHERITE_SHOVEL, 6, new SkillLevel(Skill.DIGGING, 30), "sturdy_shovel_4");
+	public static final Perk STURDY_SHOVEL_6 = register("sturdy_shovel_6", PerkCategory.DIGGING, Items.NETHERITE_SHOVEL, 8, new SkillLevel(Skill.DIGGING, 35), "sturdy_shovel_5");
+	public static final Perk STURDY_SHOVEL_7 = register("sturdy_shovel_7", PerkCategory.DIGGING, Items.NETHERITE_SHOVEL, 10, new SkillLevel(Skill.DIGGING, 40), "sturdy_shovel_6");
 	public static final Perk ARCHAEOLOGIST = register("archaeologist", PerkCategory.DIGGING, Items.BRUSH, 2, new SkillLevel(Skill.DIGGING, 10), null);
 	public static final Perk FLINT_FINDER = register("flint_finder", PerkCategory.DIGGING, Items.FLINT, 1, new SkillLevel(Skill.DIGGING, 6), null);
 	public static final Perk PATH_MAKER = register("path_maker", PerkCategory.DIGGING, Items.DIRT_PATH, 1, new SkillLevel(Skill.DIGGING, 3), null);
@@ -60,12 +72,23 @@ public final class Perks {
 	public static final Perk STURDY_HOE_1 = register("sturdy_hoe_1", PerkCategory.FARMING, Items.STONE_HOE, 1, Requirement.NONE, null);
 	public static final Perk STURDY_HOE_2 = register("sturdy_hoe_2", PerkCategory.FARMING, Items.IRON_HOE, 2, new SkillLevel(Skill.FARMING, 8), "sturdy_hoe_1");
 	public static final Perk STURDY_HOE_3 = register("sturdy_hoe_3", PerkCategory.FARMING, Items.DIAMOND_HOE, 3, new SkillLevel(Skill.FARMING, 18), "sturdy_hoe_2");
+	public static final Perk STURDY_HOE_4 = register("sturdy_hoe_4", PerkCategory.FARMING, Items.NETHERITE_HOE, 4, new SkillLevel(Skill.FARMING, 25), "sturdy_hoe_3");
+	public static final Perk STURDY_HOE_5 = register("sturdy_hoe_5", PerkCategory.FARMING, Items.NETHERITE_HOE, 6, new SkillLevel(Skill.FARMING, 30), "sturdy_hoe_4");
+	public static final Perk STURDY_HOE_6 = register("sturdy_hoe_6", PerkCategory.FARMING, Items.NETHERITE_HOE, 8, new SkillLevel(Skill.FARMING, 35), "sturdy_hoe_5");
+	public static final Perk STURDY_HOE_7 = register("sturdy_hoe_7", PerkCategory.FARMING, Items.NETHERITE_HOE, 10, new SkillLevel(Skill.FARMING, 40), "sturdy_hoe_6");
 	public static final Perk BOUNTIFUL_HARVEST_1 = register("bountiful_harvest_1", PerkCategory.FARMING, Items.WHEAT, 2, new SkillLevel(Skill.FARMING, 10), null);
 	public static final Perk BOUNTIFUL_HARVEST_2 = register("bountiful_harvest_2", PerkCategory.FARMING, Items.HAY_BLOCK, 3, new SkillLevel(Skill.FARMING, 25), "bountiful_harvest_1");
 	public static final Perk HARVESTER = register("harvester", PerkCategory.FARMING, Items.GOLDEN_HOE, 3, new SkillLevel(Skill.FARMING, 20), null);
 	public static final Perk RANCHER = register("rancher", PerkCategory.FARMING, Items.LEAD, 2, new SkillLevel(Skill.FARMING, 3), null);
 	public static final Perk GREEN_THUMB = register("green_thumb", PerkCategory.FARMING, Items.BONE_MEAL, 2, new SkillLevel(Skill.FARMING, 13), null);
 
+	public static final Perk STURDY_BOW_1 = register("sturdy_bow_1", PerkCategory.ARCHERY, Items.BOW, 1, Requirement.NONE, null);
+	public static final Perk STURDY_BOW_2 = register("sturdy_bow_2", PerkCategory.ARCHERY, Items.BOW, 2, new SkillLevel(Skill.ARCHERY, 8), "sturdy_bow_1");
+	public static final Perk STURDY_BOW_3 = register("sturdy_bow_3", PerkCategory.ARCHERY, Items.BOW, 3, new SkillLevel(Skill.ARCHERY, 18), "sturdy_bow_2");
+	public static final Perk STURDY_BOW_4 = register("sturdy_bow_4", PerkCategory.ARCHERY, Items.BOW, 4, new SkillLevel(Skill.ARCHERY, 25), "sturdy_bow_3");
+	public static final Perk STURDY_BOW_5 = register("sturdy_bow_5", PerkCategory.ARCHERY, Items.BOW, 6, new SkillLevel(Skill.ARCHERY, 30), "sturdy_bow_4");
+	public static final Perk STURDY_BOW_6 = register("sturdy_bow_6", PerkCategory.ARCHERY, Items.BOW, 8, new SkillLevel(Skill.ARCHERY, 35), "sturdy_bow_5");
+	public static final Perk STURDY_BOW_7 = register("sturdy_bow_7", PerkCategory.ARCHERY, Items.BOW, 10, new SkillLevel(Skill.ARCHERY, 40), "sturdy_bow_6");
 	public static final Perk THRIFTY_QUIVER_1 = register("thrifty_quiver_1", PerkCategory.ARCHERY, Items.ARROW, 1, new SkillLevel(Skill.ARCHERY, 3), null);
 	public static final Perk THRIFTY_QUIVER_2 = register("thrifty_quiver_2", PerkCategory.ARCHERY, Items.BUNDLE, 2, new SkillLevel(Skill.ARCHERY, 8), "thrifty_quiver_1");
 	public static final Perk THRIFTY_QUIVER_3 = register("thrifty_quiver_3", PerkCategory.ARCHERY, Items.SPECTRAL_ARROW, 3, new SkillLevel(Skill.ARCHERY, 18), "thrifty_quiver_2");
@@ -76,6 +99,13 @@ public final class Perks {
 	public static final Perk RICOCHET = register("ricochet", PerkCategory.ARCHERY, Items.SLIME_BALL, 5, new SkillLevel(Skill.ARCHERY, 40), null);
 	public static final Perk LOYAL_TRIDENT = register("loyal_trident", PerkCategory.ARCHERY, Items.TRIDENT, 2, new SkillLevel(Skill.ARCHERY, 13), null);
 
+	public static final Perk STURDY_ROD_1 = register("sturdy_rod_1", PerkCategory.FISHING, Items.FISHING_ROD, 1, Requirement.NONE, null);
+	public static final Perk STURDY_ROD_2 = register("sturdy_rod_2", PerkCategory.FISHING, Items.FISHING_ROD, 2, new SkillLevel(Skill.FISHING, 8), "sturdy_rod_1");
+	public static final Perk STURDY_ROD_3 = register("sturdy_rod_3", PerkCategory.FISHING, Items.FISHING_ROD, 3, new SkillLevel(Skill.FISHING, 18), "sturdy_rod_2");
+	public static final Perk STURDY_ROD_4 = register("sturdy_rod_4", PerkCategory.FISHING, Items.FISHING_ROD, 4, new SkillLevel(Skill.FISHING, 25), "sturdy_rod_3");
+	public static final Perk STURDY_ROD_5 = register("sturdy_rod_5", PerkCategory.FISHING, Items.FISHING_ROD, 6, new SkillLevel(Skill.FISHING, 30), "sturdy_rod_4");
+	public static final Perk STURDY_ROD_6 = register("sturdy_rod_6", PerkCategory.FISHING, Items.FISHING_ROD, 8, new SkillLevel(Skill.FISHING, 35), "sturdy_rod_5");
+	public static final Perk STURDY_ROD_7 = register("sturdy_rod_7", PerkCategory.FISHING, Items.FISHING_ROD, 10, new SkillLevel(Skill.FISHING, 40), "sturdy_rod_6");
 	public static final Perk KEEN_EYE = register("keen_eye", PerkCategory.FISHING, Items.BELL, 1, new SkillLevel(Skill.FISHING, 3), null);
 	public static final Perk LUCKY = register("lucky", PerkCategory.FISHING, Items.EMERALD, 2, new SkillLevel(Skill.FISHING, 8), null);
 	public static final Perk DOUBLE_CATCH = register("double_catch", PerkCategory.FISHING, Items.COD, 3, new SkillLevel(Skill.FISHING, 15), null);
@@ -91,6 +121,10 @@ public final class Perks {
 	public static final Perk STURDY_WEAPON_1 = register("sturdy_weapon_1", PerkCategory.MELEE, "general", Items.STONE_SWORD, 1, Requirement.NONE, null);
 	public static final Perk STURDY_WEAPON_2 = register("sturdy_weapon_2", PerkCategory.MELEE, "general", Items.IRON_SWORD, 2, new MobTypes(10), "sturdy_weapon_1");
 	public static final Perk STURDY_WEAPON_3 = register("sturdy_weapon_3", PerkCategory.MELEE, "general", Items.DIAMOND_SWORD, 3, new MobTypes(20), "sturdy_weapon_2");
+	public static final Perk STURDY_WEAPON_4 = register("sturdy_weapon_4", PerkCategory.MELEE, "general", Items.NETHERITE_SWORD, 4, new MobTypes(25), "sturdy_weapon_3");
+	public static final Perk STURDY_WEAPON_5 = register("sturdy_weapon_5", PerkCategory.MELEE, "general", Items.NETHERITE_SWORD, 6, new MobTypes(30), "sturdy_weapon_4");
+	public static final Perk STURDY_WEAPON_6 = register("sturdy_weapon_6", PerkCategory.MELEE, "general", Items.NETHERITE_SWORD, 8, new MobTypes(35), "sturdy_weapon_5");
+	public static final Perk STURDY_WEAPON_7 = register("sturdy_weapon_7", PerkCategory.MELEE, "general", Items.NETHERITE_SWORD, 10, new MobTypes(40), "sturdy_weapon_6");
 	public static final Perk CAREFUL_SWEEP = register("careful_sweep", PerkCategory.MELEE, "sword", Items.LEAD, 1, new SkillLevel(Skill.MELEE, 3), null);
 	public static final Perk WIDE_SWEEP_1 = register("wide_sweep_1", PerkCategory.MELEE, "sword", Items.GOLDEN_SWORD, 2, new SkillLevel(Skill.MELEE, 10), null);
 	public static final Perk WIDE_SWEEP_2 = register("wide_sweep_2", PerkCategory.MELEE, "sword", Items.NETHERITE_SWORD, 3, new SkillLevel(Skill.MELEE, 25), "wide_sweep_1");
@@ -108,6 +142,10 @@ public final class Perks {
 	public static final Perk STURDY_ARMOR_1 = register("sturdy_armor_1", PerkCategory.DEFENSE, Items.LEATHER_CHESTPLATE, 1, new MobTypes(5), null);
 	public static final Perk STURDY_ARMOR_2 = register("sturdy_armor_2", PerkCategory.DEFENSE, Items.IRON_CHESTPLATE, 2, new MobTypes(10), "sturdy_armor_1");
 	public static final Perk STURDY_ARMOR_3 = register("sturdy_armor_3", PerkCategory.DEFENSE, Items.DIAMOND_CHESTPLATE, 3, new MobTypes(15), "sturdy_armor_2");
+	public static final Perk STURDY_ARMOR_4 = register("sturdy_armor_4", PerkCategory.DEFENSE, Items.NETHERITE_CHESTPLATE, 4, new MobTypes(20), "sturdy_armor_3");
+	public static final Perk STURDY_ARMOR_5 = register("sturdy_armor_5", PerkCategory.DEFENSE, Items.NETHERITE_CHESTPLATE, 6, new MobTypes(25), "sturdy_armor_4");
+	public static final Perk STURDY_ARMOR_6 = register("sturdy_armor_6", PerkCategory.DEFENSE, Items.NETHERITE_CHESTPLATE, 8, new MobTypes(30), "sturdy_armor_5");
+	public static final Perk STURDY_ARMOR_7 = register("sturdy_armor_7", PerkCategory.DEFENSE, Items.NETHERITE_CHESTPLATE, 10, new MobTypes(35), "sturdy_armor_6");
 	public static final Perk BLAST_GUARD_1 = register("blast_guard_1", PerkCategory.DEFENSE, Items.GUNPOWDER, 2, new MobTypes(5), null);
 	public static final Perk BLAST_GUARD_2 = register("blast_guard_2", PerkCategory.DEFENSE, Items.TNT, 3, new MobTypes(10), "blast_guard_1");
 	public static final Perk ARROW_GUARD_1 = register("arrow_guard_1", PerkCategory.DEFENSE, Items.ARROW, 2, new MobTypes(5), null);
@@ -168,6 +206,17 @@ public final class Perks {
 	public static final Perk SWIMMER_1 = register("swimmer_1", PerkCategory.MOVEMENT, Items.TROPICAL_FISH, 2, new Rank(5), null);
 	public static final Perk SWIMMER_2 = register("swimmer_2", PerkCategory.MOVEMENT, Items.HEART_OF_THE_SEA, 3, new Rank(20), "swimmer_1");
 
+	// Auras (see Auras): also work on everyone nearby. Last in their category, under their own heading
+	public static final Perk TAILWIND_1 = register("tailwind_1", PerkCategory.MOVEMENT, "aura", Items.WIND_CHARGE, 5, new Rank(40), null);
+	public static final Perk TAILWIND_2 = register("tailwind_2", PerkCategory.MOVEMENT, "aura", Items.WIND_CHARGE, 8, new Rank(80), "tailwind_1");
+	public static final Perk TAILWIND_3 = register("tailwind_3", PerkCategory.MOVEMENT, "aura", Items.WIND_CHARGE, 12, new Rank(120), "tailwind_2");
+	public static final Perk GUARDIAN_1 = register("guardian_1", PerkCategory.DEFENSE, "aura", Items.TOTEM_OF_UNDYING, 5, new MobTypes(20), null);
+	public static final Perk GUARDIAN_2 = register("guardian_2", PerkCategory.DEFENSE, "aura", Items.TOTEM_OF_UNDYING, 8, new MobTypes(30), "guardian_1");
+	public static final Perk GUARDIAN_3 = register("guardian_3", PerkCategory.DEFENSE, "aura", Items.TOTEM_OF_UNDYING, 12, new MobTypes(40), "guardian_2");
+	public static final Perk WARM_HEARTH_1 = register("warm_hearth_1", PerkCategory.HEALTH, "aura", Items.CAMPFIRE, 5, new Rank(40), null);
+	public static final Perk WARM_HEARTH_2 = register("warm_hearth_2", PerkCategory.HEALTH, "aura", Items.CAMPFIRE, 8, new Rank(80), "warm_hearth_1");
+	public static final Perk WARM_HEARTH_3 = register("warm_hearth_3", PerkCategory.HEALTH, "aura", Items.CAMPFIRE, 12, new Rank(120), "warm_hearth_2");
+
 	public enum Status {
 		OWNED, BUYABLE, TOO_EXPENSIVE, LOCKED, NEEDS_PREREQUISITE
 	}
@@ -197,6 +246,18 @@ public final class Perks {
 			}
 		}
 		return result;
+	}
+
+	/**
+	 * The perks of a category with the tiers of one perk (Sturdy Pickaxe I, II, ...) together, lowest tier first. Only
+	 * real tiers: Timber needs Lumberjack but is a perk of its own.
+	 */
+	public static List<List<Perk>> stacksInCategory(PerkCategory category) {
+		Map<String, List<Perk>> stacks = new LinkedHashMap<>();
+		for (Perk perk : inCategory(category)) {
+			stacks.computeIfAbsent(perk.stackId(), id -> new ArrayList<>()).add(perk);
+		}
+		return List.copyOf(stacks.values());
 	}
 
 	/** The perk with the lowest skill level requirement above the given level, or null when none is left. */
